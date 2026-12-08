@@ -1366,7 +1366,7 @@ function docExtra(){const b=$('#dcExtra');b.innerHTML=DOCX[docK].map(([k,l,t,d,o
   if(t==='select')return `<label>${esc(l)}<select id="${id}">${o.map(x=>`<option${x===d?' selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
   if(t==='area')return `<label class="full">${esc(l)}<textarea id="${id}" rows="${k==='comodos'?6:3}">${esc(d)}</textarea></label>`;
   return `<label>${esc(l)}<input id="${id}" type="${t}" value="${esc(d)}"${t==='text'&&k!=='chaves'&&!/agua|luz|gas/.test(k)?' inputmode="decimal"':''}></label>`}).join('');
-  const own=docK!=='visita';$('#dcPrNome').parentElement.classList.toggle('hide',!own);$('#dcPrCpf').parentElement.classList.toggle('hide',!own);
+  const own=docK!=='visita';$('#dcPrNome').parentElement.classList.toggle('hide',false);$('#dcPrCpf').parentElement.classList.toggle('hide',!own);
   $('#dcWho').classList.toggle('hide',docK==='aut');$('#dcClLbl').textContent=docK==='vist'||docK==='loc'?'Locatário':docK==='prop'?'Proponente':docK==='cv'?'Comprador':'Cliente';
   docPrefill();}
 function docFill(){if(!ME())return;const ls=myLeads().filter(l=>l.status!=='perdido'),cur=$('#dcLead').value,ci=$('#dcImv').value;
@@ -1392,11 +1392,13 @@ function docHTML(withLogo){const m=ME()||{},p=imoveis.find(x=>x.id===$('#dcImv')
     local=`<p style="margin-top:26px">${esc(dv('dcCid')||'Osasco')}, ${dateExt(dv('dcData'))}.</p>`,
     hd=`<div class="dh">${withLogo?'<img src="logo.png" alt="KEG Melo">':'<b>KEG Melo Negócios Imobiliários</b>'}<div style="text-align:right">KEG Melo Negócios Imobiliários<br>CNPJ 68.631.657/0001-90 · CRECI-J 054965-J<br>(11) 95398-7241 · corretorakellymelo@gmail.com</div></div>`;
   const sig=(a)=>`<div class="sig">${a.map(t=>`<div>${t}</div>`).join('')}</div>`;
-  if(docK==='visita')return hd+`<h1>TERMO DE VISITA</h1>
-<p>Eu, ${cl}, declaro que nesta data${x('hora')?', às '+esc(x('hora')):''}, visitei o ${imvTxt}, apresentado a mim por intermédio de ${imob}.</p>
-<p>Declaro ainda que tomei conhecimento deste imóvel por meio da KEG Melo e me comprometo a conduzir qualquer negociação referente a ele, inclusive proposta, compra ou locação, por intermédio da imobiliária, pelo prazo de <b>${esc(x('prazo')||'12')} meses</b> a contar desta data.</p>
-<p>Caso o negócio seja realizado diretamente com o proprietário ou por outro intermediário dentro desse prazo, reconheço como devida à KEG Melo a remuneração de <b>${esc(x('com')||'6')}%</b> sobre o valor do negócio, nos termos do art. 727 do Código Civil.</p>
-${local}${sig(['Visitante: '+blank(dv('dcClNome'),20),'Corretor(a): '+cor])}`;
+  if(docK==='visita'){const pz=esc(x('prazo')||'12'),cm=esc(x('com')||'6');return hd+`<h1>TERMO DE VISITA E INTERMEDIAÇÃO</h1>
+<table><tr><th style="width:34%">Imóvel visitado</th><td>${imvTxt}</td></tr><tr><th>Proprietário(a)</th><td>${blank(dv('dcPrNome'),30)}</td></tr><tr><th>Data e horário da visita</th><td>${dateBR(dv('dcData'))||'____/____/______'}${x('hora')?' às '+esc(x('hora')):' às ____:____'}</td></tr></table>
+<p>Eu, ${cl}, declaro que visitei o imóvel acima, que me foi apresentado por intermédio de ${imob}.</p>
+<p><b>1. Intermediação.</b> Declaro que tomei conhecimento deste imóvel por meio da KEG Melo e me comprometo a conduzir qualquer negociação referente a ele, inclusive proposta, compra ou locação, por intermédio da imobiliária, pelo prazo de <b>${pz} meses</b> a contar da data da visita.</p>
+<p><b>2. Remuneração.</b> Se, dentro desse prazo, eu fechar negócio sobre <b>este imóvel</b> diretamente com o proprietário ou por outro intermediário, reconheço como devida à KEG Melo a remuneração de <b>${cm}%</b> sobre o valor do negócio, percentual que aceito ao assinar este termo (Código Civil, arts. 725 e 727). Nenhum valor é devido se não houver negócio sobre o imóvel apresentado.</p>
+<p><b>3. Proteção de dados (LGPD).</b> Autorizo a KEG Melo a usar meus dados pessoais informados neste termo (nome, CPF, RG, endereço e telefone) somente para este atendimento, para o contato sobre o imóvel e para a comprovação da intermediação, nos termos da Lei 13.709/2018. Posso pedir a qualquer momento acesso, correção ou exclusão dos dados que não precisem ser guardados por obrigação legal.</p>
+${local}${sig(['Visitante: '+blank(dv('dcClNome'),20),'Corretor(a): '+cor])}`}
   if(docK==='aut'){const fin=x('fin'),exc=x('exc')==='Sim';return hd+`<h1>AUTORIZAÇÃO PARA ${fin==='Venda e locação'?'VENDA E LOCAÇÃO':fin.toUpperCase()} DE IMÓVEL${exc?' COM EXCLUSIVIDADE':''}</h1>
 <p>Pelo presente instrumento, ${pr}, na qualidade de proprietário(a) ou representante legal, autoriza ${imob}, a intermediar a <b>${esc(fin.toLowerCase())}</b> do ${imvTxt}.</p>
 <h2>1. Valor e condições</h2><p>Valor pedido: <b>${money(x('valor'))||blank('',14)}</b>${fin!=='Venda'?' (no caso de locação, valor mensal)':''}, podendo ser negociado com a concordância do(a) proprietário(a).</p>
