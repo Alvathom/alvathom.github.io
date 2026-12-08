@@ -385,7 +385,7 @@ dialog{border:0;border-radius:22px;padding:0;width:min(680px,94vw);background:va
 .bub .rs{display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--soft);border-radius:10px;padding:8px;margin-top:6px}
 .qk{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;border-top:1px solid var(--line)}.qk button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 12px;font:600 13px Montserrat;cursor:pointer;min-height:40px}
 .cin{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
-.chd{display:flex;justify-content:space-between;align-items:center;gap:10px}.vtog{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 12px;font:600 12px Montserrat,sans-serif;cursor:pointer;flex:none}.vtog[aria-pressed=true]{background:var(--gold);color:#14213d;border-color:var(--gold)}
+.chd{display:flex;justify-content:space-between;align-items:center;gap:10px}.vbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.vtog{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 12px;font:600 12px Montserrat,sans-serif;cursor:pointer;flex:none}.vtog[aria-pressed=true]{background:var(--gold);color:#14213d;border-color:var(--gold)}
 .mic{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--gold);color:#14213d;display:grid;place-items:center;cursor:pointer}.mic[aria-pressed=true]{background:#c62828;color:#fff;animation:micp 1.2s infinite}
 @keyframes micp{0%{box-shadow:0 0 0 0 rgba(198,40,40,.5)}100%{box-shadow:0 0 0 14px rgba(198,40,40,0)}}
 .vhint{margin:0;padding:0 14px 10px;font-size:12.5px;color:var(--mute)}.vhint:empty{display:none}
@@ -538,7 +538,7 @@ dialog{border:0;border-radius:22px;padding:0;width:min(680px,94vw);background:va
           <div class="scard"><h3>Vigia de estoque</h3><p class="meta" style="margin:0">Imóveis disponíveis sem visita há 14 dias ou mais.</p><div id="staleMini" style="display:grid;gap:8px"></div><button class="btn sm" id="staleOpen2">Gerenciar imóveis parados</button></div>
         </aside>
         <section class="agp">
-          <div class="agh"><div><b id="agN">Assistente do CRM</b><span id="agD">Leads, imóveis, captações, mensagens de WhatsApp e anúncios.</span></div><button type="button" class="vtog" id="vTog" aria-pressed="false" title="Ouvir as respostas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="vTogT">Voz desligada</span></button></div>
+          <div class="agh"><div><b id="agN">Assistente do CRM</b><span id="agD">Leads, imóveis, captações, mensagens de WhatsApp e anúncios.</span></div><span class="vbtns"><button type="button" class="vtog" id="vTest" title="Testar a voz">🔊 Testar voz</button><button type="button" class="vtog" id="vTog" aria-pressed="false" title="Ouvir as respostas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="vTogT">Voz desligada</span></button></span></div>
           <p class="vhint" id="vHint"></p>
           <div data-agp="crm"><p class="meta" id="aiTag" style="margin:0 0 8px">Busca automática</p>
         <div class="cbox">
@@ -1800,11 +1800,28 @@ const VT={crm:{inp:'#cinT',send:t=>ask(t)},jur:{inp:'#jrT',send:t=>jrAsk(t)},fin
 const vHint=t=>{$('#vHint').textContent=t||''};
 function setVoice(on){voiceOn=on;$('#vTog').setAttribute('aria-pressed',on);$('#vTogT').textContent=on?'Voz ligada':'Voz desligada';if(!on)stopSpeak()}
 $('#vTog').addEventListener('click',()=>setVoice(!voiceOn));
-function stopSpeak(){try{ttsV&&ttsV.stop().catch(()=>{})}catch(e){}try{speechSynthesis.cancel()}catch(e){}$$('.spk.on').forEach(b=>{b.classList.remove('on');b.textContent='🔊 Ouvir'})}
-function speakNow(txt,btn){if(!txt)return;const t=String(txt).replace(/\s+/g,' ').trim().slice(0,1990);stopSpeak();
+$('#vTest').addEventListener('click',()=>{const b=$('#vTest');vHint(ttsV?'Testando a voz do Claude…':'Testando a voz do aparelho…');speakNow('Olá! Eu sou o assistente da KEG Melo. Se você está me ouvindo, a voz está funcionando.',null);setTimeout(()=>{if(/^Testando/.test($('#vHint').textContent))vHint('')},6000)});
+let spkTok=0;
+function stopSpeak(){spkTok++;try{ttsV&&ttsV.stop().catch(()=>{})}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}$$('.spk.on').forEach(b=>{b.classList.remove('on');b.textContent='🔊 Ouvir'})}
+const cleanSpeech=t=>String(t||'').replace(/🔊 Ouvir|■ Parar|📋 Copiar|Copiado!/g,'').replace(/[*_#>`|]+/g,' ').replace(/https?:\/\/\S+/g,'link').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,'').replace(/\s+/g,' ').trim();
+let ptVoice=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices()||[];ptVoice=vs.find(v=>/pt[-_]BR/i.test(v.lang))||vs.find(v=>/^pt/i.test(v.lang))||null;return vs.length}catch(e){return 0}}
+try{if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}}catch(e){}
+function browserSpeak(t,done,tok){
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){done();vHint('Este aparelho ou app não tem leitura em voz alta. Abra o CRM pelo navegador Chrome (claude.ai) para ouvir as respostas.');return}
+  const parts=(t.match(/[^.!?;:\n]{1,180}[.!?;:\n]?/g)||[t]).map(x=>x.trim()).filter(Boolean);let i=0,started=false;
+  const next=()=>{if(tok!==spkTok)return;if(i>=parts.length){done();return}const u=new SpeechSynthesisUtterance(parts[i++]);u.lang='pt-BR';if(ptVoice)u.voice=ptVoice;u.rate=1;
+    u.onstart=()=>{started=true};u.onend=next;u.onerror=ev=>{if(tok!==spkTok)return;done();if(ev.error==='not-allowed')vHint('O navegador bloqueou a voz. Toque em 🔊 Ouvir na resposta para escutar.');else if(ev.error!=='interrupted'&&ev.error!=='canceled')vHint('A leitura em voz alta falhou neste aparelho ('+ev.error+').')};
+    try{speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){done()}};
+  setTimeout(()=>{if(tok!==spkTok)return;if(!pickVoice()&&!ptVoice){/* Android carrega vozes depois */}next();setTimeout(()=>{if(tok===spkTok&&!started&&!speechSynthesis.speaking){done();vHint('Este aparelho não respondeu à leitura em voz alta. Verifique o volume e se há voz em português instalada (Configurações › Texto para fala), ou abra pelo Chrome.')}},4000)},150)}
+function speakNow(txt,btn){const t=cleanSpeech(txt).slice(0,1990);if(!t)return;stopSpeak();const tok=++spkTok;
   const done=()=>{if(btn){btn.classList.remove('on');btn.textContent='🔊 Ouvir'}};if(btn){btn.classList.add('on');btn.textContent='■ Parar'}
-  if(ttsV){ttsV.speak(t,{language:'pt-BR'}).then(done,e=>{done();if(e&&e.code==='not_granted'){ttsV=null;vHint('Leitura em voz alta desligada nas permissões deste site.')}});return}
-  try{if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.onend=done;u.onerror=done;speechSynthesis.speak(u)}else{done();vHint('Este aparelho não lê em voz alta.')}}catch(e){done()}}
+  if(ttsV){ttsV.speak(t,{language:'pt-BR'}).then(done,e=>{const c=e&&e.code;if(tok!==spkTok||c==='stopped')return done();
+      if(c==='not_granted'){ttsV=null;done();vHint('A leitura em voz alta está desligada nas permissões deste site. Ligue de novo no menu de permissões do artefato.');return}
+      if(c==='no_gesture'){done();vHint('Toque em 🔊 Ouvir na resposta para escutar.');return}
+      if(c==='busy'){done();vHint('O microfone está em uso. Termine de falar e toque em 🔊 Ouvir.');return}
+      browserSpeak(t,done,tok)});return}
+  browserSpeak(t,done,tok)}
 function speakOut(txt){if(voiceOn)speakNow(txt)}
 function spk(d){const t=d.textContent.trim();if(!t)return;d.dataset.t=t;const b=document.createElement('button');b.type='button';b.className='spk';b.textContent='🔊 Ouvir';
   b.addEventListener('click',()=>{if(b.classList.contains('on'))stopSpeak();else speakNow(d.dataset.t,b)});d.appendChild(b);if(voiceOn)speakNow(t,b)}
