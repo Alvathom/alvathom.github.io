@@ -360,6 +360,10 @@ img,video{-webkit-user-drag:none;user-select:none}
 .jvst{margin:0;font-weight:700;text-align:center;min-height:1.4em;color:var(--navy)}.vtog.jvalw{background:var(--soft);color:var(--ink);border-color:var(--line)}.vtog.jvalw[aria-pressed=true]{background:var(--gold);color:#14213d;border-color:var(--gold)}
 .agjava{border-color:var(--gold)}
 @media(prefers-reduced-motion:reduce){.jvorb{animation:none!important}}
+.jvfab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}.jvfab>*{pointer-events:auto}
+.jvmini{width:66px;height:66px;font-size:12px;letter-spacing:.08em;box-shadow:0 0 0 4px rgba(226,189,104,.4),0 10px 24px -8px rgba(13,31,74,.6)}
+.jvfst{max-width:220px;background:var(--navy);color:#fff;font:700 12px Montserrat,sans-serif;padding:6px 10px;border-radius:999px;cursor:pointer}.jvfst:empty{display:none}
+.jvtoast{width:min(86vw,340px);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 18px 40px -18px rgba(13,31,74,.45);display:grid;gap:10px}.jvtoast p{margin:0;font-size:14px;line-height:1.45}.jvtoast div{display:flex;gap:8px;justify-content:flex-end}
 .help details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}.help summary{cursor:pointer;padding:16px 18px;font-weight:800;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}.help summary::after{content:"+";font-size:24px;color:var(--gold2)}.help details[open] summary::after{content:"–"}.help .hb{padding:0 18px 16px}.help ol{margin:0;padding-left:22px;display:grid;gap:8px}.help .tagm{font-size:11px;background:var(--navy);color:#e2bd68;border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:middle}
 @media(max-width:900px){.app{grid-template-columns:1fr}.side{position:fixed;left:0;top:0;bottom:0;width:min(300px,86vw);z-index:50;transform:translateX(-105%);transition:transform .25s}.side.open{transform:none}.sclose{display:block}.hamb{display:inline-flex}}.tabs button[aria-selected=true]{background:var(--navy);color:#fff}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tools input{flex:1 1 220px;width:auto}.tools select{width:auto}
@@ -670,6 +674,7 @@ dialog{border:0;border-radius:22px;padding:0;width:min(680px,94vw);background:va
         <li>Exemplos: "Quais leads quentes estão atrasados?", "Tem apartamento até 300 mil em Santa Maria?", "Escreve uma mensagem de WhatsApp para a Maria sobre o KG-101", "Cria um anúncio para o Instagram do KG-102".</li>
         <li>A IA consulta os dados do CRM antes de responder e não altera nada. Para mudar algo, ela explica onde clicar.</li>
         <li><b>Java, o agente master:</b> é o primeiro da lista. Toque no círculo JAVA e fale o pedido; ele consulta todos os especialistas e responde em voz alta. Com <b>Escuta contínua</b> ligada (no Chrome), basta dizer "Java" e o pedido, sem tocar na tela. Toque em <b>🔊 Testar voz</b> se não ouvir as respostas.</li>
+        <li><b>Java em todo o CRM:</b> o botão redondo JAVA fica no canto de todas as telas. Toque nele para falar sem sair do que está fazendo; a resposta aparece num balão, com o botão <b>Ver conversa</b>. A escuta contínua continua ligada ao trocar de tela e volta sozinha quando você abre o CRM de novo.</li>
         <li><b>Por voz:</b> toque no microfone dourado de qualquer agente, fale o pedido e toque de novo para enviar. Cada resposta tem o botão <b>🔊 Ouvir</b>; ligue <b>Voz</b> no topo para ouvir todas automaticamente. Se o microfone não aparecer, use o microfone do teclado do celular.</li>
       </ol><button class="btn ghost sm" style="margin-top:12px" data-goto="tAss">Ir para o Assistente</button></div></details>
       <details class="ajm"><summary>7. Corretores e acessos <span class="tagm">Só master</span></summary><div class="hb"><ol>
@@ -824,6 +829,8 @@ footer{background:#081330;color:#aeb7cd;font-size:14px}footer .wrap{display:flex
   <div id="ftCont">(11) 95398-7241 · corretorakellymelo@gmail.com<br>Osasco – Região Santa Maria</div>
 </div></footer>
 
+<div class="jvfab hide" id="jvFab"><div class="jvtoast hide" id="jvToast" role="status"><p id="jvToastT"></p><div><button type="button" class="btn sm navy" id="jvToastOpen">Ver conversa</button><button type="button" class="btn ghost sm" style="color:inherit" id="jvToastX">Fechar</button></div></div>
+<span class="jvfst" id="jvFabSt"></span><button type="button" class="jvorb jvmini" id="jvFabB" data-st="idle" aria-label="Falar com o Java"><span>JAVA</span></button></div>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -985,7 +992,7 @@ const isMaster=()=>ME()?.papel==='master';
 const nomeOf=id=>equipe.find(m=>m.id===id)?.nome||'';
 try{const r=JSON.parse(sessionStorage.getItem('kegSess')||'null');if(r&&Date.now()-r.t<SESS_H*3600e3)sess=r}catch(e){}
 function setSess(id){sess=id?{id,t:Date.now()}:null;try{id?sessionStorage.setItem('kegSess',JSON.stringify(sess)):sessionStorage.removeItem('kegSess')}catch(e){}}
-function renderCRM(){
+function renderCRM(){setTimeout(()=>{jvFabSync();try{if(!jvOn&&SR&&ME()&&localStorage.getItem('kegJavaOn')==='1'&&/^#crm/.test(location.hash)){jvOn=true;jvTogUI();setVoice(true);jvListen()}}catch(e){}},0);
   const show=(id,on)=>$(id).classList.toggle('hide',!on);
   const m=ME(),master=equipe.find(x=>x.papel==='master');
   const st=!isEd?'noaccess':!eqLoaded?'loading':!master?(isOwn?'setup':'wait'):!m?'login':'in';
@@ -1678,11 +1685,14 @@ Regras:
 - Você só consulta; não altera nada no CRM. Para mudar algo, diga onde tocar.
 - Em dúvida jurídica séria recomende advogado; em impostos, confirmar com a contadora.`}
 function jvSay(t,me){const d=document.createElement('div');d.className='bub'+(me?' me':'');d.innerHTML=t;$('#jvMsgs').appendChild(d);$('#jvMsgs').scrollTop=1e9;return d}
-function jvState(s,txt){$('#jvOrb').dataset.st=s;$('#jvSt').textContent=txt}
+function jvState(s,txt){$('#jvOrb').dataset.st=s;$('#jvSt').textContent=txt;$('#jvFabB').dataset.st=s;$('#jvFabSt').textContent=(s==='idle'&&!jvOn)?'':txt}
+const jvPanelOpen=()=>!$('#tAss').classList.contains('hide')&&agCur==='java'&&!$('#crmBody').classList.contains('hide');
+function jvFabSync(){const inCrm=/^#crm/.test(location.hash)&&!!ME()&&!$('#crmBody').classList.contains('hide');$('#jvFab').classList.toggle('hide',!inCrm||jvPanelOpen());if(jvPanelOpen())$('#jvToast').classList.add('hide')}
+function jvOpenPanel(){$('[data-tab=tAss]').click();agSel('java');$('#jvToast').classList.add('hide');jvFabSync();setTimeout(()=>$('#jvMsgs').scrollTop=1e9,50)}
 async function jvAsk(t){if(jvBusy||!t)return;if(!sampleFn){jvSay(esc(t),1);const d=jvSay('O Java precisa da IA do Claude, que não está disponível neste acesso.');spk(d);return}
   jvBusy=true;jvPause();jvState('think','Pensando…');jvSay(esc(t),1);jvConv.push({role:'user',content:t});jvConv=jvConv.slice(-10);if(jvConv[0].role!=='user')jvConv.shift();
   const d=jvSay('…');const msgs=jvConv.map((x,i)=>i===jvConv.length-1?{role:'user',content:jvSys()+'\n\n---\nPedido: '+x.content}:x);
-  let txt='';try{const r=await sampleFn(msgs,{tools:jvTools(),cache:false,onText:({text})=>{if(text){d.innerHTML=md(text);$('#jvMsgs').scrollTop=1e9}}});txt=r.text||'Não consegui responder agora.';d.innerHTML=md(txt);jvConv.push({role:'assistant',content:txt})}
+  let txt='';try{const r=await sampleFn(msgs,{tools:jvTools(),cache:false,onText:({text})=>{if(text){d.innerHTML=md(text);$('#jvMsgs').scrollTop=1e9}}});txt=r.text||'Não consegui responder agora.';d.innerHTML=md(txt);jvConv.push({role:'assistant',content:txt});if(!jvPanelOpen()){$('#jvToastT').textContent=cut(txt.replace(/[*#_`]/g,''),260);$('#jvToast').classList.remove('hide')}}
   catch(e){jvConv.pop();txt=e&&e.code==='rate_limited'?'O limite de uso da IA foi atingido por agora. Tente de novo em alguns minutos.':'Não consegui falar com a IA agora. Tente de novo.';d.textContent=txt}
   jvBusy=false;jvState('speak','Falando…');
   const t2=d.textContent.trim();d.dataset.t=t2;const b=document.createElement('button');b.type='button';b.className='spk';b.textContent='🔊 Ouvir';b.addEventListener('click',()=>{if(b.classList.contains('on'))stopSpeak();else speakNow(d.dataset.t,b)});d.appendChild(b);
@@ -1701,7 +1711,7 @@ function jvListen(){if(!SR||jvBusy)return;try{jvRec&&jvRec.abort()}catch(e){}
   r.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){jvOn=false;jvTogUI();jvState('idle','O microfone não foi liberado aqui. Toque no Java para falar (modo toque).');r._dead=true}};
   r.onend=()=>{if(r!==jvRec||r._paused||r._dead)return;if(jvOn&&!jvBusy)setTimeout(()=>{if(jvOn&&!jvBusy&&r===jvRec)jvListen()},250)};
   try{r.start()}catch(e){}}
-function jvTogUI(){$('#jvAlways').setAttribute('aria-pressed',jvOn);$('#jvAlways').textContent=jvOn?'Escuta contínua: ligada':'Escuta contínua: desligada'}
+function jvTogUI(){try{localStorage.setItem('kegJavaOn',jvOn?'1':'0')}catch(e){}$('#jvAlways').setAttribute('aria-pressed',jvOn);$('#jvAlways').textContent=jvOn?'Escuta contínua: ligada':'Escuta contínua: desligada'}
 $('#jvAlways').addEventListener('click',()=>{if(!SR){jvState('idle','Este aparelho não permite escuta contínua. Toque no Java para falar.');return}jvOn=!jvOn;jvTogUI();setVoice(true);if(jvOn)jvListen();else{jvPause();jvState('idle','Toque no Java para falar')}});
 /* modo toque: microfone do Claude (ditado) ou do navegador */
 $('#jvOrb').addEventListener('click',()=>{setVoice(true);
@@ -1714,6 +1724,10 @@ $('#jvOrb').addEventListener('click',()=>{setVoice(true);
   if(SR){jvWake=true;jvState('wake','Pode falar…');if(!jvOn)jvListen();return}
   jvState('idle','Este aparelho não libera o microfone aqui. Use o microfone do teclado na caixa abaixo.')});
 $('#jvIn').addEventListener('submit',e=>{e.preventDefault();const t=$('#jvT').value.trim();$('#jvT').value='';if(t){setVoice(true);jvAsk(t)}});
+$('#jvFabB').addEventListener('click',()=>$('#jvOrb').click());
+$('#jvToastOpen').addEventListener('click',jvOpenPanel);$('#jvToastX').addEventListener('click',()=>$('#jvToast').classList.add('hide'));
+$('#jvFabSt').addEventListener('click',jvOpenPanel);
+addEventListener('hashchange',jvFabSync);$$('.snav button').forEach(b=>b.addEventListener('click',()=>setTimeout(jvFabSync,0)));$$('.agc').forEach(b=>b.addEventListener('click',()=>setTimeout(jvFabSync,0)));
 jvSay('Olá! Eu sou o Java, o agente master da KEG Melo. Toque no círculo e fale comigo, ou ligue a escuta contínua e diga "Java" seguido do seu pedido. Eu consulto leads, imóveis, contratos, marketing e finanças e respondo em voz alta.');
 
 /* ---------- assistente com IA (Claude) ---------- */
