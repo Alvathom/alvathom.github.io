@@ -340,15 +340,26 @@ html{scroll-padding-top:84px;scroll-behavior:smooth}.hide{display:none!important
 #jurBox{margin-top:16px}
 .hub{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:start}
 .agl{display:grid;gap:10px}.agc{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;font:inherit;color:inherit;cursor:pointer}
-.agc b{display:block;font-size:15px}.agc small{color:var(--mute);font-size:12.5px}.agc[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 4px 0 0 var(--gold);background:#fffaf0}
+.agc b{display:block;font-size:15px}.ags{display:none}.agc small{color:var(--mute);font-size:12.5px}.agc[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 4px 0 0 var(--gold);background:#fffaf0}
 .agi{flex:none;width:42px;height:42px;border-radius:12px;background:var(--navy);color:var(--gold);display:grid;place-items:center}
 .agh{background:var(--navy);color:#fff;border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.agh b{display:block;font-size:17px}.agh span{font-size:13px;color:#cfd6e8}
 .agp .cbox{height:500px}.agp .vhint{padding:0 2px 8px}
 .spk{display:inline-flex;margin-top:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:5px 11px;font:700 12px Montserrat,sans-serif;cursor:pointer}.spk.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .docai{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}.docai>div:first-child{display:grid;gap:2px}
-@media(max-width:900px){.hub{grid-template-columns:1fr}.agl{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.agl>p,.agl .scard{display:none}.agc{flex-direction:column;text-align:center;gap:6px;padding:10px 6px}.agc small{display:none}.agc b{font-size:12.5px}.agi{width:36px;height:36px}.agh{padding:12px 14px}.agh>div>span{display:none}.agp .cbox{height:62vh}}
+@media(max-width:900px){.hub{grid-template-columns:1fr}.agl{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.agc b{display:none!important}.ags{display:block!important;font-style:normal;font-weight:800;font-size:11.5px}.agl>p,.agl .scard{display:none}.agc{flex-direction:column;text-align:center;gap:6px;padding:10px 6px}.agc small{display:none}.agc b{font-size:12.5px}.agi{width:36px;height:36px}.agh{padding:12px 14px}.agh>div>span{display:none}.agp .cbox{height:62vh}}
 .wmv{position:relative}.wmv video{display:block;width:100%}.wmo{position:absolute;right:10px;top:10px;width:22%;max-width:120px;aspect-ratio:620/356;background:url(logo.png) center/contain no-repeat;opacity:.55;pointer-events:none}
 img,video{-webkit-user-drag:none;user-select:none}
+.jvhero{display:grid;justify-items:center;gap:10px;padding:14px 0 16px}
+.jvorb{width:150px;height:150px;border-radius:50%;border:0;cursor:pointer;color:#fff;font:800 22px Montserrat,sans-serif;letter-spacing:.12em;background:radial-gradient(circle at 35% 30%,#2a4a94,#0d1f4a 70%);box-shadow:0 0 0 6px rgba(226,189,104,.35),0 18px 40px -16px rgba(13,31,74,.7);transition:transform .2s}
+.jvorb span{color:var(--gold)}.jvorb:active{transform:scale(.96)}
+.jvorb[data-st=listen]{animation:jvp 2.4s ease-in-out infinite}
+.jvorb[data-st=wake]{background:radial-gradient(circle at 35% 30%,#e9c66f,#b8892c 70%);animation:jvp 1s ease-in-out infinite}.jvorb[data-st=wake] span{color:#0d1f4a}
+.jvorb[data-st=think]{animation:jvs 1.2s linear infinite}
+.jvorb[data-st=speak]{box-shadow:0 0 0 10px rgba(226,189,104,.45),0 0 0 22px rgba(226,189,104,.15);animation:jvp .8s ease-in-out infinite}
+@keyframes jvp{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}@keyframes jvs{to{filter:hue-rotate(360deg)}}
+.jvst{margin:0;font-weight:700;text-align:center;min-height:1.4em;color:var(--navy)}.vtog.jvalw{background:var(--soft);color:var(--ink);border-color:var(--line)}.vtog.jvalw[aria-pressed=true]{background:var(--gold);color:#14213d;border-color:var(--gold)}
+.agjava{border-color:var(--gold)}
+@media(prefers-reduced-motion:reduce){.jvorb{animation:none!important}}
 .help details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}.help summary{cursor:pointer;padding:16px 18px;font-weight:800;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}.help summary::after{content:"+";font-size:24px;color:var(--gold2)}.help details[open] summary::after{content:"–"}.help .hb{padding:0 18px 16px}.help ol{margin:0;padding-left:22px;display:grid;gap:8px}.help .tagm{font-size:11px;background:var(--navy);color:#e2bd68;border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:middle}
 @media(max-width:900px){.app{grid-template-columns:1fr}.side{position:fixed;left:0;top:0;bottom:0;width:min(300px,86vw);z-index:50;transform:translateX(-105%);transition:transform .25s}.side.open{transform:none}.sclose{display:block}.hamb{display:inline-flex}}.tabs button[aria-selected=true]{background:var(--navy);color:#fff}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tools input{flex:1 1 220px;width:auto}.tools select{width:auto}
@@ -530,17 +541,25 @@ dialog{border:0;border-radius:22px;padding:0;width:min(680px,94vw);background:va
       <div class="hub">
         <aside class="agl">
           <p class="meta" style="margin:0">Escolha com quem falar. Todos respondem por escrito. Toque em 🔊 Ouvir numa resposta, ou ligue a Voz para ouvir todas.</p>
-          <button type="button" class="agc" data-ag="crm" aria-pressed="true"><span class="agi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M9 10h6"/></svg></span><span><b>Assistente do CRM</b><small>Leads, imóveis, captações e anúncios</small></span></button>
-          <button type="button" class="agc" data-ag="jur" aria-pressed="false"><span class="agi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><span><b>Consultor jurídico</b><small>Contratos e leis de imóveis</small></span></button>
-          <button type="button" class="agc" data-ag="mkt" aria-pressed="false"><span class="agi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg></span><span><b>Marketing</b><small>Posts, Reels, anúncios e WhatsApp</small></span></button>
-          <button type="button" class="agc" data-ag="fin" id="agFin" aria-pressed="false"><span class="agi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span><b>Gestão e tributos</b><small>Caixa, comissões e impostos · só master</small></span></button>
+          <button type="button" class="agc agjava" data-ag="java" aria-pressed="true"><span class="agi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><b>Java · master</b><i class="ags">Java</i><small>Fale "Java" e peça qualquer coisa</small></span></button>
+          <button type="button" class="agc" data-ag="crm" aria-pressed="false"><span class="agi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M9 10h6"/></svg></span><span><b>Assistente do CRM</b><i class="ags">CRM</i><small>Leads, imóveis, captações e anúncios</small></span></button>
+          <button type="button" class="agc" data-ag="jur" aria-pressed="false"><span class="agi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><span><b>Consultor jurídico</b><i class="ags">Jurídico</i><small>Contratos e leis de imóveis</small></span></button>
+          <button type="button" class="agc" data-ag="mkt" aria-pressed="false"><span class="agi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg></span><span><b>Marketing</b><i class="ags">Marketing</i><small>Posts, Reels, anúncios e WhatsApp</small></span></button>
+          <button type="button" class="agc" data-ag="fin" id="agFin" aria-pressed="false"><span class="agi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span><b>Gestão e tributos</b><i class="ags">Gestão</i><small>Caixa, comissões e impostos · só master</small></span></button>
           <div class="scard"><h3>Organizador de leads</h3><p class="meta" style="margin:0">Coloca os leads quentes no topo de cada etapa e mostra quem está com retorno atrasado.</p><button class="btn navy sm" id="orgBtn">Organizar agora</button></div>
           <div class="scard"><h3>Vigia de estoque</h3><p class="meta" style="margin:0">Imóveis disponíveis sem visita há 14 dias ou mais.</p><div id="staleMini" style="display:grid;gap:8px"></div><button class="btn sm" id="staleOpen2">Gerenciar imóveis parados</button></div>
         </aside>
         <section class="agp">
-          <div class="agh"><div><b id="agN">Assistente do CRM</b><span id="agD">Leads, imóveis, captações, mensagens de WhatsApp e anúncios.</span></div><span class="vbtns"><button type="button" class="vtog" id="vTest" title="Testar a voz">🔊 Testar voz</button><button type="button" class="vtog" id="vTog" aria-pressed="false" title="Ouvir as respostas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="vTogT">Voz desligada</span></button></span></div>
+          <div class="agh"><div><b id="agN">Java · agente master</b><span id="agD">Fala com você por voz e chama todos os especialistas: CRM, jurídico, marketing e gestão.</span></div><span class="vbtns"><button type="button" class="vtog" id="vTest" title="Testar a voz">🔊 Testar voz</button><button type="button" class="vtog" id="vTog" aria-pressed="false" title="Ouvir as respostas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="vTogT">Voz desligada</span></button></span></div>
           <p class="vhint" id="vHint"></p>
-          <div data-agp="crm"><p class="meta" id="aiTag" style="margin:0 0 8px">Busca automática</p>
+          <div data-agp="java" id="javaBox">
+            <div class="jvhero"><button type="button" class="jvorb" id="jvOrb" data-st="idle" aria-label="Falar com o Java"><span>JAVA</span></button>
+              <p class="jvst" id="jvSt" aria-live="polite">Toque no Java e fale o seu pedido</p>
+              <button type="button" class="vtog jvalw" id="jvAlways" aria-pressed="false">Escuta contínua: desligada</button></div>
+            <div class="cbox" style="height:340px"><div class="cmsgs" id="jvMsgs"></div>
+              <form class="cin" id="jvIn"><input id="jvT" placeholder="Ou escreva para o Java..."><button class="btn navy sm">Enviar</button></form></div>
+          </div>
+          <div data-agp="crm" class="hide"><p class="meta" id="aiTag" style="margin:0 0 8px">Busca automática</p>
         <div class="cbox">
           <div class="cmsgs" id="cmsgs"></div>
           <div class="qk" id="qk"><button data-q="Imóveis em Santa Maria">Santa Maria</button><button data-q="Imóveis na Conceição">Conceição</button><button data-q="Apartamento até 300 mil">Até R$ 300 mil</button><button data-q="Organizar meus leads">Organizar leads</button><button data-q="Retornos de hoje">Retornos de hoje</button><button data-q="Imóveis parados há mais de 14 dias">Parados +14 dias</button><button data-q="Como estão as captações?">Captações</button><button data-q="Escreva uma mensagem de WhatsApp para meu lead mais quente, sobre o imóvel de interesse dele">Mensagem para lead quente</button><button data-q="Crie um anúncio para Instagram do imóvel KG-101">Anúncio KG-101</button></div>
@@ -650,6 +669,7 @@ dialog{border:0;border-radius:22px;padding:0;width:min(680px,94vw);background:va
         <li>Abra <b>Agentes IA</b> no menu lateral e escolha com quem falar: <b>Assistente do CRM</b>, <b>Consultor jurídico</b> <b>Marketing</b> ou <b>Gestão e tributos</b> (só master). O item <b>Jurídico</b> do menu abre direto o consultor jurídico. Na primeira vez, o Claude pede sua autorização.</li>
         <li>Exemplos: "Quais leads quentes estão atrasados?", "Tem apartamento até 300 mil em Santa Maria?", "Escreve uma mensagem de WhatsApp para a Maria sobre o KG-101", "Cria um anúncio para o Instagram do KG-102".</li>
         <li>A IA consulta os dados do CRM antes de responder e não altera nada. Para mudar algo, ela explica onde clicar.</li>
+        <li><b>Java, o agente master:</b> é o primeiro da lista. Toque no círculo JAVA e fale o pedido; ele consulta todos os especialistas e responde em voz alta. Com <b>Escuta contínua</b> ligada (no Chrome), basta dizer "Java" e o pedido, sem tocar na tela. Toque em <b>🔊 Testar voz</b> se não ouvir as respostas.</li>
         <li><b>Por voz:</b> toque no microfone dourado de qualquer agente, fale o pedido e toque de novo para enviar. Cada resposta tem o botão <b>🔊 Ouvir</b>; ligue <b>Voz</b> no topo para ouvir todas automaticamente. Se o microfone não aparecer, use o microfone do teclado do celular.</li>
       </ol><button class="btn ghost sm" style="margin-top:12px" data-goto="tAss">Ir para o Assistente</button></div></details>
       <details class="ajm"><summary>7. Corretores e acessos <span class="tagm">Só master</span></summary><div class="hb"><ol>
@@ -1643,6 +1663,57 @@ $('#mkIn').addEventListener('submit',e=>{e.preventDefault();const t=$('#mkT').va
 $('#mkQk').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)mkAsk(b.dataset.q)});
 mkSay('Olá! Sou o agente de marketing da KEG Melo. Crio posts, roteiros de Reels, anúncios para Meta e portais, mensagens de WhatsApp e um calendário de conteúdo com os imóveis reais da carteira. Escolha um atalho ou peça do seu jeito.');
 
+/* ---------- Java: agente master por voz ---------- */
+let jvConv=[],jvBusy=false,jvOn=false,jvRec=null,jvWake=false,jvTimer=null,jvBuf='';
+const WAKE=/\b(java|jáva|djava|jarvis|já\s?va)\b[\s,.!:-]*/i;
+function jvTools(){const t=[...AI_TOOLS,...JR_TOOLS,...MK_TOOLS.filter(x=>x.name!=='buscar_imoveis')];return isMaster()?t.concat(CS_TOOLS):t}
+function jvSys(){const m=ME()||{};return `Você é JAVA, o agente master por voz da KEG Melo Negócios Imobiliários (corretora Kelly Melo, CRECI 261224; CRECI-J 054965-J; Osasco, região Santa Maria). Hoje é ${fdate(today())}. Quem fala com você: ${m.nome||'equipe'} (${isMaster()?'master':'corretor'}).
+Você reúne todos os especialistas da imobiliária: assistente do CRM (leads, imóveis, captações, agenda), consultor jurídico imobiliário (contratos e leis, usando o boletim de leis), marketing (posts, anúncios, WhatsApp)${isMaster()?' e gestão e tributos (caixa, comissões, impostos)':''}.
+Regras:
+- Use as ferramentas para consultar dados reais antes de responder. Nunca invente números, nomes ou leis.
+- Sua resposta será LIDA EM VOZ ALTA: fale como uma pessoa, em frases curtas, sem tabelas, sem listas longas, sem markdown e sem emojis. No máximo 6 frases, salvo se pedirem detalhe ou um texto pronto (post, mensagem, cláusula): aí entregue o texto completo.
+- Comece direto pela resposta. Termine, quando fizer sentido, com uma pergunta curta de próximo passo.
+- Você só consulta; não altera nada no CRM. Para mudar algo, diga onde tocar.
+- Em dúvida jurídica séria recomende advogado; em impostos, confirmar com a contadora.`}
+function jvSay(t,me){const d=document.createElement('div');d.className='bub'+(me?' me':'');d.innerHTML=t;$('#jvMsgs').appendChild(d);$('#jvMsgs').scrollTop=1e9;return d}
+function jvState(s,txt){$('#jvOrb').dataset.st=s;$('#jvSt').textContent=txt}
+async function jvAsk(t){if(jvBusy||!t)return;if(!sampleFn){jvSay(esc(t),1);const d=jvSay('O Java precisa da IA do Claude, que não está disponível neste acesso.');spk(d);return}
+  jvBusy=true;jvPause();jvState('think','Pensando…');jvSay(esc(t),1);jvConv.push({role:'user',content:t});jvConv=jvConv.slice(-10);if(jvConv[0].role!=='user')jvConv.shift();
+  const d=jvSay('…');const msgs=jvConv.map((x,i)=>i===jvConv.length-1?{role:'user',content:jvSys()+'\n\n---\nPedido: '+x.content}:x);
+  let txt='';try{const r=await sampleFn(msgs,{tools:jvTools(),cache:false,onText:({text})=>{if(text){d.innerHTML=md(text);$('#jvMsgs').scrollTop=1e9}}});txt=r.text||'Não consegui responder agora.';d.innerHTML=md(txt);jvConv.push({role:'assistant',content:txt})}
+  catch(e){jvConv.pop();txt=e&&e.code==='rate_limited'?'O limite de uso da IA foi atingido por agora. Tente de novo em alguns minutos.':'Não consegui falar com a IA agora. Tente de novo.';d.textContent=txt}
+  jvBusy=false;jvState('speak','Falando…');
+  const t2=d.textContent.trim();d.dataset.t=t2;const b=document.createElement('button');b.type='button';b.className='spk';b.textContent='🔊 Ouvir';b.addEventListener('click',()=>{if(b.classList.contains('on'))stopSpeak();else speakNow(d.dataset.t,b)});d.appendChild(b);
+  speakNow(t2,b);jvAfterSpeak(b)}
+function jvAfterSpeak(b){const w=setInterval(()=>{if(!b.classList.contains('on')){clearInterval(w);jvResume()}},300)}
+/* escuta: modo contínuo com reconhecimento do navegador; senão, toque para falar */
+function jvPause(){if(jvRec){jvRec._paused=true;try{jvRec.stop()}catch(e){}}}
+function jvResume(){if(jvOn&&SR){jvListen()}else jvState('idle',SR?'Toque no Java para ativar':'Toque no Java e fale o seu pedido')}
+function jvHandle(text,final){text=text.trim();if(!text)return;
+  if(!jvWake){const m=text.match(WAKE);if(!m)return;jvWake=true;jvBuf=text.slice(m.index+m[0].length);jvState('wake','Pode falar…');try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
+  else jvBuf=text.replace(WAKE,'');
+  clearTimeout(jvTimer);jvTimer=setTimeout(()=>{const q=jvBuf.trim();jvWake=false;jvBuf='';if(q.length>2)jvAsk(q);else{jvState('wake','Sim? Pode falar…');jvWake=true;jvTimer=setTimeout(()=>{jvWake=false;jvState('listen','Diga "Java" e faça o seu pedido')},7000)}},final?1300:2600)}
+function jvListen(){if(!SR||jvBusy)return;try{jvRec&&jvRec.abort()}catch(e){}
+  const r=new SR();jvRec=r;r.lang='pt-BR';r.continuous=true;r.interimResults=true;jvState(jvWake?'wake':'listen',jvWake?'Pode falar…':'Diga "Java" e faça o seu pedido');
+  r.onresult=ev=>{let all='';let fin=false;for(let i=ev.resultIndex;i<ev.results.length;i++){all+=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin=true}jvHandle(all,fin)};
+  r.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){jvOn=false;jvTogUI();jvState('idle','O microfone não foi liberado aqui. Toque no Java para falar (modo toque).');r._dead=true}};
+  r.onend=()=>{if(r!==jvRec||r._paused||r._dead)return;if(jvOn&&!jvBusy)setTimeout(()=>{if(jvOn&&!jvBusy&&r===jvRec)jvListen()},250)};
+  try{r.start()}catch(e){}}
+function jvTogUI(){$('#jvAlways').setAttribute('aria-pressed',jvOn);$('#jvAlways').textContent=jvOn?'Escuta contínua: ligada':'Escuta contínua: desligada'}
+$('#jvAlways').addEventListener('click',()=>{if(!SR){jvState('idle','Este aparelho não permite escuta contínua. Toque no Java para falar.');return}jvOn=!jvOn;jvTogUI();setVoice(true);if(jvOn)jvListen();else{jvPause();jvState('idle','Toque no Java para falar')}});
+/* modo toque: microfone do Claude (ditado) ou do navegador */
+$('#jvOrb').addEventListener('click',()=>{setVoice(true);
+  if(jvBusy)return;if($('#jvOrb').dataset.st==='speak'){stopSpeak();return}
+  if(dict){if(dict.active()){dict.stop().catch(()=>{});return}
+    vT=null;jvBuf='';jvState('wake','Pode falar… toque de novo para enviar');
+    const un=[dict.onFinal(({text})=>{jvBuf+=text;clearTimeout(jvTimer);jvTimer=setTimeout(()=>dict.stop().catch(()=>{}),1800)}),dict.onPartial(({text})=>{if(text){clearTimeout(jvTimer);$('#jvSt').textContent=text}}),
+      dict.onState(({state,reason})=>{if(state==='idle'){un.forEach(f=>f());const q=jvBuf.replace(WAKE,'').trim();jvBuf='';if(q)jvAsk(q);else jvState('idle',reason==='not_granted'?'O microfone não foi autorizado.':'Toque no Java para falar')}})];
+    dict.start({language:'pt-BR'}).catch(e=>{un.forEach(f=>f());jvState('idle',e&&e.code==='not_granted'?'O microfone não foi autorizado neste site.':'Não consegui ligar o microfone. Escreva abaixo.')});return}
+  if(SR){jvWake=true;jvState('wake','Pode falar…');if(!jvOn)jvListen();return}
+  jvState('idle','Este aparelho não libera o microfone aqui. Use o microfone do teclado na caixa abaixo.')});
+$('#jvIn').addEventListener('submit',e=>{e.preventDefault();const t=$('#jvT').value.trim();$('#jvT').value='';if(t){setVoice(true);jvAsk(t)}});
+jvSay('Olá! Eu sou o Java, o agente master da KEG Melo. Toque no círculo e fale comigo, ou ligue a escuta contínua e diga "Java" seguido do seu pedido. Eu consulto leads, imóveis, contratos, marketing e finanças e respondo em voz alta.');
+
 /* ---------- assistente com IA (Claude) ---------- */
 let sampleFn=null,conv=[],aiBusy=false,aiCtl=null;
 const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
@@ -1849,8 +1920,8 @@ async function voiceInit(){try{dict=await claude.use('dictation')}catch(e){}try{
   if(dict||SR)$$('[data-mic]').forEach(x=>x.classList.remove('hide'));else vHint('Para falar, use o microfone do teclado do celular e toque em Enviar. Toque em 🔊 Ouvir numa resposta para escutar.');
 }
 /* ---------- central de agentes ---------- */
-const AGS={crm:['Assistente do CRM','Leads, imóveis, captações, mensagens de WhatsApp e anúncios.'],jur:['Consultor jurídico imobiliário','Contratos, leis de imóveis e revisão do documento aberto. Usa o boletim de atualizações das leis.'],mkt:['Agente de marketing','Posts, roteiros de Reels, anúncios para Meta e portais, WhatsApp e calendário, com os imóveis reais.'],fin:['Consultor de gestão e tributos','Caixa, comissões, regime tributário e impostos, com os números da Contabilidade.']};
-let agCur='crm';
+const AGS={java:['Java · agente master','Fala com você por voz e chama todos os especialistas: CRM, jurídico, marketing e gestão.'],crm:['Assistente do CRM','Leads, imóveis, captações, mensagens de WhatsApp e anúncios.'],jur:['Consultor jurídico imobiliário','Contratos, leis de imóveis e revisão do documento aberto. Usa o boletim de atualizações das leis.'],mkt:['Agente de marketing','Posts, roteiros de Reels, anúncios para Meta e portais, WhatsApp e calendário, com os imóveis reais.'],fin:['Consultor de gestão e tributos','Caixa, comissões, regime tributário e impostos, com os números da Contabilidade.']};
+let agCur='java';
 function agSel(k){if(k==='fin'&&!isMaster())k='crm';agCur=k;$$('.agc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ag===k));$$('[data-agp]').forEach(p=>p.classList.toggle('hide',p.dataset.agp!==k));
   $('#agN').textContent=AGS[k][0];$('#agD').textContent=AGS[k][1];vHint('')}
 $$('.agc').forEach(b=>b.addEventListener('click',()=>{agSel(b.dataset.ag);if(innerWidth<900)$('.agp').scrollIntoView({block:'start',behavior:'smooth'})}));
