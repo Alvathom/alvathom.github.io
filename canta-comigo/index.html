@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Canta comigo | Alvathom</title>
+<meta name="description" content="Karaokê das músicas do compositor Alvathom: a letra acende no ritmo da música para você cantar junto.">
+<meta property="og:title" content="Canta comigo | Alvathom">
+<meta property="og:description" content="Escolha uma música e cante junto com a letra na tela.">
+<meta property="og:image" content="../alvathom-estudio.jpg">
+<meta name="theme-color" content="#0a1124">
+<link rel="icon" href="../alvathom-favicon.png">
+<link rel="apple-touch-icon" href="../alvathom-favicon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Palco de karaokê: noite de baile do site, a letra como luz de palco */
+:root{--bg:#0a1124;--surface:#141c38;--fg:#eef0ff;--muted:#a3a9cc;--accent:#a565ff;--gold:#d8b46a;--line:#26305a;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;--body:"Figtree",ui-sans-serif,system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--fg);font:17px/1.55 var(--body);overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+h1,h2{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-weight:600;font-size:15px}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1a1405}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:18px 0 8px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top a.back{text-decoration:none;color:var(--muted);font-weight:600;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.top a.back img{width:32px;height:32px;border-radius:8px}
+.hero{padding:12px 0 20px}
+.hero h1{font-size:clamp(36px,7vw,52px)}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);margin:8px 0 0;max-width:60ch}
+</style>
+<header class="top"><div class="wrap">
+  <a class="back" href="../"><img src="../alvathom-favicon.png" alt="" width="32" height="32">Alvathom</a>
+  <a class="back" href="#sincronizar" id="to-sync" hidden>Modo sincronizar</a>
+</div></header>
+
+<!-- ═════════ VISITANTE ═════════ -->
+<main id="view-sing">
+  <style>
+  .picker{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px}
+  .pick{flex:none;scroll-snap-align:start;width:150px;padding:0;border:0;background:none;text-align:left}
+  .pick img{width:150px;height:150px;border-radius:14px;object-fit:cover;display:block;border:2px solid transparent;background:var(--surface)}
+  .pick.on img{border-color:var(--gold)}
+  .pick b{display:block;font-size:15px;margin-top:8px;line-height:1.25}
+  .stage{position:relative;border-radius:22px;overflow:hidden;background:#060a18;min-height:min(68dvh,620px);display:grid;grid-template-rows:1fr auto;isolation:isolate}
+  .stage .bgimg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(40px) brightness(.35) saturate(1.3);z-index:-1;transition:background-image .4s}
+  .lyr{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:32px 20px;gap:14px}
+  .lyr .tag{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;min-height:20px}
+  .lyr .prev{color:#ffffff55;font-size:clamp(16px,3vw,20px)}
+  .lyr .now{font-family:var(--display);font-weight:800;font-size:clamp(28px,6.5vw,52px);line-height:1.12;max-width:22ch;text-wrap:balance;
+    background:linear-gradient(90deg,var(--gold) var(--p,0%),#fff var(--p,0%));-webkit-background-clip:text;background-clip:text;color:transparent;transition:opacity .25s}
+  .lyr .next{color:#ffffffaa;font-size:clamp(18px,3.6vw,24px);font-weight:500}
+  .lyr .count{font-family:var(--display);font-size:72px;color:var(--gold);font-weight:800}
+  .bar{display:flex;align-items:center;gap:12px;padding:14px 18px 18px;background:linear-gradient(transparent,#000a)}
+  .play{width:56px;height:56px;border-radius:50%;border:0;background:var(--gold);color:#1a1405;display:grid;place-items:center;flex:none}
+  .play svg{width:24px;height:24px;fill:currentColor}
+  .seek{flex:1;accent-color:var(--gold);height:28px}
+  .time{font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .icon{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff14;display:grid;place-items:center;flex:none}
+  .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:18px 0 6px;flex-wrap:wrap}
+  .meta h2{font-size:clamp(24px,4vw,32px)}
+  .meta small{color:var(--muted)}
+  .empty{padding:48px 20px;text-align:center;color:var(--muted)}
+  .stage:fullscreen{border-radius:0}
+  @media(max-width:600px){.time{display:none}.stage{min-height:60dvh}}
+  </style>
+  <section class="hero"><div class="wrap">
+    <h1>Canta <span>comigo</span></h1>
+    <p>Escolha uma música do Alvathom, dê o play e cante junto. A letra acende na hora certa.</p>
+  </div></section>
+  <section class="wrap">
+    <div class="picker" id="picker"></div>
+    <div id="sing-empty" class="empty" hidden>
+      <div style="font-size:44px">🎤</div>
+      <p>As primeiras músicas para cantar junto chegam em breve.</p>
+      <a class="btn" href="../" style="display:inline-flex;align-items:center;text-decoration:none">Ouvir as músicas no site</a>
+    </div>
+    <div id="sing-box" hidden>
+      <div class="meta"><h2 id="s-title"></h2><small id="s-sub">Letra e música: Alvathom</small></div>
+      <div class="stage" id="stage">
+        <div class="bgimg" id="s-bg"></div>
+        <div class="lyr" aria-live="polite">
+          <div class="tag" id="s-tag"></div>
+          <div class="prev" id="s-prev"></div>
+          <div class="now" id="s-now">Toque no play e cante junto</div>
+          <div class="next" id="s-next"></div>
+        </div>
+        <div class="bar">
+          <button class="play" id="s-play" aria-label="Tocar"><svg viewBox="0 0 24 24" id="s-ic"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <input type="range" class="seek" id="s-seek" min="0" max="1000" value="0" aria-label="Posição da música">
+          <span class="time" id="s-time">0:00 / 0:00</span>
+          <button class="icon" id="s-full" aria-label="Tela cheia">⛶</button>
+        </div>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin:14px 0 40px">Dica: deixe o celular deitado e toque em ⛶ para a letra ficar grande.</p>
+    </div>
+  </section>
+</main>
+
+<!-- ═════════ SINCRONIZAR (para o Carlos) ═════════ -->
+<main id="view-sync" hidden>
+  <style>
+  .sync{padding-bottom:60px}
+  .sync h1{font-size:clamp(30px,6vw,44px);margin:8px 0 6px}
+  .sync p.lead{color:var(--muted);margin:0 0 18px}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+  .step h2{font-size:20px;margin-bottom:10px}
+  .step label{display:block;font-size:14px;color:var(--muted);margin:6px 0}
+  select,textarea{width:100%;font:16px/1.5 var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+  textarea{min-height:220px;resize:vertical}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .tap{width:100%;min-height:150px;border-radius:20px;border:0;background:var(--gold);color:#1a1405;font-family:var(--display);font-weight:800;font-size:clamp(22px,5vw,30px);padding:16px;line-height:1.15;touch-action:manipulation}
+  .tap small{display:block;font-family:var(--body);font-weight:600;font-size:14px;opacity:.7;margin-bottom:6px}
+  .tap:active{transform:scale(.98)}
+  .done-list{max-height:260px;overflow:auto;font-size:14px;margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+  .done-list div{display:flex;gap:10px;padding:3px 0}
+  .done-list span{color:var(--gold);font-variant-numeric:tabular-nums;flex:none;width:64px}
+  .done-list .todo{color:var(--muted)}
+  .ok{color:#7ee2a8;font-size:14px;margin-top:8px;min-height:20px}
+  </style>
+  <section class="wrap sync">
+    <h1>Sincronizar letra</h1>
+    <p class="lead">Página só para você. Toque no botão dourado no começo de cada verso enquanto a música toca. No fim, copie o resultado e mande para o Claude publicar.</p>
+
+    <div class="step">
+      <h2>1. Música e letra</h2>
+      <label for="y-song">Música</label>
+      <select id="y-song"></select>
+      <div class="row">
+        <button class="btn" id="y-file-btn">Usar um MP3 do celular</button>
+        <input type="file" id="y-file" accept="audio/*" hidden>
+        <span id="y-file-name" style="color:var(--muted);font-size:14px"></span>
+      </div>
+      <label for="y-text" style="margin-top:14px">Letra (uma linha por verso; partes entre colchetes, como [Refrão], não precisam de toque)</label>
+      <textarea id="y-text" placeholder="[Verso 1]&#10;Primeira linha&#10;Segunda linha&#10;&#10;[Refrão]&#10;..."></textarea>
+    </div>
+
+    <div class="step">
+      <h2>2. Tocar e marcar</h2>
+      <div class="row" style="margin-top:0">
+        <button class="btn pri" id="y-start">▶ Começar do início</button>
+        <button class="btn" id="y-pause">⏸ Pausar</button>
+        <button class="btn" id="y-undo">↶ Desfazer última</button>
+        <span class="time" id="y-time">0:00</span>
+      </div>
+      <div class="row"><button class="tap" id="y-tap" disabled><small>Toque quando começar:</small><span id="y-tap-text">Primeiro toque em Começar</span></button></div>
+      <div class="done-list" id="y-list"></div>
+    </div>
+
+    <div class="step">
+      <h2>3. Resultado</h2>
+      <textarea id="y-lrc" style="min-height:160px;font-family:ui-monospace,monospace;font-size:14px" placeholder="Aparece aqui conforme você marca"></textarea>
+      <div class="row">
+        <button class="btn gold" id="y-copy">📋 Copiar resultado</button>
+        <button class="btn" id="y-test">🎤 Testar como visitante</button>
+      </div>
+      <div class="ok" id="y-ok"></div>
+    </div>
+  </section>
+</main>
+
+<audio id="au" preload="metadata"></audio>
+<script src="musicas.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const au=$('au');
+const SONGS=(window.CANTA||[]).slice();
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+// Letra com tempo: "[01:02.50]texto". Linhas "[Refrão]" sem tempo viram etiqueta da próxima.
+function parseLrc(txt){
+  const out=[];let tag='';
+  String(txt||'').split(/\r?\n/).forEach(line=>{
+    const ts=[...line.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)];
+    const text=line.replace(/\[\d+:\d+(?:\.\d+)?\]/g,'').trim();
+    if(!ts.length){ const m=line.trim().match(/^\[(.+)\]$/); if(m) tag=m[1]; return; }
+    if(!text) return;
+    ts.forEach(m=>out.push({t:parseInt(m[1])*60+parseFloat(m[2]),x:text,tag}));
+    tag='';
+  });
+  return out.sort((a,b)=>a.t-b.t);
+}
+const stamp=t=>{const m=Math.floor(t/60),s=(t-m*60).toFixed(2).padStart(5,'0');return `[${String(m).padStart(2,'0')}:${s}]`};
+
+// ═════════ VISITANTE ═════════
+let cur=null,lines=[],testLrc=null;
+function singable(){return SONGS.filter(s=>s.src&&s.lrc)}
+function renderPicker(){
+  const list=singable();
+  $('sing-empty').hidden=!!list.length || !!testLrc;
+  $('sing-box').hidden=!list.length && !testLrc;
+  $('picker').innerHTML=list.map(s=>`<button class="pick" data-id="${s.id}"><img src="${s.capa||'../alvathom-favicon-512.png'}" alt="" width="150" height="150" loading="lazy"><b></b></button>`).join('');
+  $('picker').querySelectorAll('.pick').forEach((b,i)=>b.querySelector('b').textContent=list[i].t);
+  $('picker').hidden=list.length<2;
+  if(list.length && !cur) choose(list[0]);
+}
+function choose(s,lrcOverride){
+  cur=s;lines=parseLrc(lrcOverride||s.lrc);
+  au.src=s.src;
+  $('s-title').textContent=s.t;
+  $('s-bg').style.backgroundImage=s.capa?`url("${s.capa}")`:'';
+  $('picker').querySelectorAll('.pick').forEach(b=>b.classList.toggle('on',b.dataset.id===s.id));
+  $('s-now').textContent='Toque no play e cante junto';$('s-prev').textContent='';$('s-next').textContent=lines[0]?.x||'';$('s-tag').textContent='';
+  $('s-now').style.setProperty('--p','0%');
+  setIcon(false);
+}
+$('picker').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;const s=SONGS.find(x=>x.id===b.dataset.id);if(s){au.pause();choose(s);}});
+function setIcon(p){$('s-ic').innerHTML=p?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4l13 8-13 8z"/>';$('s-play').setAttribute('aria-label',p?'Pausar':'Tocar')}
+$('s-play').onclick=()=>{if(au.paused)au.play().catch(()=>{});else au.pause()};
+au.addEventListener('play',()=>{setIcon(true)});
+au.addEventListener('pause',()=>{setIcon(false)});
+let dragging=false;
+$('s-seek').addEventListener('input',()=>{dragging=true});
+$('s-seek').addEventListener('change',()=>{if(au.duration)au.currentTime=$('s-seek').value/1000*au.duration;dragging=false});
+$('s-full').onclick=()=>{const st=$('stage');if(document.fullscreenElement)document.exitFullscreen();else st.requestFullscreen?.().then(()=>screen.orientation?.lock?.('landscape').catch(()=>{})).catch(()=>{})};
+let lastIdx=-2;
+function tick(){
+  if(!$('view-sing').hidden && cur){
+    const t=au.currentTime,d=au.duration||0;
+    if(!dragging)$('s-seek').value=d?t/d*1000:0;
+    $('s-time').textContent=fmt(t)+' / '+fmt(d);
+    let i=-1;for(let k=0;k<lines.length;k++){if(lines[k].t<=t)i=k;else break}
+    const first=lines[0];
+    if(i<0 && first && first.t-t<=3.2 && !au.paused){ // contagem antes do primeiro verso
+      $('s-now').textContent=Math.ceil(first.t-t)||'';$('s-now').style.setProperty('--p','0%');$('s-next').textContent=first.x;$('s-tag').textContent=first.tag||'';lastIdx=-3;
+    } else if(i!==lastIdx){
+      lastIdx=i;
+      $('s-prev').textContent=i>0?lines[i-1].x:'';
+      $('s-now').textContent=i>=0?lines[i].x:(au.currentTime>0?'♪':'Toque no play e cante junto');
+      $('s-next').textContent=lines[i+1]?.x||'';
+      let tag='';for(let k=i;k>=0;k--){if(lines[k].tag){tag=lines[k].tag;break}}
+      $('s-tag').textContent=tag;
+    }
+    if(i>=0){const a=lines[i].t,b=lines[i+1]?lines[i+1].t:Math.min(a+5,d||a+5);$('s-now').style.setProperty('--p',Math.max(0,Math.min(100,(t-a)/(b-a)*100))+'%')}
+  }
+  if(!$('view-sync').hidden){$('y-time').textContent=fmt(au.currentTime)}
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+if('mediaSession' in navigator){au.addEventListener('play',()=>{try{navigator.mediaSession.metadata=new MediaMetadata({title:cur?.t||'Canta comigo',artist:'Alvathom',artwork:cur?.capa?[{src:cur.capa}]:[]})}catch(e){}})}
+
+// ═════════ SINCRONIZAR ═════════
+let syncLines=[],marks=[],syncSong=null,localUrl=null;
+function fillSongs(){
+  $('y-song').innerHTML=SONGS.map((s,i)=>`<option value="${i}">${s.t.replace(/</g,'&lt;')}${s.src?'':' (sem MP3 no site)'}</option>`).join('');
+  loadSyncSong(0);
+}
+function loadSyncSong(i){
+  syncSong=SONGS[i];
+  const saved=ls.get('lrc_'+syncSong.id);
+  $('y-text').value=syncSong.letra||'';
+  if(saved){$('y-lrc').value=saved;$('y-ok').textContent='Seu último resultado desta música foi recuperado.'}
+  else{$('y-lrc').value=syncSong.lrc||'';$('y-ok').textContent=''}
+  if(!localUrl) au.src=syncSong.src||'';
+  marks=[];prepLines();
+}
+function prepLines(){
+  syncLines=[];let tag='';
+  $('y-text').value.split(/\r?\n/).forEach(l=>{l=l.trim();if(!l)return;const m=l.match(/^\[(.+)\]$/);if(m){tag=m[1];return}syncLines.push({x:l.replace(/^\[\d+:[\d.]+\]/,''),tag});tag=''});
+  renderSync();
+}
+function renderSync(){
+  const n=marks.length;
+  $('y-tap-text').textContent=syncLines[n]?syncLines[n].x:(syncLines.length?'Pronto! Todas as linhas marcadas 🎉':'Cole a letra acima');
+  $('y-list').innerHTML=syncLines.map((l,i)=>`<div class="${i<n?'':'todo'}"><span>${i<n?stamp(marks[i]).slice(1,-1):'—'}</span>${l.x.replace(/</g,'&lt;')}</div>`).join('');
+  const out=[];syncLines.forEach((l,i)=>{if(i>=n)return;if(l.tag)out.push('['+l.tag+']');out.push(stamp(marks[i])+l.x)});
+  if(n){$('y-lrc').value=out.join('\n');ls.set('lrc_'+syncSong.id,$('y-lrc').value)}
+  $('y-list').children[n]?.scrollIntoView({block:'nearest'});
+}
+$('y-song').addEventListener('change',e=>{localUrl=null;$('y-file-name').textContent='';au.pause();loadSyncSong(+e.target.value)});
+$('y-text').addEventListener('input',()=>{marks=[];prepLines()});
+$('y-file-btn').onclick=()=>$('y-file').click();
+$('y-file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(localUrl)URL.revokeObjectURL(localUrl);localUrl=URL.createObjectURL(f);au.src=localUrl;$('y-file-name').textContent=f.name});
+$('y-start').onclick=()=>{
+  if(!au.getAttribute('src')){$('y-ok').textContent='Esta música ainda não tem MP3 no site. Toque em "Usar um MP3 do celular".';return}
+  prepLines();if(!syncLines.length){$('y-ok').textContent='Cole a letra primeiro.';return}
+  marks=[];renderSync();au.currentTime=0;au.play().catch(()=>{});$('y-tap').disabled=false;$('y-ok').textContent='';
+};
+$('y-pause').onclick=()=>{if(au.paused)au.play().catch(()=>{});else au.pause()};
+au.addEventListener('pause',()=>{$('y-pause').textContent='▶ Continuar'});
+au.addEventListener('play',()=>{$('y-pause').textContent='⏸ Pausar'});
+function tap(){if($('y-tap').disabled||marks.length>=syncLines.length)return;marks.push(Math.max(0,au.currentTime-0.15));renderSync()}
+$('y-tap').addEventListener('pointerdown',e=>{e.preventDefault();tap()});
+$('y-tap').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}});
+$('y-undo').onclick=()=>{if(!marks.length)return;const t=marks.pop();au.currentTime=Math.max(0,t-3);renderSync()};
+$('y-copy').onclick=()=>{const v=$('y-lrc').value;if(!v.trim())return;
+  (navigator.clipboard?.writeText(v)||Promise.reject()).then(()=>$('y-ok').textContent='Copiado! Agora cole na conversa com o Claude.',()=>{$('y-lrc').select();$('y-ok').textContent='Selecionei o texto: toque e segure para copiar.'})};
+$('y-test').onclick=()=>{const v=$('y-lrc').value;if(!parseLrc(v).length){$('y-ok').textContent='Marque algumas linhas primeiro.';return}
+  testLrc=v;const s={...syncSong,src:localUrl||syncSong.src};au.pause();
+  history.replaceState(null,'',location.pathname);$('view-sync').hidden=true;$('view-sing').hidden=false;$('to-sync').hidden=false;window.scrollTo(0,0);
+  choose(s,v);
+  $('sing-empty').hidden=true;$('sing-box').hidden=false;$('picker').hidden=true;au.currentTime=0;au.play().catch(()=>{})};
+
+// ═════════ TELAS ═════════
+function route(){
+  const sync=location.hash==='#sincronizar';
+  $('view-sing').hidden=sync;$('view-sync').hidden=!sync;$('to-sync').hidden=true;
+  au.pause();
+  if(sync){localUrl=null;if(!syncSong)fillSongs();else loadSyncSong(+$('y-song').value)}
+  else if(!testLrc){cur=null;renderPicker()}
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',()=>{testLrc=null;route()});
+route();
+}
+</script>
+</body>
+</html>
