@@ -632,9 +632,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     const lab=$('disc-label'),img=$('disc-img');
     if(x.capa){img.src=x.capa;lab.classList.add('cv')}else{img.src='alvathom-icone.png';lab.classList.remove('cv')}
     list.querySelectorAll('li').forEach(li=>li.classList.toggle('sel',+li.dataset.i===cur));
-    try{if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:x.t,artist:'Alvathom',artwork:[{src:x.capa||'alvathom-icone.png'}]})}}catch(e){}
+    sessaoHero();
   }
-  function play(){err.hidden=true;const p=au.play();if(p&&p.catch)p.catch(()=>{err.hidden=false;setOn(false)})}
+  function sessaoHero(){
+    try{
+      if(!('mediaSession' in navigator)) return;
+      var x=TRACKS[cur];
+      navigator.mediaSession.metadata=new MediaMetadata({title:x.t,artist:'Alvathom',album:'Alvathom Music',artwork:[{src:x.capa||'alvathom-icone.png',sizes:'512x512',type:'image/jpeg'}]});
+      navigator.mediaSession.setActionHandler('play',function(){play()});
+      navigator.mediaSession.setActionHandler('pause',function(){au.pause()});
+      navigator.mediaSession.setActionHandler('previoustrack',function(){if(au.currentTime>3){au.currentTime=0;play()}else{load(cur-1);play()}});
+      navigator.mediaSession.setActionHandler('nexttrack',function(){load(cur+1);play()});
+    }catch(e){}
+  }
+  function play(){sessaoHero();err.hidden=true;const p=au.play();if(p&&p.catch)p.catch(()=>{err.hidden=false;setOn(false)})}
   function setOn(on){deck.classList.toggle('on',on);$('p-status').textContent=on?'Tocando agora':(au.currentTime>0?'Pausado':'Toque no disco para ouvir');$('p-play').setAttribute('aria-label',on?'Pausar':'Tocar');$('disc').setAttribute('aria-label',on?'Pausar música':'Tocar música')}
   function toggle(){au.paused?play():au.pause()}
   $('disc').addEventListener('click',toggle);
@@ -681,22 +692,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   var playBtn=document.querySelector('.mascote-musica');
   if(!playBtn) return;
   var FAIXAS=[
-    {t:"Pisadinha do Coração Elétrico",src:"musicas/pisadinha-do-coracao-eletrico.mp3"},
-    {t:"Eu sou o seu chão",src:"musicas/eu-sou-o-seu-chao.mp3"},
-    {t:"Chama no Olhar (versão Arrocha)",src:"musicas/chama-no-olhar-arrocha.mp3"},
-    {t:"Revoada Começou",src:"musicas/revoada-comecou.mp3"},
-    {t:"Perdido Entre Meus Mundos",src:"musicas/perdido-entre-meus-mundos.mp3"},
-    {t:"Arrocha Pizero",src:"musicas/arrocha-pizero.mp3"},
-    {t:"Romance Antigo",src:"musicas/romance-antigo.mp3"},
-    {t:"Vem Que Não Cansa (Raiz)",src:"musicas/vem-que-nao-cansa-raiz.mp3"},
-    {t:"Rap Que Mandou Se Apaixonar",src:"musicas/rap-que-mandou-se-apaixonar.mp3"},
-    {t:"Alvathom — The Anthem",src:"musicas/alvathom-the-anthem.mp3"},
-    {t:"Além do Eclipse",src:"musicas/alem-do-eclipse.mp3"},
-    {t:"Eclipse Lunar",src:"musicas/eclipse-lunar.mp3"},
-    {t:"Quem Mandou Se Apaixonar",src:"musicas/quem-mandou-se-apaixonar.mp3"},
-    {t:"Preta do Balanço (Clube Instrumental)",src:"musicas/preta-do-balanco.mp3"},
-    {t:"Nega Eli do Balanço",src:"musicas/nega-eli-do-balanco.mp3"},
-    {t:"Superado com Deboche",src:"musicas/superado-com-deboche.mp3"}
+    {t:"Pisadinha do Coração Elétrico",src:"musicas/pisadinha-do-coracao-eletrico.mp3",capa:"capa-pisadinha-do-coracao-eletrico.jpg"},
+    {t:"Eu sou o seu chão",src:"musicas/eu-sou-o-seu-chao.mp3",capa:"capa-eu-sou-o-seu-chao.jpg"},
+    {t:"Chama no Olhar (versão Arrocha)",src:"musicas/chama-no-olhar-arrocha.mp3",capa:"capa-chama-no-olhar.jpg"},
+    {t:"Revoada Começou",src:"musicas/revoada-comecou.mp3",capa:"capa-revoada-comecou.jpg"},
+    {t:"Perdido Entre Meus Mundos",src:"musicas/perdido-entre-meus-mundos.mp3",capa:"capa-perdido-entre-meus-mundos.jpg"},
+    {t:"Arrocha Pizero",src:"musicas/arrocha-pizero.mp3",capa:"capa-arrocha-pizero.jpg"},
+    {t:"Romance Antigo",src:"musicas/romance-antigo.mp3",capa:"capa-romance-antigo.jpg"},
+    {t:"Vem Que Não Cansa (Raiz)",src:"musicas/vem-que-nao-cansa-raiz.mp3",capa:"capa-vem-que-nao-cansa.jpg"},
+    {t:"Rap Que Mandou Se Apaixonar",src:"musicas/rap-que-mandou-se-apaixonar.mp3",capa:"capa-rap-que-mandou-se-apaixonar.jpg"},
+    {t:"Alvathom — The Anthem",src:"musicas/alvathom-the-anthem.mp3",capa:"capa-alvathom-the-anthem.jpg"},
+    {t:"Além do Eclipse",src:"musicas/alem-do-eclipse.mp3",capa:"capa-alem-do-eclipse.jpg"},
+    {t:"Eclipse Lunar",src:"musicas/eclipse-lunar.mp3",capa:"capa-eclipse-lunar.jpg"},
+    {t:"Quem Mandou Se Apaixonar",src:"musicas/quem-mandou-se-apaixonar.mp3",capa:"capa-quem-mandou-se-apaixonar.jpg"},
+    {t:"Preta do Balanço (Clube Instrumental)",src:"musicas/preta-do-balanco.mp3",capa:"capa-preta-do-balanco.jpg"},
+    {t:"Nega Eli do Balanço",src:"musicas/nega-eli-do-balanco.mp3",capa:"capa-nega-eli-do-balanco.jpg"},
+    {t:"Superado com Deboche",src:"musicas/superado-com-deboche.mp3",capa:"capa-superado-com-deboche.jpg"}
   ];
   var idx=8; /* Rap Que Mandou Se Apaixonar — a música do Thomas */
   var audio=new Audio();
@@ -705,6 +716,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     var nome=FAIXAS[idx].t;
     playBtn.textContent=tocando?'⏸ Pausar "'+nome+'"':'▶ Tocar "'+nome+'"';
     playBtn.setAttribute('aria-pressed',tocando?'true':'false');
+  }
+  function sessao(){
+    try{
+      if(!('mediaSession' in navigator)) return;
+      var f=FAIXAS[idx];
+      navigator.mediaSession.metadata=new MediaMetadata({title:f.t,artist:'Alvathom',album:'Alvathom Music',artwork:[{src:f.capa||'alvathom-icone.png',sizes:'512x512',type:'image/jpeg'}]});
+      navigator.mediaSession.setActionHandler('play',function(){tocar()});
+      navigator.mediaSession.setActionHandler('pause',function(){audio.pause()});
+      navigator.mediaSession.setActionHandler('previoustrack',function(){carregar(idx-1,true)});
+      navigator.mediaSession.setActionHandler('nexttrack',function(){carregar(idx+1,true)});
+    }catch(e){}
   }
   function tocar(){
     var p=audio.play();
@@ -727,6 +749,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   });
   audio.addEventListener('play',function(){
     rotulo(true);
+    sessao();
     var hero=document.getElementById('p-audio');
     if(hero&&!hero.paused) hero.pause();
   });
