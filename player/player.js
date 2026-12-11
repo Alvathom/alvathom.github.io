@@ -233,6 +233,26 @@ export function initPlayer(ids) {
     }
   }
 
+  // Controles do celular: o botão de mídia do Android (fora do site, com a
+  // tela bloqueada) só mostra anterior/próxima quando a página registra
+  // os atalhos — a capa e o título já apareciam, os botões não.
+  function sessao(faixa) {
+    try {
+      if (!("mediaSession" in navigator)) return;
+      const grupo = GROUPS.find((g) => g.id === faixa.grupo);
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: faixa.t,
+        artist: "Alvathom",
+        album: "Alvathom Music",
+        artwork: grupo ? [{ src: grupo.img, sizes: "512x512", type: "image/svg+xml" }] : [],
+      });
+      navigator.mediaSession.setActionHandler("play", () => { try { wavesurfer.play(); } catch (e) {} });
+      navigator.mediaSession.setActionHandler("pause", () => { try { wavesurfer.pause(); } catch (e) {} });
+      navigator.mediaSession.setActionHandler("previoustrack", () => stepPlayable(-1));
+      navigator.mediaSession.setActionHandler("nexttrack", () => stepPlayable(1));
+    } catch (e) {}
+  }
+
   function loadTrack(index, autoPlay = false) {
     currentIndex = (index + TRACKS.length) % TRACKS.length;
     const faixa = TRACKS[currentIndex];
@@ -261,6 +281,7 @@ export function initPlayer(ids) {
     statusEl.textContent = "Gerando onda...";
     durEl.textContent = faixa.dur || "--:--";
     wavesurfer.load(faixa.src);
+    sessao(faixa);
 
     wavesurfer.once("ready", () => {
       ready = true;
