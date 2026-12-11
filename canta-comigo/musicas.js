@@ -17,7 +17,7 @@ window.CANTA = [
   {
     id: "quem-mandou-se-apaixonar",
     t: "Quem Mandou Se Apaixonar",
-    src: "",
+    src: "../musicas/quem-mandou-se-apaixonar.mp3",
     capa: "../capa-quem-mandou-se-apaixonar.jpg",
     letra: "[Verso 1]\nEu amei e sofri\nDei de tudo e mesmo assim me perdi\nFiz de você meu mundo inteiro\nE no fim cê só brincou com o meu sentimento verdadeiro\n[Pré-refrão]\nMas olha eu aqui de pé\nAprendendo como é\n[Refrão]\nQuem mandou cê se apaixonar\nE depois não saber cuidar?\nAgora aguenta me ver assim\nSem você, melhor pra mim\nEu amei, eu sofri, mas passou\nHoje a dor já não tem mais valor\nCê achou que eu ia implorar\nMas eu vim foi me libertar\n[Verso 2]\nAgora eu vou sair por aí, por aí\nSer feliz, cuidar de mim\nVou beber, beijar quantas bocas der\nSem dar satisfação pra ninguém que quiser\nSe é loucura, deixa ser\nHoje eu só quero viver\nE eu só volto a amar alguém\nQuando essa dor não existir mais também\n[Pré-refrão]\nSe doeu, me fortaleceu\nHoje eu sou mais eu\n[Refrão]\nQuem mandou cê se apaixonar\nE depois não saber cuidar?\nAgora aguenta me ver assim\nSem você, melhor pra mim\nEu amei, eu sofri, mas passou\nHoje a dor já não tem mais valor\nCê achou que eu ia implorar\nMas eu vim foi me libertar\n[Ponte]\nE se bater saudade, aguenta aí\nPorque eu não vou voltar pra te acudir\nCê perdeu quem te dava amor de verdade\nAgora vive só de lembrança e saudade\n[Final]\nEu amei… mas agora acabou\nQuem perdeu foi você, não fui eu que errou\nE se um dia quiser voltar atrás\nVai lembrar que eu segui… e não volto nunca mais",
     lrc: ""
@@ -25,9 +25,17 @@ window.CANTA = [
   {
     id: "superado-com-deboche",
     t: "Superado com Deboche",
-    src: "",
+    src: "../musicas/superado-com-deboche.mp3",
     capa: "../capa-superado-com-deboche.jpg",
     letra: "[Verso 1]\nCê jurou que era pra sempre, eu acreditei\nFiz planos, dei meu mundo, tudo eu te dei\nMas na calada da noite cê me enganou\nTrocou o certo pelo errado e nem ligou\n[Pré-refrão]\nEu quase me perdi\nMas olha eu aqui\n[Refrão]\nTô sofrendo nada, tô é dando risada\nDe quem me perdeu e hoje não tem nada\nCê achou que eu ia chorar por você\nMas eu virei o jogo, cê vai ter que ver\nAgora eu tô bem, melhor que antes\nLivre, leve, desapegante\nE se doer em você, pode acreditar\nÉ só saudade do que não vai voltar\n[Verso 2]\nPosta indireta, tenta me atingir\nMas quem tá mal é você, dá pra perceber daí\nEu segui em frente, nem olhei pra trás\nCoração que aprende não se engana mais\n[Pré-refrão]\nDoeu, não vou negar\nMas foi pra eu acordar\n[Refrão]\nTô sofrendo nada, tô é dando risada\nDe quem me perdeu e hoje não tem nada\nCê achou que eu ia chorar por você\nMas eu virei o jogo, cê vai ter que ver\nAgora eu tô bem, melhor que antes\nLivre, leve, desapegante\nE se doer em você, pode acreditar\nÉ só saudade do que não vai voltar\n[Ponte]\nBloqueei seu nome, sua foto e ligação\nMas desbloqueei foi meu coração\nCê era problema, eu virei solução\nE hoje eu brindo a minha libertação\n[Final]\nSe um dia lembrar, lembra com respeito\nPerdeu quem te amava do jeito perfeito\nE eu? Tô vivendo minha melhor versão\nObrigado por ter quebrado meu coração",
+    lrc: ""
+  },
+  {
+    id: "chama-no-olhar",
+    t: "Chama no Olhar (versão Arrocha)",
+    src: "../musicas/chama-no-olhar-arrocha.mp3",
+    capa: "../capa-chama-no-olhar.jpg",
+    letra: "[Verso 1]\nVem cá, meu bem! Vem!\nVi você chegando devagar\nDesse jeito que me faz parar\nMe faz parar!\nSeu sorriso acende a escuridão\nE bagunça todo esse meu coração\n[Pré-refrão]\nBaby, eu não consigo esconder\nEsse fogo que eu sinto por você\n[Refrão]\nÉ a chama\nNo seu olhar\nMe puxando pra te amar\nNão, não tem como eu fugir\nVocê nasceu pra mim\nSó pra mim\n[Verso 2]\nÉ beijo, é calor, é desejo\nSem pudor, se você segue sim\nEu não largo, eu não largo mais de ti\nVem!\nChega mais perto!\nTeu perfume ficou no ar\nE o mundo todo até parou de girar\nQuando você me olhou assim\nFoi tipo um raio lá dentro de mim\n[Pré-refrão]\nBaby, eu não consigo esconder\nEsse fogo que eu sinto por você\n[Refrão]\nÉ a chama\nNo seu olhar\nMe puxando pra te amar\nNão, não tem como eu fugir\nVocê nasceu pra mim\n[Ponte]\nOh, baby\nVem pra cá\nDeixa eu te mostrar\nQue esse amor não vai acabar\nNão vai acabar\nNão vai acabar\n[Final]\nÉ chama no seu olhar\nÉ a chama no seu olhar\nMe puxando pra te amar\nÉ loucura, é paixão\nÉ você no meu coração\nSe quiser se entregar\nEu nasci\nPra te amar\nIsso mesmo, vem!\nIsso mesmo, vem!\nIsso mesmo, vem!",
     lrc: ""
   }
 ];
