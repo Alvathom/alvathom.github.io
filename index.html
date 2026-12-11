@@ -505,6 +505,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .mascote-card.waving .mascote-img img{animation:mascote-aceno .8s ease}
 @keyframes mascote-aceno{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg) scale(1.03)}60%{transform:rotate(2deg) scale(1.03)}}
 .mascote-fala{background:var(--surface);border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin:12px 0 0;font-size:1rem;color:var(--fg)}
+.mascote-musica{display:block;width:100%;margin:12px 0 0;padding:12px 14px;border:1px solid var(--gold);border-radius:12px;background:transparent;color:var(--gold);font:inherit;font-weight:700;cursor:pointer;text-align:center}
+.mascote-musica:hover{background:rgba(212,175,55,.12)}
+.mascote-musica[aria-pressed="true"]{background:var(--gold);color:#160a2e}
+.mascote-musica-note{font-size:.9rem;color:var(--muted);text-align:center;margin:8px 0 0}
 .mascote-card .card-actions{justify-content:center}
 </style>
 <section class="contact" id="mascotes">
@@ -526,6 +530,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <h3>Thomas</h3>
         <p>O apresentador — comanda o Alvathom Notícias com o irmão.</p>
         <p class="mascote-fala" hidden>Oi, eu sou o Thomas! Eu apresento o Alvathom Notícias com o meu irmão. 🎙️</p>
+        <button type="button" class="mascote-musica" data-src="musicas/quem-mandou-se-apaixonar.mp3" aria-pressed="false">▶ Tocar "Quem Mandou Se Apaixonar"</button>
+        <p class="mascote-musica-note">A música do Thomas — feita pelo Carlos e pelo Thomas.</p>
         <div class="card-actions"><a href="/player/">Ouvir músicas</a><a href="/canta-comigo/">Canta Comigo</a></div>
       </div>
       <div class="card">
@@ -650,7 +656,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       if(fala) fala.hidden=!fala.hidden;
       card.classList.remove('waving'); void card.offsetWidth; card.classList.add('waving');
     }
-    card.addEventListener('click',function(e){ if(e.target.closest('a')) return; falar(); });
+    card.addEventListener('click',function(e){ if(e.target.closest('a,button')) return; falar(); });
     card.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); falar(); }});
     card.addEventListener('pointermove',function(e){
       if(e.pointerType==='touch'||!img) return;
@@ -659,6 +665,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     });
     card.addEventListener('pointerleave',function(){ if(img) img.style.transform=''; });
   });
+})();
+</script>
+
+<script>
+(function(){
+  var btn=document.querySelector('.mascote-musica');
+  if(!btn) return;
+  var audio=new Audio(btn.getAttribute('data-src'));
+  audio.preload='none';
+  function rotulo(tocando){
+    btn.textContent=tocando?'⏸ Pausar "Quem Mandou Se Apaixonar"':'▶ Tocar "Quem Mandou Se Apaixonar"';
+    btn.setAttribute('aria-pressed',tocando?'true':'false');
+  }
+  btn.addEventListener('click',function(){
+    if(audio.paused){ var p=audio.play(); if(p&&p.catch) p.catch(function(){}); }
+    else { audio.pause(); }
+  });
+  audio.addEventListener('play',function(){ rotulo(true); });
+  audio.addEventListener('pause',function(){ rotulo(false); });
+  audio.addEventListener('ended',function(){ rotulo(false); });
 })();
 </script>
 
