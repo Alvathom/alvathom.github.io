@@ -508,6 +508,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .mascote-musica{display:block;width:100%;margin:12px 0 0;padding:12px 14px;border:1px solid var(--gold);border-radius:12px;background:transparent;color:var(--gold);font:inherit;font-weight:700;cursor:pointer;text-align:center}
 .mascote-musica:hover{background:rgba(212,175,55,.12)}
 .mascote-musica[aria-pressed="true"]{background:var(--gold);color:#160a2e}
+.mascote-player{display:flex;gap:8px;align-items:stretch;margin:12px 0 0}
+.mascote-player .mascote-musica{flex:1;margin:0;min-width:0}
+.mascote-skip{flex:0 0 auto;padding:12px 14px;border:1px solid var(--gold);border-radius:12px;background:transparent;color:var(--gold);font:inherit;font-weight:700;cursor:pointer}
+.mascote-skip:hover{background:rgba(212,175,55,.12)}
 .mascote-musica-note{font-size:.9rem;color:var(--muted);text-align:center;margin:8px 0 0}
 .mascote-card .card-actions{justify-content:center}
 </style>
@@ -530,7 +534,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <h3>Thomas</h3>
         <p>O apresentador — comanda o Alvathom Notícias com o irmão.</p>
         <p class="mascote-fala" hidden>Oi, eu sou o Thomas! Eu apresento o Alvathom Notícias com o meu irmão. 🎙️</p>
-        <button type="button" class="mascote-musica" data-src="musicas/rap-que-mandou-se-apaixonar.mp3" aria-pressed="false">▶ Tocar "Rap Que Mandou Se Apaixonar"</button>
+        <div class="mascote-player">
+          <button type="button" class="mascote-skip" data-skip="-1" aria-label="Música anterior">⏮</button>
+          <button type="button" class="mascote-musica" aria-pressed="false">▶ Tocar "Rap Que Mandou Se Apaixonar"</button>
+          <button type="button" class="mascote-skip" data-skip="1" aria-label="Próxima música">⏭</button>
+        </div>
         <p class="mascote-musica-note">A música do Thomas — feita pelo Carlos e pelo Thomas.</p>
         <div class="card-actions"><a href="/player/">Ouvir músicas</a><a href="/canta-comigo/">Canta Comigo</a></div>
       </div>
@@ -670,21 +678,63 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <script>
 (function(){
-  var btn=document.querySelector('.mascote-musica');
-  if(!btn) return;
-  var audio=new Audio(btn.getAttribute('data-src'));
+  var playBtn=document.querySelector('.mascote-musica');
+  if(!playBtn) return;
+  var FAIXAS=[
+    {t:"Pisadinha do Coração Elétrico",src:"musicas/pisadinha-do-coracao-eletrico.mp3"},
+    {t:"Eu sou o seu chão",src:"musicas/eu-sou-o-seu-chao.mp3"},
+    {t:"Chama no Olhar (versão Arrocha)",src:"musicas/chama-no-olhar-arrocha.mp3"},
+    {t:"Revoada Começou",src:"musicas/revoada-comecou.mp3"},
+    {t:"Perdido Entre Meus Mundos",src:"musicas/perdido-entre-meus-mundos.mp3"},
+    {t:"Arrocha Pizero",src:"musicas/arrocha-pizero.mp3"},
+    {t:"Romance Antigo",src:"musicas/romance-antigo.mp3"},
+    {t:"Vem Que Não Cansa (Raiz)",src:"musicas/vem-que-nao-cansa-raiz.mp3"},
+    {t:"Rap Que Mandou Se Apaixonar",src:"musicas/rap-que-mandou-se-apaixonar.mp3"},
+    {t:"Alvathom — The Anthem",src:"musicas/alvathom-the-anthem.mp3"},
+    {t:"Além do Eclipse",src:"musicas/alem-do-eclipse.mp3"},
+    {t:"Eclipse Lunar",src:"musicas/eclipse-lunar.mp3"},
+    {t:"Quem Mandou Se Apaixonar",src:"musicas/quem-mandou-se-apaixonar.mp3"},
+    {t:"Preta do Balanço (Clube Instrumental)",src:"musicas/preta-do-balanco.mp3"},
+    {t:"Nega Eli do Balanço",src:"musicas/nega-eli-do-balanco.mp3"},
+    {t:"Superado com Deboche",src:"musicas/superado-com-deboche.mp3"}
+  ];
+  var idx=8; /* Rap Que Mandou Se Apaixonar — a música do Thomas */
+  var audio=new Audio();
   audio.preload='none';
   function rotulo(tocando){
-    btn.textContent=tocando?'⏸ Pausar "Rap Que Mandou Se Apaixonar"':'▶ Tocar "Rap Que Mandou Se Apaixonar"';
-    btn.setAttribute('aria-pressed',tocando?'true':'false');
+    var nome=FAIXAS[idx].t;
+    playBtn.textContent=tocando?'⏸ Pausar "'+nome+'"':'▶ Tocar "'+nome+'"';
+    playBtn.setAttribute('aria-pressed',tocando?'true':'false');
   }
-  btn.addEventListener('click',function(){
-    if(audio.paused){ var p=audio.play(); if(p&&p.catch) p.catch(function(){}); }
-    else { audio.pause(); }
+  function tocar(){
+    var p=audio.play();
+    if(p&&p.catch) p.catch(function(){});
+  }
+  function carregar(i,tocarAgora){
+    idx=(i+FAIXAS.length)%FAIXAS.length;
+    audio.src=FAIXAS[idx].src;
+    rotulo(false);
+    if(tocarAgora) tocar();
+  }
+  playBtn.addEventListener('click',function(){
+    if(!audio.src){ carregar(idx,true); return; }
+    if(audio.paused){ tocar(); } else { audio.pause(); }
   });
-  audio.addEventListener('play',function(){ rotulo(true); });
+  document.querySelectorAll('.mascote-skip').forEach(function(b){
+    b.addEventListener('click',function(){
+      carregar(idx+parseInt(b.getAttribute('data-skip'),10),true);
+    });
+  });
+  audio.addEventListener('play',function(){
+    rotulo(true);
+    var hero=document.getElementById('p-audio');
+    if(hero&&!hero.paused) hero.pause();
+  });
   audio.addEventListener('pause',function(){ rotulo(false); });
-  audio.addEventListener('ended',function(){ rotulo(false); });
+  audio.addEventListener('ended',function(){ carregar(idx+1,true); });
+  document.addEventListener('play',function(e){
+    if(e.target!==audio&&e.target.tagName==='AUDIO') audio.pause();
+  },true);
 })();
 </script>
 
