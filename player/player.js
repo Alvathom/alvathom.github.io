@@ -67,7 +67,7 @@ export const MP3_SUPERADO_COM_DEBOCHE =
 export const GROUPS = [
   { id: "sertaneja", nome: "Sertaneja", img: "./images/sertaneja.svg", alt: "Viola caipira em destaque" },
   { id: "piseiro-brega", nome: "Piseiro e Brega", img: "./images/piseiro-brega.svg", alt: "Picape com paredão de som" },
-  { id: "samba-rock", nome: "Samba Rock", img: "./images/samba-rock.svg", alt: "Banda tocando no palco" },
+  { id: "samba-rock", nome: "Samba Rock", img: "./images/samba-rock.svg", alt: "Casal dançando samba rock com banda no palco" },
   { id: "rock", nome: "Rock", img: "./images/rock.svg", alt: "Guitarra elétrica em destaque" },
   { id: "crista", nome: "Cristã", img: "./images/crista.svg", alt: "Bíblia aberta com luz dourada" },
   { id: "hip-hop", nome: "Hip Hop", img: "./images/hip-hop.svg", alt: "Personagem com boombox no ombro" },
