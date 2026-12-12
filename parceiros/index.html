@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Divulgue sua empresa no Studio Alvathom Music. Espaços para parceiros e colaboradores de Carapicuíba e região: banner, card da empresa e apoio ao projeto musical.">
-<meta property="og:title" content="Parceiros e Colaboradores | Studio Alvathom Music">
-<meta property="og:description" content="Sua marca aqui: espaços de divulgação para empresas e profissionais da região, junto ao público de música e da comunidade local.">
+<meta name="description" content="Indique uma pequena empresa para o Studio Alvathom Music e receba comissão quando fechar. Você só faz a ponte. Também há espaços de divulgação para empresas da região.">
+<meta property="og:title" content="Parceiros: indique e ganhe | Studio Alvathom Music">
+<meta property="og:description" content="Você conhece dono de empresa. A gente faz o site e o CRM dele. Indique, acompanhe e receba comissão por escrito.">
 <title>Parceiros e Colaboradores | Studio Alvathom Music</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,6 +110,32 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:#ddd8f7}
 .wa-float{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(0,0,0,.45);z-index:20}
 .wa-float:hover{background:var(--wa-dark)}
+
+/* indicação (12/12/2026) */
+.steps4{display:grid;gap:18px}
+@media(min-width:760px){.steps4{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.steps4{grid-template-columns:repeat(4,1fr)}}
+.packs{display:grid;gap:16px;margin:24px 0}
+@media(min-width:820px){.packs{grid-template-columns:repeat(3,1fr)}}
+.pack{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:22px}
+.pack h3{font-size:1.15rem;margin-bottom:6px}
+.pack .price{font-family:var(--display);font-weight:800;font-size:1.35rem;color:var(--purple)}
+.pack p{color:var(--muted);font-size:.97rem}
+.commission{background:#fdf6d8;border:1.5px dashed #d9bc45;border-radius:var(--radius);padding:24px;color:#4a3d08}
+.commission h3{margin-bottom:8px}
+.rules{color:var(--muted);max-width:72ch}
+.rules li{margin-bottom:6px}
+.proof-case{background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:26px;display:grid;gap:14px}
+.proof-case a{color:var(--purple);font-weight:700}
+.ind-form{background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:26px;display:grid;gap:16px;max-width:680px}
+.ind-form label{font-weight:700;font-size:.97rem;display:grid;gap:6px}
+.ind-form input[type=text],.ind-form input[type=tel],.ind-form select{font:inherit;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;width:100%;background:#fff;color:var(--fg)}
+.ind-form .check{font-weight:500;display:flex;gap:10px;align-items:flex-start}
+.ind-form .check input{margin-top:5px;width:20px;height:20px;flex:none}
+.ind-form .err{color:#b3261e;font-weight:700;display:none}
+.faq details{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:12px}
+.faq summary{font-weight:800;cursor:pointer;font-family:var(--display)}
+.faq p{color:var(--muted);margin-top:8px}
 </style>
 <link rel="canonical" href="https://studioalvathommusic.com.br/parceiros/">
 <link rel="icon" href="../alvathom-favicon.png">
@@ -117,7 +143,7 @@ footer a{color:#ddd8f7}
 <meta property="og:url" content="https://studioalvathommusic.com.br/parceiros/">
 <meta property="og:image" content="https://studioalvathommusic.com.br/alvathom-estudio.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Parceiros e Colaboradores | Studio Alvathom Music">
+<meta name="twitter:title" content="Parceiros: indique e ganhe | Studio Alvathom Music">
 <meta name="twitter:image" content="https://studioalvathommusic.com.br/alvathom-estudio.jpg">
 </head>
 <body>
@@ -202,23 +228,121 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
 
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">♪ Alvathom Music ♪ · Espaço de divulgação</p>
-    <h1>Parceiros e <span class="hl">Colaboradores</span></h1>
-    <p class="lead">O Studio Alvathom Music abre espaço para empresas e profissionais da região divulgarem aqui. Quem visita este site vem atrás de música, shows e comunidade local — gente de Carapicuíba e região, que compra perto de casa. Sua marca aparece junto a esse público, no site e nas redes do Alvathom.</p>
+    <p class="eyebrow">Parceiros · Indicação e divulgação</p>
+    <h1>Você conhece dono de empresa. <span class="hl">A gente faz o site e o CRM dele.</span></h1>
+    <p class="lead">Indique uma pequena empresa para o Studio Alvathom Music. Você só faz a ponte: a conversa, a proposta e o atendimento são com a gente. Se fechar, você recebe comissão, combinada por escrito antes.</p>
     <div class="cta-row">
-      <a class="btn" href="https://wa.me/5511929012325?text=Ol%C3%A1!%20Quero%20ser%20parceiro%2Fcolaborador%20do%20Studio%20Alvathom%20Music%20e%20divulgar%20minha%20empresa%20na%20p%C3%A1gina%20de%20Parceiros." target="_blank" rel="noopener">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
-        Quero divulgar aqui
-      </a>
-      <a class="btn btn-ghost" href="#espacos">Ver espaços disponíveis</a>
+      <a class="btn" href="#indicar">Quero indicar uma empresa</a>
+      <a class="btn btn-ghost" href="#espacos">Quero divulgar minha marca</a>
     </div>
     <div class="proof">
-      <span>Público de <b>música e shows</b> da região</span>
-      <span>Divulgação no <b>site e nas redes</b> do Alvathom</span>
-      <span>Planos <b>a combinar</b>, sem compromisso</span>
+      <span><b>Sem custo</b> para entrar</span>
+      <span><b>Sem meta</b> e sem exclusividade</span>
+      <span>Você <b>não precisa vender</b> nada</span>
     </div>
   </div>
 </section>
+<section id="indicar">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Indique e ganhe</p>
+      <h2>Como funciona a indicação</h2>
+      <p>Serve para quem conversa com dono de empresa toda semana: contador, representante, gráfica, corretor, prestador de serviço. Você apresenta. O resto é com a gente.</p>
+    </div>
+    <div class="steps4">
+      <article class="pack"><h3>1. Você indica</h3><p>Preenche o formulário curto aqui embaixo ou chama no WhatsApp, com o OK do dono para a gente entrar em contato. A indicação fica registrada no seu nome.</p></article>
+      <article class="pack"><h3>2. A gente conversa</h3><p>O Carlos fala com a empresa, entende o que ela precisa e apresenta a proposta. Você não faz reunião nem explica tecnologia.</p></article>
+      <article class="pack"><h3>3. Você acompanha</h3><p>Avisamos você quando chamarmos a empresa, quando apresentarmos a proposta e quando fechar. Sem ficar no escuro.</p></article>
+      <article class="pack"><h3>4. Fechou, você recebe</h3><p>Com o contrato fechado e o pagamento do cliente confirmado, sua comissão cai via Pix, nas condições combinadas por escrito.</p></article>
+    </div>
+
+    <h2 style="font-size:clamp(1.4rem,3.5vw,1.9rem);margin:40px 0 6px">O que você vai indicar</h2>
+    <p class="rules">Sites e CRM para pequenas empresas, com preço fechado. Os 3 primeiros clientes têm 30% de desconto na criação. Isso ajuda você na hora de indicar: o indicado também ganha.</p>
+    <div class="packs">
+      <article class="pack"><h3>Site Essencial</h3><p class="price">R$ 990 <small>+ R$ 79/mês</small></p><p>Site profissional para a empresa ser encontrada no Google e receber pedidos no WhatsApp. Pronto em 7 dias.</p></article>
+      <article class="pack"><h3>Site Profissional</h3><p class="price">R$ 1.990 <small>+ R$ 119/mês</small></p><p>Site completo, com mais páginas e estrutura para vender. Pronto em 15 dias.</p></article>
+      <article class="pack"><h3>Site + CRM</h3><p class="price">R$ 2.990 <small>+ R$ 249/mês</small></p><p>Site ligado ao sistema de gestão: clientes, vendas e atendimento organizados num lugar só. Pronto em 20 dias.</p></article>
+    </div>
+    <p><a href="/servicos/" style="color:var(--purple);font-weight:700">Ver os pacotes completos</a> · <a href="/crm/" style="color:var(--purple);font-weight:700">Conhecer o CRM</a></p>
+
+    <div class="commission" style="margin-top:28px">
+      <h3>Comissão, sem letra miúda</h3>
+      <p>O percentual da comissão é <b>combinado por escrito no WhatsApp na hora do registro da indicação</b> e não muda para aquela indicação. A comissão vale sobre o valor efetivamente pago pelo cliente indicado. Cliente que não paga ou cancela não gera comissão. O pagamento é via Pix, depois da confirmação do pagamento do cliente, mediante recibo ou nota.</p>
+    </div>
+
+    <h2 style="font-size:clamp(1.4rem,3.5vw,1.9rem);margin:40px 0 10px">Regras simples da indicação</h2>
+    <ul class="rules">
+      <li>A indicação precisa ser registrada antes do nosso primeiro contato com a empresa.</li>
+      <li>Vale o primeiro registro. A indicação fica válida por 90 dias.</li>
+      <li>Empresa que já é cliente ou já está em negociação com a gente não gera comissão.</li>
+      <li>Não vale indicar a própria empresa. Para isso, fale com a gente sobre os pacotes.</li>
+      <li>O dono indicado precisa autorizar o contato. Sem o OK dele, a gente não chama.</li>
+    </ul>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Prova, sem número inventado</p>
+      <h2>Cliente real, trabalho no ar</h2>
+    </div>
+    <div class="proof-case">
+      <h3>KEG Melo Imóveis, de Osasco</h3>
+      <p>Primeira cliente do Studio: site novo no domínio próprio, CRM para a equipe de corretores e área do cliente com login seguro para proprietário, inquilino e comprador. Tudo no ar e em uso.</p>
+      <p><a href="https://kegmeloimoveis.com.br/" target="_blank" rel="noopener">Ver o site da KEG Melo</a></p>
+      <p class="rules">É esse trabalho que você indica: site que aparece no Google, atendimento organizado e cliente sem se perder no WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<section id="form-indicar" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Começar agora</p>
+      <h2>Indicar uma empresa</h2>
+      <p>Preenche aqui que a mensagem chega pronta no WhatsApp do Carlos, com código da sua indicação. Leva menos de 1 minuto.</p>
+    </div>
+    <form class="ind-form" id="indForm" novalidate>
+      <label>Seu nome<input type="text" id="fNome" autocomplete="name" required></label>
+      <label>Seu WhatsApp<input type="tel" id="fWhats" autocomplete="tel" placeholder="(11) 90000-0000" required></label>
+      <label>Tipo de parceria
+        <select id="fTipo">
+          <option value="Indicação de empresa (comissão)">Indicação de empresa (comissão)</option>
+          <option value="Divulgação da minha marca nesta página">Divulgação da minha marca nesta página</option>
+          <option value="Parceria com a música / permuta">Parceria com a música / permuta</option>
+          <option value="Outro tipo de parceria">Outro tipo de parceria</option>
+        </select>
+      </label>
+      <label>Empresa indicada ou sua empresa<input type="text" id="fEmpresa" required></label>
+      <label>Contato do dono (nome e WhatsApp, se tiver)<input type="text" id="fContato"></label>
+      <label class="check"><input type="checkbox" id="fOk"> O dono da empresa autorizou o contato do Studio Alvathom Music.</label>
+      <label class="check"><input type="checkbox" id="fAceite" required> Concordo que o Studio Alvathom Music use meus dados só para responder este pedido (LGPD).</label>
+      <label class="check"><input type="checkbox" id="fOfertas"> Quero receber novidades e ofertas pelo WhatsApp.</label>
+      <p class="err" id="fErr">Preenche nome, WhatsApp e empresa, e marca a caixa de aceite para enviar.</p>
+      <button class="btn" type="submit" style="border:0;cursor:pointer;font:inherit">Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<section class="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Dúvidas de quem indica</p>
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <details><summary>Preciso vender ou fazer reunião?</summary><p>Não. Você só apresenta a empresa, com o OK do dono. A conversa, a proposta e o atendimento são com o Carlos.</p></details>
+    <details><summary>Quanto eu recebo?</summary><p>O percentual é combinado por escrito no WhatsApp na hora do registro da indicação e não muda para aquela indicação. A comissão vale sobre o valor que o cliente indicado efetivamente pagar.</p></details>
+    <details><summary>Quando e como recebo?</summary><p>Depois que o cliente fecha e o pagamento dele é confirmado, via Pix, mediante recibo ou nota.</p></details>
+    <details><summary>E se o cliente cancelar ou não pagar?</summary><p>Não gera comissão. Você só ganha sobre valor pago de verdade, sem pegadinha dos dois lados.</p></details>
+    <details><summary>Como sei se a minha indicação fechou?</summary><p>A gente avisa você em três momentos: quando chamarmos a empresa, quando apresentarmos a proposta e quando fechar.</p></details>
+    <details><summary>Preciso ter empresa ou MEI?</summary><p>Para começar a indicar, não. Na hora de receber, combinamos a forma certa, com recibo ou nota, conforme o seu caso.</p></details>
+    <details><summary>Isso é representação comercial?</summary><p>Não. Sem meta, sem exclusividade e sem vínculo. Você indica quando fizer sentido para você.</p></details>
+    <details><summary>Posso indicar empresa de outra cidade?</summary><p>Pode. O atendimento é feito à distância e o site fica no ar para qualquer cidade. Perto de Carapicuíba, Osasco e Barueri, o atendimento presencial também é possível.</p></details>
+    <details><summary>Quero divulgar minha marca aqui. Como faz?</summary><p>Tem espaço de banner, card de empresa e colaborador do projeto nesta página, com valores a combinar. Chama no WhatsApp ou usa o formulário acima escolhendo divulgação.</p></details>
+  </div>
+</section>
+
 
 <section id="espacos">
   <div class="wrap">
@@ -356,8 +480,8 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
 
 <section class="final">
   <div class="wrap">
-    <h2>Sua marca junto da música da região</h2>
-    <p>Chama no WhatsApp, conta qual é o seu negócio e a gente monta a melhor forma de divulgar aqui — valores sob consulta e planos a combinar, do tamanho do seu momento.</p>
+    <h2>Conhece um dono de empresa?</h2>
+    <p>Faz a ponte. A gente conversa, propõe e atende. Se fechar, você recebe sua comissão combinada por escrito. E se quiser divulgar sua marca aqui, também tem espaço.</p>
     <a class="btn" href="https://wa.me/5511929012325?text=Ol%C3%A1!%20Quero%20ser%20parceiro%2Fcolaborador%20do%20Studio%20Alvathom%20Music%20e%20divulgar%20minha%20empresa%20na%20p%C3%A1gina%20de%20Parceiros." target="_blank" rel="noopener">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
       Falar com o Carlos no WhatsApp
@@ -376,5 +500,50 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
   <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
 </a>
 
+
+<script>
+(function(){
+  var form=document.getElementById('indForm');
+  if(!form) return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var nome=document.getElementById('fNome').value.trim();
+    var whats=document.getElementById('fWhats').value.trim();
+    var tipo=document.getElementById('fTipo').value;
+    var empresa=document.getElementById('fEmpresa').value.trim();
+    var contato=document.getElementById('fContato').value.trim();
+    var ok=document.getElementById('fOk').checked;
+    var aceite=document.getElementById('fAceite').checked;
+    var ofertas=document.getElementById('fOfertas').checked;
+    var err=document.getElementById('fErr');
+    if(!nome||!whats||!empresa||!aceite){err.style.display='block';return;}
+    err.style.display='none';
+    var codigo='IND-'+Math.random().toString(36).slice(2,7).toUpperCase();
+    var agora=new Date();
+    var data=agora.toLocaleDateString('pt-BR')+' '+agora.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    var linhas=[
+      'Olá, Carlos! Quero ser parceiro do Studio Alvathom Music.',
+      'Código da indicação: '+codigo,
+      'Tipo: '+tipo,
+      'Meu nome: '+nome,
+      'Meu WhatsApp: '+whats,
+      'Empresa: '+empresa,
+      contato?('Contato do dono: '+contato):'Contato do dono: a passar',
+      'Dono autorizou o contato: '+(ok?'Sim':'Ainda não'),
+      'Aceite LGPD: Sim ('+data+', texto v1 12/12/2026)',
+      'Aceita receber ofertas: '+(ofertas?'Sim':'Não')
+    ];
+    window.open('https://wa.me/5511929012325?text='+encodeURIComponent(linhas.join('\n')),'_blank');
+  });
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Preciso vender ou fazer reunião para indicar?","acceptedAnswer":{"@type":"Answer","text":"Não. Você só apresenta a empresa, com o OK do dono. A conversa, a proposta e o atendimento são com o Carlos, do Studio Alvathom Music."}},
+{"@type":"Question","name":"Quanto recebo pela indicação?","acceptedAnswer":{"@type":"Answer","text":"O percentual da comissão é combinado por escrito no WhatsApp na hora do registro da indicação e não muda para aquela indicação. A comissão vale sobre o valor efetivamente pago pelo cliente indicado."}},
+{"@type":"Question","name":"Quando e como recebo a comissão?","acceptedAnswer":{"@type":"Answer","text":"Depois que o cliente indicado fecha e o pagamento dele é confirmado, via Pix, mediante recibo ou nota."}},
+{"@type":"Question","name":"Posso indicar empresa de outra cidade?","acceptedAnswer":{"@type":"Answer","text":"Pode. O atendimento é feito à distância. Perto de Carapicuíba, Osasco e Barueri, o atendimento presencial também é possível."}}
+]}
+</script>
 </body>
 </html>
