@@ -167,6 +167,74 @@ footer a{color:#EDE9DC}
 <meta name="twitter:image" content="https://studioalvathommusic.com.br/alvathom-estudio.jpg">
 </head>
 <body>
+<!-- alv-nav v1 -->
+<style>
+/* alv-nav v1 — menu fixo unificado (12/12/2026) */
+html{scroll-padding-top:76px}
+body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
+.alv-nav{position:sticky;top:0;z-index:900;background:#160b33;color:#fff;border-bottom:2px solid #c9a227;box-shadow:0 4px 18px rgba(0,0,0,.25);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.alv-nav-in{max-width:1180px;margin:0 auto;padding:0 16px;height:60px;display:flex;align-items:center;gap:18px}
+.alv-logo{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font-weight:800;letter-spacing:.04em;font-size:1.05rem;white-space:nowrap}
+.alv-logo img{width:34px;height:34px;border-radius:8px;object-fit:cover}
+.alv-links{display:flex;gap:4px;margin-left:auto;align-items:center}
+.alv-links a{color:#d9d2f5;text-decoration:none;font-weight:600;font-size:.95rem;padding:9px 11px;border-radius:9px;white-space:nowrap}
+.alv-links a:hover{color:#fff;background:rgba(255,255,255,.09)}
+.alv-links a.on{color:#f3c94f;box-shadow:inset 0 -3px 0 #c9a227;border-radius:9px 9px 0 0}
+.alv-wa{background:#25d366!important;color:#07351a!important;font-weight:800!important;border-radius:999px!important;padding:9px 16px!important;margin-left:8px}
+.alv-menu-btn{display:none;margin-left:auto;background:none;border:1.5px solid #c9a227;color:#fff;border-radius:10px;padding:9px 14px;font-weight:700;font-size:.95rem;cursor:pointer;min-height:44px}
+.alv-back{max-width:1180px;margin:0 auto;padding:10px 16px 0;font-family:system-ui,sans-serif;font-size:.95rem}
+.alv-back a{color:#7b3fe4;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.alv-back span{color:#888}
+.alv-bottom{display:none}
+.alv-sheet{display:none}
+.alv-top{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:890;background:#160b33;color:#f3c94f;border:1.5px solid #c9a227;border-radius:999px;padding:11px 18px;font-weight:800;font-size:.95rem;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;font-family:system-ui,sans-serif}
+.alv-top.show{opacity:1;pointer-events:auto}
+.alv-wa-float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:890;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.4);text-decoration:none}
+.alv-wa-float svg{width:30px;height:30px;fill:#fff}
+@media(max-width:900px){.alv-links{display:none}.alv-menu-btn{display:block}}
+@media(max-width:768px){
+ body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+ .alv-bottom{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:900;background:#160b33;border-top:2px solid #c9a227;padding-bottom:env(safe-area-inset-bottom,0px);font-family:system-ui,sans-serif}
+ .alv-bottom a,.alv-bottom button{flex:1;background:none;border:0;color:#d9d2f5;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:62px;font-size:.72rem;font-weight:700;cursor:pointer;font-family:inherit}
+ .alv-bottom .ic{font-size:1.25rem;line-height:1}
+ .alv-bottom a.on,.alv-bottom button.on{color:#f3c94f;box-shadow:inset 0 3px 0 #c9a227}
+ .alv-top{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+ .alv-wa-float,.wa-float{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+ .alv-sheet{display:block;position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom,0px));z-index:899;background:#1e0f45;border-top:2px solid #c9a227;padding:10px 16px 18px;transform:translateY(110%);transition:transform .25s;font-family:system-ui,sans-serif}
+ .alv-sheet.open{transform:none}
+ .alv-sheet a{display:flex;align-items:center;min-height:50px;color:#fff;text-decoration:none;font-weight:700;font-size:1.02rem;border-bottom:1px solid rgba(255,255,255,.12)}
+ .alv-sheet a.on{color:#f3c94f}
+}
+@media(prefers-reduced-motion:reduce){.alv-sheet,.alv-top{transition:none}}
+</style>
+<header class="alv-nav"><div class="alv-nav-in">
+<a class="alv-logo" href="/"><img src="/alvathom-icone.png" alt="">ALVATHOM</a>
+<nav class="alv-links" aria-label="Menu principal"><a href="/" class="">Início</a><a href="/#musicas" class="">Músicas</a><a href="/player/" class="">Ouvir</a><a href="/servicos/" class="">Serviços</a><a href="/crm/" class="on" aria-current=page>CRM</a><a href="/parceiros/" class="">Parceiros</a><a href="/#contato" class="">Contato</a><a class="alv-wa" href="https://wa.me/5511929012325?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20o%20Alvathom%20CRM." target="_blank" rel="noopener">WhatsApp</a></nav>
+<button class="alv-menu-btn" id="alv-menu-btn" aria-expanded="false" aria-controls="alv-sheet">☰ Menu</button>
+</div></header>
+<div class="alv-back"><a href="/">← Início</a> <span>/ CRM</span></div>
+<nav class="alv-bottom" aria-label="Navegação rápida"><a href="/" class=""><span class="ic">⌂</span>Início</a><a href="/player/" class=""><span class="ic">▶</span>Ouvir</a><a href="/loja/" class=""><span class="ic">🛍</span>Loja</a><a href="/servicos/" class=""><span class="ic">💼</span>Serviços</a><button id="alv-more" aria-expanded="false" aria-controls="alv-sheet"><span class="ic">☰</span>Menu</button></nav>
+<div class="alv-sheet" id="alv-sheet"><a href="/canta-comigo/" class="">🎤 Canta Comigo</a><a href="/historias/" class="">📖 Histórias</a><a href="/loja/" class="">🛍️ Loja</a><a href="/#vlog" class="">🎬 Vlog</a><a href="/#sobre" class="">👋 Sobre</a><a href="/#interpretes" class="">🎙️ Para cantores</a><a href="/#contato" class="">✉️ Contato</a><a href="https://wa.me/5511929012325?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20o%20Alvathom%20CRM." target="_blank" rel="noopener">💬 WhatsApp</a></div>
+<button class="alv-top" id="alv-top" aria-label="Voltar ao topo">↑ Topo</button>
+
+<script>
+(function(){
+ var sheet=document.getElementById('alv-sheet');
+ function toggle(btn){var open=sheet.classList.toggle('open');
+  document.querySelectorAll('#alv-menu-btn,#alv-more').forEach(function(b){b.setAttribute('aria-expanded',open)});}
+ ['alv-menu-btn','alv-more'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',function(){toggle(b)})});
+ sheet.addEventListener('click',function(e){if(e.target.closest('a'))sheet.classList.remove('open')});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')sheet.classList.remove('open')});
+ var top=document.getElementById('alv-top');
+ addEventListener('scroll',function(){top.classList.toggle('show',scrollY>1200)},{passive:true});
+ top.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
+ var theme=document.getElementById('theme-btn');
+ if(theme){var nav=document.querySelector('.alv-nav-in');theme.style.marginLeft='10px';nav.appendChild(theme);}
+})();
+</script>
+<!-- /alv-nav v1 -->
+
+
 
 <header class="topbar">
   <div class="wrap">
