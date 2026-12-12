@@ -373,6 +373,46 @@ Isso mesmo, vem!</div>
     </details>
     <p style="color:var(--muted);font-size:14px;margin:8px 0 48px">Faltam as letras das outras músicas — elas entram aqui conforme forem publicadas.</p>
   </section>
+
+<section class="wrap" id="karaoke-extra" style="margin:0 auto 40px">
+ <div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px">
+  <h3 style="margin:0 0 6px">🎤 Cantar de verdade</h3>
+  <p style="color:var(--muted);margin:0 0 14px">Velocidade para treinar, contagem antes de começar e gravação da sua voz para baixar e mandar no WhatsApp do desafio. A gravação fica só no seu celular, nada é enviado.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+   <span>Velocidade:</span>
+   <button class="btn" data-rate="0.75">0,75×</button><button class="btn" data-rate="0.9">0,9×</button><button class="btn gold" data-rate="1">1×</button>
+   <button class="btn" id="k-count">▶ Contagem 3·2·1 e cantar</button>
+   <button class="btn" id="k-rec">● Gravar minha voz</button>
+   <a class="btn" id="k-down" hidden download="canta-comigo-minha-voz.webm">Baixar gravação</a>
+   <a class="btn" id="k-wa" hidden target="_blank" rel="noopener" href="https://wa.me/5511929012325?text=Oi!%20Gravei%20minha%20voz%20no%20Canta%20Comigo%20e%20vou%20mandar%20o%20arquivo">Mandar no WhatsApp</a>
+  </div>
+  <p id="k-msg" style="color:var(--gold);margin:12px 0 0"></p>
+ </div>
+</section>
+<script>
+(function(){
+ var au=document.querySelector('audio')||new Audio();
+ document.querySelectorAll('[data-rate]').forEach(function(b){b.onclick=function(){
+   document.querySelectorAll('audio').forEach(function(a){a.playbackRate=parseFloat(b.dataset.rate)});
+   document.querySelectorAll('[data-rate]').forEach(function(x){x.classList.remove('gold')});b.classList.add('gold');}});
+ var msg=document.getElementById('k-msg');
+ document.getElementById('k-count').onclick=function(){var n=3;msg.textContent=n;
+   var iv=setInterval(function(){n--;if(n>0){msg.textContent=n}else{clearInterval(iv);msg.textContent='Canta! 🎤';
+     var p=document.getElementById('s-play');if(p)p.click();setTimeout(function(){msg.textContent=''},2000)}},800);};
+ var rec=null,chunks=[];
+ document.getElementById('k-rec').onclick=async function(){
+   if(rec&&rec.state==='recording'){rec.stop();this.textContent='● Gravar minha voz';return}
+   try{var st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false}});
+     rec=new MediaRecorder(st);chunks=[];
+     rec.ondataavailable=function(e){chunks.push(e.data)};
+     rec.onstop=function(){st.getTracks().forEach(function(t){t.stop()});
+       var url=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));
+       var d=document.getElementById('k-down');d.href=url;d.hidden=false;
+       document.getElementById('k-wa').hidden=false;msg.textContent='Gravação pronta! Baixe e mande no WhatsApp.'};
+     rec.start();this.textContent='■ Parar gravação';msg.textContent='Gravando sua voz…';
+   }catch(e){msg.textContent='Microfone não liberado. Permita o acesso e tente de novo.'}};
+})();
+</script>
 </main>
 
 <!-- ═════════ SINCRONIZAR (para o Carlos) ═════════ -->
