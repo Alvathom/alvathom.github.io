@@ -136,6 +136,26 @@ footer a{color:#ddd8f7}
 .faq details{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:12px}
 .faq summary{font-weight:800;cursor:pointer;font-family:var(--display)}
 .faq p{color:var(--muted);margin-top:8px}
+
+/* parceiros em destaque (12/12/2026) */
+.destaques{background:linear-gradient(180deg,#efe9fd,transparent)}
+.dest-grid{display:grid;gap:20px}
+@media(min-width:860px){.dest-grid{grid-template-columns:1fr 1fr}}
+.dest-card{background:var(--surface);border:2px solid var(--gold);border-radius:24px;padding:28px;position:relative;box-shadow:0 18px 40px -22px rgba(24,18,51,.45);display:flex;flex-direction:column}
+.dest-card .tag{position:absolute;top:-14px;left:24px;background:var(--gold);color:var(--navy);font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 16px;border-radius:999px}
+.dest-head{display:flex;gap:16px;align-items:center;margin:6px 0 14px}
+.dest-mark{flex:none;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.5rem;color:#fff;background:linear-gradient(135deg,var(--purple-2),var(--purple));border:1.5px solid rgba(201,162,39,.7)}
+.dest-mark.keg{background:linear-gradient(135deg,#1b2a4a,#0e1830);color:var(--gold-2);font-size:1.05rem;letter-spacing:.05em}
+.dest-card h3{font-size:1.45rem;font-weight:800}
+.dest-card .sub{color:var(--muted);font-size:.95rem}
+.dest-card p{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;padding:0;list-style:none}
+.chips li{background:#efe9fd;color:#3b2a7a;font-weight:600;font-size:.88rem;padding:6px 13px;border-radius:999px}
+.dest-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:22px}
+.dest-cta .btn{padding:13px 22px;font-size:.98rem}
+.btn-site{background:var(--navy);box-shadow:none}
+.btn-site:hover{background:var(--navy-2)}
+.dest-note{margin-top:22px;color:var(--muted);font-size:.95rem}
 </style>
 <link rel="canonical" href="https://studioalvathommusic.com.br/parceiros/">
 <link rel="icon" href="../alvathom-favicon.png">
@@ -233,6 +253,7 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
     <p class="lead">Indique uma pequena empresa para o Studio Alvathom Music. Você só faz a ponte: a conversa, a proposta e o atendimento são com a gente. Se fechar, você recebe comissão, combinada por escrito antes.</p>
     <div class="cta-row">
       <a class="btn" href="#indicar">Quero indicar uma empresa</a>
+      <a class="btn btn-ghost" href="#destaques">Parceiros em destaque</a>
       <a class="btn btn-ghost" href="#espacos">Quero divulgar minha marca</a>
     </div>
     <div class="proof">
@@ -240,6 +261,56 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
       <span><b>Sem meta</b> e sem exclusividade</span>
       <span>Você <b>não precisa vender</b> nada</span>
     </div>
+  </div>
+</section>
+
+<section class="destaques" id="destaques">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Parceiros em destaque</p>
+      <h2>Empresas que caminham com o Studio</h2>
+      <p>Duas parceiras da região, com trabalho de verdade no ar. Precisou de engenharia ou de imóvel, fala direto com elas.</p>
+    </div>
+    <div class="dest-grid">
+      <article class="dest-card">
+        <span class="tag">Parceira em destaque</span>
+        <div class="dest-head">
+          <span class="dest-mark" aria-hidden="true">X</span>
+          <div>
+            <h3>X Soluções</h3>
+            <p class="sub">Soluções em Engenharia · 13 anos de mercado</p>
+          </div>
+        </div>
+        <p>Engenharia para empresas, indústrias e centros logísticos, com o Studio cuidando do marketing e da captação de clientes.</p>
+        <ul class="chips">
+          <li>Elétrica</li><li>Energia solar</li><li>Ar condicionado</li><li>CFTV</li><li>Alarme de incêndio</li><li>Hidráulica</li><li>Projetos técnicos</li>
+        </ul>
+        <div class="dest-cta">
+          <a class="btn" href="https://wa.me/5511921006012?text=Ol%C3%A1%21%20Vi%20a%20X%20Solu%C3%A7%C3%B5es%20em%20destaque%20no%20site%20do%20Studio%20Alvathom%20Music%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento</a>
+        </div>
+        <p class="value" style="margin-top:14px;color:var(--muted);font-size:.95rem">WhatsApp: <b>(11) 92100-6012</b></p>
+      </article>
+      <article class="dest-card">
+        <span class="tag">Parceira em destaque</span>
+        <div class="dest-head">
+          <span class="dest-mark keg" aria-hidden="true">KEG</span>
+          <div>
+            <h3>KEG Melo Imóveis</h3>
+            <p class="sub">Imobiliária em Osasco e Santa Maria · CRECI 261224</p>
+          </div>
+        </div>
+        <p>Primeira cliente do Studio e agora parceira: compra, venda e locação de imóveis, com site, CRM e área do cliente feitos aqui. Indicação vai e volta entre a gente.</p>
+        <ul class="chips">
+          <li>Compra e venda</li><li>Locação</li><li>Avaliação de imóvel</li><li>Área do cliente</li>
+        </ul>
+        <div class="dest-cta">
+          <a class="btn" href="https://wa.me/5511953987241?text=Ol%C3%A1%21%20Vi%20a%20KEG%20Melo%20em%20destaque%20no%20site%20do%20Studio%20Alvathom%20Music%20e%20quero%20falar%20sobre%20um%20im%C3%B3vel." target="_blank" rel="noopener">Falar no WhatsApp</a>
+          <a class="btn btn-site" href="https://kegmeloimoveis.com.br/" target="_blank" rel="noopener">Ver o site</a>
+        </div>
+        <p class="value" style="margin-top:14px;color:var(--muted);font-size:.95rem">WhatsApp: <b>(11) 95398-7241</b> · kegmeloimoveis.com.br</p>
+      </article>
+    </div>
+    <p class="dest-note">Quer sua empresa aqui também? <a href="#espacos" style="color:var(--purple);font-weight:700">Veja os espaços de divulgação</a> ou <a href="#indicar" style="color:var(--purple);font-weight:700">indique uma empresa e ganhe comissão</a>.</p>
   </div>
 </section>
 <section id="indicar">
@@ -407,7 +478,7 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
         <p class="value">Investimento: <b>planos a combinar</b></p>
       </article>
     </div>
-    <p class="empty-note"><b>Espaços ainda disponíveis.</b> A X Soluções já entrou como primeira parceira — o card de empresa e o espaço de colaborador continuam abertos para quem quer divulgar aqui.</p>
+    <p class="empty-note"><b>Espaços ainda disponíveis.</b> A X Soluções e a KEG Melo já estão em destaque nesta página — o card de empresa e o espaço de colaborador continuam abertos para quem quer divulgar aqui.</p>
   </div>
 </section>
 
