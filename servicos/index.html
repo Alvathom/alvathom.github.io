@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Site profissional e CRM para pequenas empresas de Carapicuíba, Osasco, Barueri e região. Seja encontrado no Google, receba contatos no WhatsApp e não perca nenhum cliente.">
+<meta property="og:title" content="Sites e CRM para pequenas empresas | Carlos Melo">
+<meta property="og:description" content="Site profissional + clientes organizados no CRM. Pacotes a partir de R$ 990 + R$ 79/mês, sem fidelidade.">
+<title>Sites e CRM para pequenas empresas | Carlos Melo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f6f5fc; --surface:#ffffff; --fg:#181233; --muted:#55507a;
+  --purple:#5b21b6; --purple-2:#7b3fe4; --navy:#120a2e; --navy-2:#1d1145;
+  --gold:#c9a227; --gold-2:#e8c766; --line:#e2def2; --wa:#1faa55; --wa-dark:#178a44;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Figtree",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.eyebrow{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--purple)}
+section{padding:56px 0}
+.sec-head{max-width:640px;margin-bottom:32px}
+.sec-head h2{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:800;margin:8px 0 10px}
+.sec-head p{color:var(--muted)}
+
+/* topo */
+.topbar{background:var(--navy);color:#fff}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.12rem}
+.brand .mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--purple-2),var(--purple));display:grid;place-items:center;color:var(--gold-2);font-size:1.25rem;border:1px solid rgba(232,199,102,.55)}
+.brand small{display:block;font-family:var(--body);font-weight:500;font-size:.78rem;color:#c9c2ec;letter-spacing:.02em}
+.topbar .region{font-size:.88rem;color:#c9c2ec}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;padding:15px 26px;border-radius:999px;font-size:1.02rem;box-shadow:0 10px 24px -10px rgba(31,170,85,.65);transition:background .15s,transform .15s}
+.btn:hover{background:var(--wa-dark)}
+.btn:active{transform:scale(.98)}
+.btn svg{flex:none}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45);box-shadow:none}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+
+/* hero */
+.hero{background:radial-gradient(900px 480px at 85% -10%,rgba(123,63,228,.5),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgba(201,162,39,.28),transparent 55%),linear-gradient(160deg,var(--navy-2),var(--navy));color:#fff;padding:64px 0 72px}
+.hero .eyebrow{color:var(--gold-2)}
+.hero h1{font-size:clamp(2.1rem,6.2vw,3.5rem);font-weight:800;margin:12px 0 16px;max-width:15ch}
+.hero h1 .hl{color:var(--gold-2)}
+.hero .lead{font-size:1.14rem;color:#ddd8f7;max-width:56ch;margin-bottom:30px}
+.hero .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero .proof{margin-top:26px;display:flex;gap:10px 26px;flex-wrap:wrap;color:#c9c2ec;font-size:.95rem}
+.hero .proof b{color:#fff}
+
+/* benefícios */
+.grid3{display:grid;gap:18px}
+@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.card .icon{width:50px;height:50px;border-radius:14px;background:#efe9fd;color:var(--purple);display:grid;place-items:center;margin-bottom:16px}
+.card h3{font-size:1.22rem;font-weight:700;margin-bottom:8px}
+.card p{color:var(--muted)}
+
+/* portfólio */
+.portfolio{background:var(--navy);color:#fff}
+.portfolio .eyebrow{color:var(--gold-2)}
+.portfolio .sec-head p{color:#c9c2ec}
+.feat{display:grid;gap:14px}
+@media(min-width:760px){.feat{grid-template-columns:repeat(2,1fr)}}
+.feat li{list-style:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px 20px}
+.feat ul{margin:0;padding:0;display:contents}
+.feat b{display:block;font-family:var(--display);font-size:1.05rem;margin-bottom:4px}
+.feat span{color:#c9c2ec;font-size:.96rem}
+.portfolio .visit{margin-top:28px}
+.link-gold{color:var(--gold-2);font-weight:700;text-decoration:none;border-bottom:2px solid rgba(232,199,102,.5)}
+.link-gold:hover{border-bottom-color:var(--gold-2)}
+
+/* oferta */
+.offer{background:linear-gradient(120deg,#fdf3c4,#f7e08a);border:1px solid #e3c95c;border-radius:var(--radius);padding:26px;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.offer .badge{background:var(--navy);color:var(--gold-2);font-family:var(--display);font-weight:800;border-radius:12px;padding:10px 14px;font-size:1.05rem;white-space:nowrap}
+.offer h3{font-size:1.3rem;font-weight:800;margin-bottom:6px}
+.offer p{color:#4d4212;max-width:62ch}
+
+/* pacotes */
+.packs{display:grid;gap:20px;align-items:stretch}
+@media(min-width:900px){.packs{grid-template-columns:repeat(3,1fr)}}
+.pack{background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:30px 26px;display:flex;flex-direction:column;position:relative}
+.pack.rec{border-color:var(--purple);box-shadow:0 24px 48px -22px rgba(91,33,182,.45)}
+.pack .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--purple);color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 16px;border-radius:999px;white-space:nowrap}
+.pack h3{font-size:1.45rem;font-weight:800}
+.pack .for{color:var(--muted);margin:8px 0 20px;min-height:3.2em}
+.price .create{font-family:var(--display);font-size:2.15rem;font-weight:800;line-height:1}
+.price .create small{font-size:.95rem;font-weight:600;color:var(--muted)}
+.price .monthly{margin-top:8px;font-size:1.05rem}
+.price .monthly b{color:var(--purple);font-size:1.25rem}
+.price .launch{margin-top:10px;background:#fdf6d8;border:1px dashed #d9bc45;border-radius:10px;padding:8px 12px;font-size:.93rem;color:#5c4d0d}
+.pack ul{list-style:none;margin:22px 0;padding:0;display:grid;gap:10px}
+.pack li{padding-left:28px;position:relative;color:#33305a}
+.pack li::before{content:"";position:absolute;left:0;top:.28em;width:18px;height:18px;border-radius:50%;background:#e7f7ee url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.5 5 9l4.5-6' fill='none' stroke='%23178a44' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
+.pack .deadline{color:var(--muted);font-size:.95rem;margin-bottom:18px}
+.pack .btn{margin-top:auto;width:100%}
+.conditions{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;color:#33305a}
+.conditions b{color:var(--fg)}
+.extras{margin-top:18px;color:var(--muted);font-size:.98rem}
+.extras b{color:var(--fg)}
+
+/* como funciona */
+.steps{display:grid;gap:18px;counter-reset:step}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.step .num{font-family:var(--display);font-weight:800;font-size:2rem;color:var(--purple-2);line-height:1;margin-bottom:12px}
+.step h3{font-size:1.18rem;font-weight:700;margin-bottom:8px}
+.step p{color:var(--muted)}
+
+/* faq */
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+.faq summary{font-family:var(--display);font-weight:700;font-size:1.05rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.4rem;color:var(--purple);flex:none;line-height:1}
+.faq details[open ] summary::after{content:"–"}
+.faq details p{color:var(--muted);margin-top:12px}
+
+/* cta final + rodapé */
+.final{background:radial-gradient(800px 420px at 50% -20%,rgba(123,63,228,.55),transparent 60%),linear-gradient(160deg,var(--navy-2),var(--navy));color:#fff;text-align:center}
+.final h2{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;margin-bottom:14px}
+.final p{color:#ddd8f7;max-width:54ch;margin:0 auto 30px}
+footer{background:var(--navy);color:#a79fd1;padding:28px 0;font-size:.92rem;border-top:1px solid rgba(255,255,255,.1)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:#ddd8f7}
+.wa-float{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(0,0,0,.45);z-index:20}
+.wa-float:hover{background:var(--wa-dark)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://studioalvathommusic.com.br/">
+      <span class="mark" aria-hidden="true">A</span>
+      <span>Carlos Melo<small>Sites e CRM · Studio Alvathom Music</small></span>
+    </a>
+    <span class="region">Carapicuíba · Osasco · Barueri e região</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Site profissional + CRM para pequenas empresas</p>
+    <h1>Sua empresa no Google, seus clientes <span class="hl">organizados</span> — sem perder nenhuma venda</h1>
+    <p class="lead">Eu crio o site da sua empresa e organizo seus clientes num CRM simples: quem chama no formulário ou no WhatsApp entra no funil, com lembrete de retorno. Nada de cliente esquecido na conversa ou na planilha.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://wa.me/5511929012325?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20site%20e%20CRM%20para%20minha%20empresa" target="_blank" rel="noopener">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+        Pedir orçamento no WhatsApp
+      </a>
+      <a class="btn btn-ghost" href="#pacotes">Ver pacotes e preços</a>
+    </div>
+    <div class="proof">
+      <span><b>Sem fidelidade</b> — cancela quando quiser</span>
+      <span><b>Domínio no seu nome</b>, sempre</span>
+      <span>Pagamento <b>50% + 50%</b> no Pix</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">O que você ganha</p>
+      <h2>Cliente te encontra, te chama e não se perde</h2>
+      <p>Site bonito sozinho não vende. O que vende é ser encontrado, facilitar o contato e acompanhar cada interessado até fechar.</p>
+    </div>
+    <div class="grid3">
+      <article class="card">
+        <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+        <h3>Encontrado no Google</h3>
+        <p>Site rápido no celular, com seus serviços bem apresentados, e o Perfil da Empresa no Google configurado para você aparecer nas buscas e no Maps da sua região.</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg></div>
+        <h3>Contato em um toque</h3>
+        <p>Botão de WhatsApp e formulário de orçamento em todas as páginas. Quem visita seu site fala com você na hora, sem procurar número em rede social.</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h10M4 19h7"/><circle cx="19" cy="17" r="3.2"/><path d="m21.5 19.5 1.8 1.8"/></svg></div>
+        <h3>Nenhum cliente perdido</h3>
+        <p>Com o CRM, cada contato vira um cartão no funil: novo contato, orçamento enviado, fechado. Com lembrete de retorno, você sabe exatamente para quem ligar hoje.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Portfólio ao vivo</p>
+      <h2>O site que você está visitando foi feito por mim</h2>
+      <p>Sou o Carlos Melo, criador do Studio Alvathom Music. O site do meu projeto musical é a minha vitrine: tudo o que ele faz, o site da sua empresa também pode fazer.</p>
+    </div>
+    <div class="feat">
+      <ul>
+        <li><b>Player de músicas</b><span>As faixas tocam direto no site, organizadas por estilo, com controles no celular.</span></li>
+        <li><b>Loja e histórias</b><span>Páginas de produtos e de conteúdo, com pedido pelo WhatsApp.</span></li>
+        <li><b>Área interativa</b><span>Desafio “Canta Comigo” com letras das músicas e participação dos visitantes.</span></li>
+        <li><b>Rápido e no celular</b><span>Abre em segundos, funciona em qualquer aparelho e aparece no Google.</span></li>
+      </ul>
+    </div>
+    <p class="visit"><a class="link-gold" href="https://studioalvathommusic.com.br/" target="_blank" rel="noopener">Visitar o site do Alvathom Music →</a></p>
+  </div>
+</section>
+
+<section id="pacotes">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Pacotes e preços</p>
+      <h2>Preço fechado, sem surpresa</h2>
+      <p>Criação paga uma vez (50% de entrada + 50% na entrega, no Pix) e uma mensalidade que cuida de hospedagem, domínio, manutenção e suporte. Sem fidelidade e sem multa.</p>
+    </div>
+
+    <div class="offer" style="margin-bottom:44px">
+      <span class="badge">−30% na criação</span>
+      <div>
+        <h3>Oferta de lançamento: primeiros 3 clientes</h3>
+        <p>Estou montando meu portfólio de clientes e os 3 primeiros ganham <strong>30% de desconto na criação</strong> em troca de um depoimento e da permissão para mostrar o site no portfólio. A mensalidade continua a mesma.</p>
+      </div>
+    </div>
+
+    <div class="packs">
+      <article class="pack">
+        <h3>Site Essencial</h3>
+        <p class="for">Para quem precisa aparecer no Google e começar a receber contato.</p>
+        <div class="price">
+          <p class="create"><small>Criação</small><br>R$ 990</p>
+          <p class="monthly">+ <b>R$ 79/mês</b></p>
+          <p class="launch">Lançamento: criação por <strong>R$ 693</strong></p>
+        </div>
+        <ul>
+          <li>Site de até 4 páginas (início, serviços, sobre, contato)</li>
+          <li>Rápido no celular, botão de WhatsApp e formulário</li>
+          <li>Perfil da Empresa no Google configurado (Maps)</li>
+          <li>Textos revisados a partir do seu material</li>
+          <li>Mensalidade inclui hospedagem, domínio, manutenção e pequenas alterações</li>
+        </ul>
+        <p class="deadline">Prazo de entrega: <strong>7 dias úteis</strong></p>
+        <a class="btn" href="https://wa.me/5511929012325?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20pacote%20Site%20Essencial" target="_blank" rel="noopener">Quero o Essencial</a>
+      </article>
+
+      <article class="pack">
+        <h3>Site Profissional</h3>
+        <p class="for">Para empresa que quer apresentar tudo que faz e vender pelo site.</p>
+        <div class="price">
+          <p class="create"><small>Criação</small><br>R$ 1.990</p>
+          <p class="monthly">+ <b>R$ 119/mês</b></p>
+          <p class="launch">Lançamento: criação por <strong>R$ 1.393</strong></p>
+        </div>
+        <ul>
+          <li>Tudo do Essencial, com até 8 páginas</li>
+          <li>Páginas de serviços separadas, depoimentos e blog</li>
+          <li>SEO básico para ser encontrado no Google</li>
+          <li>Formulário de orçamento e integração com Instagram/Facebook</li>
+          <li>Mensalidade inclui hospedagem, domínio, manutenção e pequenas alterações</li>
+        </ul>
+        <p class="deadline">Prazo de entrega: <strong>15 dias úteis</strong></p>
+        <a class="btn" href="https://wa.me/5511929012325?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20pacote%20Site%20Profissional" target="_blank" rel="noopener">Quero o Profissional</a>
+      </article>
+
+      <article class="pack rec">
+        <span class="tag">Recomendado</span>
+        <h3>Site + CRM</h3>
+        <p class="for">O pacote completo: site que traz cliente e CRM que não deixa ele escapar.</p>
+        <div class="price">
+          <p class="create"><small>Criação + implantação</small><br>R$ 2.990</p>
+          <p class="monthly">+ <b>R$ 249/mês</b></p>
+          <p class="launch">Lançamento: criação por <strong>R$ 2.093</strong></p>
+        </div>
+        <ul>
+          <li>Tudo do Site Profissional</li>
+          <li>CRM configurado para o seu negócio: cadastro de clientes e funil de vendas</li>
+          <li>Formulário do site caindo direto no CRM, com lembretes de retorno</li>
+          <li>Treinamento de uso de 1h (por vídeo ou presencial na região)</li>
+          <li>Começa no plano grátis do CRM — sem custo de licença para você</li>
+          <li>Mensalidade inclui manutenção do site, gestão do CRM e suporte no WhatsApp</li>
+        </ul>
+        <p class="deadline">Prazo de entrega: <strong>20 dias úteis</strong></p>
+        <a class="btn" href="https://wa.me/5511929012325?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20pacote%20Site%20%2B%20CRM" target="_blank" rel="noopener">Quero o Site + CRM</a>
+      </article>
+    </div>
+
+    <div class="conditions">
+      <p><b>Condições:</b> criação com 50% de entrada e 50% na entrega, no Pix (ou em até 3x no cartão, taxa da maquininha por conta do cliente). Mensalidade no Pix, <b>sem fidelidade e sem multa</b> — cancela quando quiser. O domínio fica <b>no nome da sua empresa</b>, sempre.</p>
+    </div>
+    <p class="extras"><b>Também faço:</b> loja virtual a partir de R$ 3.990 (sob consulta) · página extra R$ 250 · logo/identidade visual simples R$ 490 · Perfil da Empresa no Google avulso R$ 290 · automação de atendimento no WhatsApp sob consulta.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Como funciona</p>
+      <h2>Em 3 passos, sem complicação</h2>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <p class="num">1</p>
+        <h3>Conversa no WhatsApp</h3>
+        <p>Você me conta o que sua empresa faz e o que precisa. Eu indico o pacote certo — sem empurrar o mais caro.</p>
+      </article>
+      <article class="step">
+        <p class="num">2</p>
+        <h3>Eu monto, você aprova</h3>
+        <p>Com 50% de entrada, começo a montar. Você acompanha, pede ajustes e só paga o restante na entrega, com o site no ar.</p>
+      </article>
+      <article class="step">
+        <p class="num">3</p>
+        <h3>Site no ar, clientes organizados</h3>
+        <p>Site publicado, Google configurado e, no pacote com CRM, treinamento feito. A mensalidade cuida de tudo para você não se preocupar.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Perguntas frequentes</p>
+      <h2>Antes de fechar, tire suas dúvidas</h2>
+    </div>
+    <details>
+      <summary>Em quanto tempo meu site fica pronto?</summary>
+      <p>Depende do pacote: Site Essencial em 7 dias úteis, Site Profissional em 15 dias úteis e Site + CRM em 20 dias úteis, contados a partir da entrada e do envio do seu material (textos, fotos e logo, se tiver).</p>
+    </details>
+    <details>
+      <summary>Como funciona o pagamento?</summary>
+      <p>A criação é paga em duas partes no Pix: 50% de entrada para começar e 50% na entrega, com o site no ar. Se preferir, parcelo em até 3x no cartão (a taxa da maquininha fica por sua conta). A mensalidade é paga todo mês no Pix.</p>
+    </details>
+    <details>
+      <summary>Tem fidelidade ou multa se eu cancelar?</summary>
+      <p>Não. A mensalidade não tem fidelidade nem multa: se um dia não fizer mais sentido, você cancela e pronto. O domínio é registrado no nome da sua empresa e continua seu.</p>
+    </details>
+    <details>
+      <summary>O domínio e o site ficam no meu nome?</summary>
+      <p>Sim, sempre. O domínio é registrado no nome da sua empresa desde o primeiro dia. Você nunca fica refém de fornecedor.</p>
+    </details>
+    <details>
+      <summary>Preciso pagar o CRM à parte?</summary>
+      <p>No pacote Site + CRM, não: o CRM começa no plano grátis, suficiente para organizar os clientes de uma pequena empresa. Se sua equipe crescer e precisar do plano pago, a licença é contratada por você, direto na ferramenta — eu continuo cuidando da gestão dentro da mensalidade.</p>
+    </details>
+    <details>
+      <summary>Não tenho textos nem fotos. E agora?</summary>
+      <p>Sem problema. Você me passa as informações do seu jeito — pode ser por áudio no WhatsApp — e eu organizo e reviso os textos. Fotos do seu trabalho pelo celular já resolvem; se precisar, oriento o que fotografar.</p>
+    </details>
+    <details>
+      <summary>Você atende só a região?</summary>
+      <p>Atendo Carapicuíba, Osasco, Barueri e região com possibilidade de reunião presencial. Para outras cidades, faço tudo online, do orçamento ao treinamento.</p>
+    </details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Vamos colocar sua empresa no Google?</h2>
+    <p>Me chama no WhatsApp, me conta o que sua empresa faz e eu te digo, sem compromisso, qual pacote faz sentido para você — lembrando que os 3 primeiros clientes têm 30% de desconto na criação.</p>
+    <a class="btn" href="https://wa.me/5511929012325?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20site%20e%20CRM%20para%20minha%20empresa" target="_blank" rel="noopener">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+      Chamar no WhatsApp
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Carlos Melo · Sites e CRM para pequenas empresas · Carapicuíba-SP</span>
+    <span>Criador do <a href="https://studioalvathommusic.com.br/">Studio Alvathom Music</a></span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5511929012325?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20site%20e%20CRM%20para%20minha%20empresa" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+</a>
+
+</body>
+</html>

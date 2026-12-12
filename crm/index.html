@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Alvathom CRM A.T IA: site, vendas pelo WhatsApp e Telegram, CRM de clientes, estoque com validade e agentes de IA trabalhando juntos para sua pequena empresa vender mais, sem perder cliente.">
+<meta property="og:title" content="Alvathom CRM A.T IA — tudo para vender mais, em um só sistema">
+<meta property="og:description" content="Site, WhatsApp, CRM de clientes, estoque e agentes de IA na palma da mão. Implantação a partir de R$ 2.990 + R$ 249/mês, sem fidelidade.">
+<title>Alvathom CRM A.T IA — site, clientes e estoque em um só sistema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f6f5fc; --surface:#ffffff; --fg:#181233; --muted:#55507a;
+  --purple:#5b21b6; --purple-2:#7b3fe4; --navy:#120a2e; --navy-2:#1d1145;
+  --gold:#c9a227; --gold-2:#e8c766; --line:#e2def2; --wa:#1faa55; --wa-dark:#178a44;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Figtree",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.eyebrow{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--purple)}
+section{padding:56px 0}
+.sec-head{max-width:660px;margin-bottom:32px}
+.sec-head h2{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:800;margin:8px 0 10px}
+.sec-head p{color:var(--muted)}
+
+/* topo */
+.topbar{background:var(--navy);color:#fff}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.12rem}
+.brand .mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--purple-2),var(--purple));display:grid;place-items:center;color:var(--gold-2);font-size:1.25rem;border:1px solid rgba(232,199,102,.55);flex:none}
+.brand small{display:block;font-family:var(--body);font-weight:500;font-size:.78rem;color:#c9c2ec;letter-spacing:.02em}
+.topbar .region{font-size:.88rem;color:#c9c2ec}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;padding:15px 26px;border-radius:999px;font-size:1.02rem;box-shadow:0 10px 24px -10px rgba(31,170,85,.65);transition:background .15s,transform .15s}
+.btn:hover{background:var(--wa-dark)}
+.btn:active{transform:scale(.98)}
+.btn svg{flex:none}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45);box-shadow:none}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+
+/* hero */
+.hero{background:radial-gradient(900px 480px at 85% -10%,rgba(123,63,228,.5),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgba(201,162,39,.28),transparent 55%),linear-gradient(160deg,var(--navy-2),var(--navy));color:#fff;padding:64px 0 72px}
+.hero .eyebrow{color:var(--gold-2)}
+.hero h1{font-size:clamp(2.05rem,6vw,3.4rem);font-weight:800;margin:12px 0 16px;max-width:17ch}
+.hero h1 .hl{color:var(--gold-2)}
+.hero .lead{font-size:1.14rem;color:#ddd8f7;max-width:58ch;margin-bottom:30px}
+.hero .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero .proof{margin-top:26px;display:flex;gap:10px 26px;flex-wrap:wrap;color:#c9c2ec;font-size:.95rem}
+.hero .proof b{color:#fff}
+
+/* problema / virada */
+.versus{display:grid;gap:18px}
+@media(min-width:820px){.versus{grid-template-columns:1fr 1fr}}
+.vs{border-radius:var(--radius);padding:28px}
+.vs.bad{background:#f1eefb;border:1px solid var(--line)}
+.vs.good{background:var(--navy);color:#fff}
+.vs h3{font-size:1.25rem;font-weight:800;margin-bottom:16px}
+.vs.bad h3{color:#6b639b}
+.vs.good h3{color:var(--gold-2)}
+.vs ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.vs li{padding-left:30px;position:relative}
+.vs.bad li{color:#4a4570}
+.vs.good li{color:#e6e1fb}
+.vs li::before{position:absolute;left:0;top:0;font-weight:800}
+.vs.bad li::before{content:"✕";color:#b04a6b}
+.vs.good li::before{content:"✓";color:var(--gold-2)}
+
+/* recursos */
+.group{margin-bottom:40px}
+.group:last-child{margin-bottom:0}
+.group-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.group-head .gicon{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--purple-2),var(--purple));color:#fff;display:grid;place-items:center;flex:none}
+.group-head h3{font-size:1.45rem;font-weight:800}
+.group-head p{color:var(--muted);font-size:.98rem}
+.feat-grid{display:grid;gap:14px}
+@media(min-width:700px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.feat-grid{grid-template-columns:repeat(3,1fr)}}
+.feat-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;position:relative}
+.feat-card .num{position:absolute;top:14px;right:18px;font-family:var(--display);font-weight:800;font-size:.95rem;color:#c4bce8}
+.feat-card h4{font-family:var(--display);font-size:1.08rem;font-weight:700;margin:0 34px 6px 0;line-height:1.25}
+.feat-card p{color:var(--muted);font-size:.96rem}
+
+/* para quem */
+.segments{background:var(--navy);color:#fff}
+.segments .eyebrow{color:var(--gold-2)}
+.segments .sec-head p{color:#c9c2ec}
+.seg-grid{display:grid;gap:18px}
+@media(min-width:860px){.seg-grid{grid-template-columns:repeat(3,1fr)}}
+.seg{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:26px}
+.seg h3{font-size:1.25rem;font-weight:800;margin-bottom:10px;color:#fff}
+.seg p{color:#c9c2ec;font-size:.97rem;margin-bottom:14px}
+.seg ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.seg li{padding-left:24px;position:relative;color:#e6e1fb;font-size:.96rem}
+.seg li::before{content:"";position:absolute;left:0;top:.32em;width:15px;height:15px;border-radius:50%;background:rgba(232,199,102,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.5 5 9l4.5-6' fill='none' stroke='%23e8c766' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/9px no-repeat}
+
+/* personalização */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:600;font-size:.96rem;color:#33305a}
+.chip b{color:var(--purple)}
+
+/* como funciona */
+.steps{display:grid;gap:18px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.step .num{font-family:var(--display);font-weight:800;font-size:2rem;color:var(--purple-2);line-height:1;margin-bottom:12px}
+.step h3{font-size:1.18rem;font-weight:700;margin-bottom:8px}
+.step p{color:var(--muted)}
+
+/* investimento */
+.offer{background:linear-gradient(120deg,#fdf3c4,#f7e08a);border:1px solid #e3c95c;border-radius:var(--radius);padding:26px;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;margin-bottom:36px}
+.offer .badge{background:var(--navy);color:var(--gold-2);font-family:var(--display);font-weight:800;border-radius:12px;padding:10px 14px;font-size:1.05rem;white-space:nowrap}
+.offer h3{font-size:1.3rem;font-weight:800;margin-bottom:6px}
+.offer p{color:#4d4212;max-width:62ch}
+.invest{display:grid;gap:20px;align-items:stretch;max-width:760px}
+.invest-card{background:var(--surface);border:2px solid var(--purple);border-radius:22px;padding:32px 28px;box-shadow:0 24px 48px -22px rgba(91,33,182,.45);position:relative}
+.invest-card .tag{position:absolute;top:-14px;left:28px;background:var(--purple);color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 16px;border-radius:999px;white-space:nowrap}
+.invest-card h3{font-size:1.5rem;font-weight:800;margin-bottom:6px}
+.invest-card .for{color:var(--muted);margin-bottom:20px}
+.price .create{font-family:var(--display);font-size:2.15rem;font-weight:800;line-height:1}
+.price .create small{font-size:.95rem;font-weight:600;color:var(--muted)}
+.price .monthly{margin-top:8px;font-size:1.05rem}
+.price .monthly b{color:var(--purple);font-size:1.25rem}
+.price .launch{margin-top:12px;background:#fdf6d8;border:1px dashed #d9bc45;border-radius:10px;padding:9px 13px;font-size:.94rem;color:#5c4d0d}
+.invest-card ul{list-style:none;margin:22px 0;padding:0;display:grid;gap:10px}
+.invest-card li{padding-left:28px;position:relative;color:#33305a}
+.invest-card li::before{content:"";position:absolute;left:0;top:.28em;width:18px;height:18px;border-radius:50%;background:#e7f7ee url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.5 5 9l4.5-6' fill='none' stroke='%23178a44' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
+.invest-card .btn{width:100%}
+.conditions{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;color:#33305a;max-width:760px}
+.conditions b{color:var(--fg)}
+
+/* faq */
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+.faq summary{font-family:var(--display);font-weight:700;font-size:1.05rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.4rem;color:var(--purple);flex:none;line-height:1}
+.faq details[open ] summary::after{content:"–"}
+.faq details p{color:var(--muted);margin-top:12px}
+
+/* cta final + rodapé */
+.final{background:radial-gradient(800px 420px at 50% -20%,rgba(123,63,228,.55),transparent 60%),linear-gradient(160deg,var(--navy-2),var(--navy));color:#fff;text-align:center}
+.final h2{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;margin-bottom:14px}
+.final p{color:#ddd8f7;max-width:56ch;margin:0 auto 30px}
+footer{background:var(--navy);color:#a79fd1;padding:28px 0;font-size:.92rem;border-top:1px solid rgba(255,255,255,.1)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:#ddd8f7}
+.wa-float{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(0,0,0,.45);z-index:20}
+.wa-float:hover{background:var(--wa-dark)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://studioalvathommusic.com.br/">
+      <span class="mark" aria-hidden="true">A</span>
+      <span>Alvathom CRM A.T IA<small>Site · clientes · estoque · agentes de IA</small></span>
+    </a>
+    <span class="region">Carapicuíba · Osasco · Barueri e região</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Alvathom CRM A.T IA</p>
+    <h1>Tudo para vender mais, <span class="hl">em um só sistema</span> — na palma da mão</h1>
+    <p class="lead">Site da sua empresa, vendas pelo WhatsApp e Telegram, clientes organizados no CRM, estoque sob controle e agentes de IA trabalhando juntos. Um sistema único, montado do seu jeito, para você não perder nenhuma cliente pelo caminho.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://wa.me/5511929012325?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Alvathom%20CRM%20A.T%20IA%20para%20minha%20empresa" target="_blank" rel="noopener">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+        Pedir apresentação no WhatsApp
+      </a>
+      <a class="btn btn-ghost" href="#recursos">Ver os 14 recursos</a>
+    </div>
+    <div class="proof">
+      <span><b>14 recursos</b> ligados à mesma base</span>
+      <span><b>Sem fidelidade</b> — cancela quando quiser</span>
+      <span>Montado <b>do seu jeito</b>, para o seu negócio</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">O problema — e a virada</p>
+      <h2>Você vende no WhatsApp. Mas quem cuida do resto?</h2>
+      <p>Cliente que some na conversa, produto que vence na prateleira, reposição que ninguém avisou: é assim que a pequena empresa perde dinheiro sem perceber.</p>
+    </div>
+    <div class="versus">
+      <article class="vs bad">
+        <h3>Do jeito bagunçado</h3>
+        <ul>
+          <li>Cliente chama, você demora a responder — e ela compra de outra</li>
+          <li>Estoque na cabeça ou na planilha: produto vencendo sem ninguém ver</li>
+          <li>Cliente fiel some e você nem percebe que ela parou de comprar</li>
+          <li>Promoção feita no improviso, sem saber o que está parado</li>
+          <li>Pedido anotado no papel, sem rastreio para a cliente</li>
+        </ul>
+      </article>
+      <article class="vs good">
+        <h3>Com o Alvathom CRM A.T IA</h3>
+        <ul>
+          <li>Atendimento automático responde na hora, com a sua linguagem</li>
+          <li>Alertas de validade e de estoque baixo antes de virar prejuízo</li>
+          <li>O sistema avisa a cliente antes do produto dela acabar</li>
+          <li>Artes de promoção prontas, no seu estilo, para Status e redes</li>
+          <li>Todo pedido acompanhado: enviar ou retirar, com rastreio</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="recursos" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Um sistema, 14 recursos</p>
+      <h2>Tudo ligado à mesma base de dados</h2>
+      <p>Nada de uma ferramenta para cada coisa: site, vendas, clientes, estoque e agentes de IA conversando entre si. Você escolhe o que entra no seu projeto — cada recurso é configurado para o seu negócio.</p>
+    </div>
+
+    <div class="group">
+      <div class="group-head">
+        <span class="gicon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg></span>
+        <div>
+          <h3>Vender</h3>
+          <p>Sua loja aberta em todos os canais, o tempo todo.</p>
+        </div>
+      </div>
+      <div class="feat-grid">
+        <article class="feat-card"><span class="num">01</span>
+          <h4>Site da loja com estoque ao vivo</h4>
+          <p>Produtos, fotos e preços no site, com o estoque atualizado na hora: vendeu, baixou. A cliente vê só o que realmente tem.</p>
+        </article>
+        <article class="feat-card"><span class="num">02</span>
+          <h4>Venda pelo site, WhatsApp e Telegram</h4>
+          <p>A cliente compra pelo canal que ela preferir e paga no Pix ou no cartão. Todos os pedidos caem no mesmo lugar.</p>
+        </article>
+        <article class="feat-card"><span class="num">06</span>
+          <h4>Captação de clientes novas</h4>
+          <p>Quem chega pelos anúncios e grupos entra direto no sistema, já cadastrada, pronta para receber atendimento e ofertas.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-head">
+        <span class="gicon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4a5.2 5.2 0 0 1 9.3 5.1c-1.8 4.4-9.3 9-9.3 9z"/></svg></span>
+        <div>
+          <h3>Conhecer a cliente</h3>
+          <p>Quem compra de você volta — porque você lembra dela.</p>
+        </div>
+      </div>
+      <div class="feat-grid">
+        <article class="feat-card"><span class="num">03</span>
+          <h4>CRM de clientes com preferências</h4>
+          <p>Cadastro de todas as clientes com o que cada uma gosta e sempre compra. Atendimento com memória, igual ao de balcão.</p>
+        </article>
+        <article class="feat-card"><span class="num">04</span>
+          <h4>Aviso de reposição antes de acabar</h4>
+          <p>O sistema calcula quando o produto da cliente está para terminar e avisa — para ela repor com você, não com a concorrência.</p>
+        </article>
+        <article class="feat-card"><span class="num">13</span>
+          <h4>Mensagens pelo perfil de compra</h4>
+          <p>Quem compra uma linha recebe as novidades daquela linha. Oferta certa para a pessoa certa, com programa de fidelidade se você quiser.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-head">
+        <span class="gicon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M7 9v6M10.5 9v6M14 9v6M17 9v6"/></svg></span>
+        <div>
+          <h3>Controlar</h3>
+          <p>Estoque, validade e pedidos sem planilha e sem susto.</p>
+        </div>
+      </div>
+      <div class="feat-grid">
+        <article class="feat-card"><span class="num">07</span>
+          <h4>Estoque por código de barras</h4>
+          <p>Entrada e saída de produto lendo o código de barras pelo celular. Conferência rápida, sem digitar nada.</p>
+        </article>
+        <article class="feat-card"><span class="num">08</span>
+          <h4>Controle de validade inteligente</h4>
+          <p>Alertas com 90, 60 e 30 dias antes de vencer — e promoção automática para girar o produto antes de virar perda.</p>
+        </article>
+        <article class="feat-card"><span class="num">09</span>
+          <h4>Estoque baixo e lista de compra</h4>
+          <p>Quando um produto está acabando, o sistema avisa e já monta a lista de compra para o fornecedor.</p>
+        </article>
+        <article class="feat-card"><span class="num">10</span>
+          <h4>Ranking do que vende e do que para</h4>
+          <p>Você enxerga os produtos campeões e os encalhados — e decide compra e promoção com número, não com achismo.</p>
+        </article>
+        <article class="feat-card"><span class="num">11</span>
+          <h4>Pedidos: enviar ou retirar, com rastreio</h4>
+          <p>Pedidos separados entre entrega e retirada na loja, e a cliente acompanha o dela até receber.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-head">
+        <span class="gicon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.6L18 9l-4.3 1.4L12 15l-1.7-4.6L6 9l4.3-1.4z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
+        <div>
+          <h3>Automatizar com agentes de IA</h3>
+          <p>O trabalho repetitivo roda sozinho. Você cuida de vender.</p>
+        </div>
+      </div>
+      <div class="feat-grid">
+        <article class="feat-card"><span class="num">05</span>
+          <h4>Atendimento automático no seu tom</h4>
+          <p>WhatsApp e Telegram respondendo na hora, com a sua linguagem — inclusive fora do horário comercial. Você entra quando quiser.</p>
+        </article>
+        <article class="feat-card"><span class="num">12</span>
+          <h4>Artes automáticas para as redes</h4>
+          <p>Artes prontas para Status, Instagram, Facebook e Telegram, no estilo que você já usa — kit montado, de/por, sem gastar horas no editor.</p>
+        </article>
+        <article class="feat-card"><span class="num">14</span>
+          <h4>Assistente com o resumo do dia</h4>
+          <p>Estilo Jarvis: todo dia, o resumo das vendas, do estoque e do que precisa ser feito. Você começa o dia sabendo onde agir.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="segments">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Para quem é</p>
+      <h2>Feito para quem vende e não pode perder cliente</h2>
+      <p>O mesmo sistema, configurado para o seu tipo de negócio. Estes são os segmentos que ele atende hoje:</p>
+    </div>
+    <div class="seg-grid">
+      <article class="seg">
+        <h3>Lojas de beleza e varejo</h3>
+        <p>Para quem vende produto que acaba, vence e a cliente repõe todo mês.</p>
+        <ul>
+          <li>Estoque com validade e código de barras</li>
+          <li>Aviso de reposição para a cliente</li>
+          <li>Kits, rotinas prontas e fidelidade</li>
+          <li>Artes automáticas de promoção</li>
+        </ul>
+      </article>
+      <article class="seg">
+        <h3>Imobiliárias e corretores</h3>
+        <p>Para vender e alugar mais sem perder nenhum interessado pelo caminho.</p>
+        <ul>
+          <li>Cadastro de imóveis com vitrine no site</li>
+          <li>Leads num lugar só, com aviso no WhatsApp</li>
+          <li>Funil de negociação com lembretes</li>
+          <li>Simulador de financiamento</li>
+        </ul>
+      </article>
+      <article class="seg">
+        <h3>Prestadores de serviço</h3>
+        <p>Para quem vive de agenda, orçamento e retorno para o cliente.</p>
+        <ul>
+          <li>Site com formulário caindo direto no CRM</li>
+          <li>Funil: contato → orçamento → fechado</li>
+          <li>Lembretes automáticos de retorno</li>
+          <li>Atendimento automático fora do horário</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Personalização</p>
+      <h2>O sistema é montado do seu jeito</h2>
+      <p>Você marca o que quer no seu projeto — e o Alvathom CRM A.T IA nasce com a cara e as regras da sua empresa:</p>
+    </div>
+    <div class="chips">
+      <span class="chip"><b>Nome, logo e cores</b> da sua empresa</span>
+      <span class="chip">Canais de venda: <b>site, WhatsApp, Telegram, Instagram</b></span>
+      <span class="chip">Pagamentos: <b>Pix e cartão</b></span>
+      <span class="chip"><b>Kits e rotinas</b> prontas para vender</span>
+      <span class="chip"><b>Assinatura de reposição</b> mensal com desconto</span>
+      <span class="chip">Programa de <b>fidelidade</b></span>
+      <span class="chip">Prazos dos <b>alertas de validade</b></span>
+      <span class="chip"><b>Tom das mensagens</b> com a sua linguagem</span>
+      <span class="chip">Entrega, retirada ou os dois</span>
+      <span class="chip">Grupo VIP ou canal para clientes</span>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Como funciona</p>
+      <h2>Em 3 passos, sem complicação</h2>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <p class="num">1</p>
+        <h3>Conversa de levantamento</h3>
+        <p>Você me conta como vende hoje, onde perde cliente e o que quer personalizar. Eu desenho o sistema para o seu negócio — sem empurrar recurso que você não precisa.</p>
+      </article>
+      <article class="step">
+        <p class="num">2</p>
+        <h3>Montagem personalizada</h3>
+        <p>Com as suas informações (produtos, clientes, canais), monto o sistema com a sua marca e você acompanha e aprova antes de ir ao ar.</p>
+      </article>
+      <article class="step">
+        <p class="num">3</p>
+        <h3>Treinamento e gestão mensal</h3>
+        <p>Treino você e sua equipe a usar no celular. Depois, a mensalidade cuida da gestão, dos ajustes e do suporte — você só vende.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="investimento" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Investimento</p>
+      <h2>Preço fechado, sem surpresa</h2>
+      <p>O Alvathom CRM A.T IA entra pelo pacote Site + CRM: implantação paga uma vez e uma mensalidade que cuida de tudo. Personalizações e agentes sob medida são combinados conforme o projeto, antes de fechar.</p>
+    </div>
+
+    <div class="offer">
+      <span class="badge">−30% na implantação</span>
+      <div>
+        <h3>Oferta de lançamento: primeiros 3 clientes</h3>
+        <p>Estou montando os primeiros casos do Alvathom CRM A.T IA e os 3 primeiros clientes ganham <strong>30% de desconto na implantação</strong> em troca de um depoimento e da permissão para mostrar o projeto no portfólio. A mensalidade continua a mesma.</p>
+      </div>
+    </div>
+
+    <div class="invest">
+      <article class="invest-card">
+        <span class="tag">Alvathom CRM A.T IA</span>
+        <h3>Site + CRM completo</h3>
+        <p class="for">Site profissional, clientes organizados, estoque sob controle e agentes de IA trabalhando juntos.</p>
+        <div class="price">
+          <p class="create"><small>Implantação a partir de</small><br>R$ 2.990</p>
+          <p class="monthly">+ <b>R$ 249/mês</b> de gestão e suporte</p>
+          <p class="launch">Lançamento: implantação por <strong>R$ 2.093</strong> para os 3 primeiros clientes</p>
+        </div>
+        <ul>
+          <li>Site profissional com seus produtos ou serviços e botão de WhatsApp</li>
+          <li>CRM configurado para o seu negócio, com funil e lembretes de retorno</li>
+          <li>Recursos do sistema conforme o seu projeto: estoque, validade, reposição, artes e assistente</li>
+          <li>Treinamento de uso para você e sua equipe, no celular</li>
+          <li>Mensalidade inclui manutenção do site, gestão do CRM e suporte no WhatsApp</li>
+          <li>Sem fidelidade e sem multa — cancela quando quiser</li>
+        </ul>
+        <a class="btn" href="https://wa.me/5511929012325?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Alvathom%20CRM%20A.T%20IA%20para%20minha%20empresa" target="_blank" rel="noopener">Quero o Alvathom CRM A.T IA</a>
+      </article>
+    </div>
+
+    <div class="conditions">
+      <p><b>Condições:</b> implantação com 50% de entrada e 50% na entrega, no Pix (ou em até 3x no cartão, taxa da maquininha por conta do cliente). Mensalidade no Pix, <b>sem fidelidade e sem multa</b>. O domínio fica <b>no nome da sua empresa</b>, sempre. Personalizações e agentes sob medida têm valor combinado conforme o projeto, antes de você fechar qualquer coisa.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Perguntas frequentes</p>
+      <h2>Antes de fechar, tire suas dúvidas</h2>
+    </div>
+    <details>
+      <summary>Preciso trocar meu número de WhatsApp?</summary>
+      <p>Não. O sistema trabalha com o número que você já usa com suas clientes. Se um dia quiser um número só da loja, a gente organiza isso junto, sem perder conversas nem contatos.</p>
+    </details>
+    <details>
+      <summary>Funciona no celular?</summary>
+      <p>Sim, foi feito para isso. Você acompanha vendas, estoque e clientes na palma da mão — inclusive a leitura de código de barras usa a câmera do celular. No computador também funciona, se preferir.</p>
+    </details>
+    <details>
+      <summary>E se eu já tenho site?</summary>
+      <p>A gente aproveita o que já funciona: o CRM e os agentes podem ser ligados ao seu site atual, ou o site entra no projeto refeito com a sua marca. Na conversa de levantamento eu te digo, sem compromisso, qual caminho faz mais sentido.</p>
+    </details>
+    <details>
+      <summary>Tem fidelidade ou multa se eu cancelar?</summary>
+      <p>Não. A mensalidade não tem fidelidade nem multa: se um dia não fizer mais sentido, você cancela e pronto. O domínio é registrado no nome da sua empresa e continua seu.</p>
+    </details>
+    <details>
+      <summary>Quem alimenta o sistema?</summary>
+      <p>A maior parte se alimenta sozinha: venda baixa o estoque, pedido entra no funil, alerta dispara no prazo. O que precisa da sua mão — cadastrar produto novo, por exemplo — eu te treino a fazer em segundos pelo celular, e a gestão mensal cuida dos ajustes.</p>
+    </details>
+    <details>
+      <summary>Preciso contratar tudo de uma vez?</summary>
+      <p>Não. O sistema é montado por projeto: começamos pelos recursos que resolvem sua maior dor hoje e os outros entram quando fizer sentido. Você só paga pelo que foi combinado.</p>
+    </details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Vamos organizar sua empresa em um só sistema?</h2>
+    <p>Me chama no WhatsApp, me conta como você vende hoje e eu te mostro, sem compromisso, como o Alvathom CRM A.T IA ficaria no seu negócio — lembrando que os 3 primeiros clientes têm 30% de desconto na implantação.</p>
+    <a class="btn" href="https://wa.me/5511929012325?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Alvathom%20CRM%20A.T%20IA%20para%20minha%20empresa" target="_blank" rel="noopener">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+      Chamar no WhatsApp
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Alvathom CRM A.T IA · CNPJ 49.901.900/0001-07</span>
+    <span><a href="mailto:carlos.melo.alvathom@gmail.com">carlos.melo.alvathom@gmail.com</a> · Carapicuíba-SP</span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5511929012325?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Alvathom%20CRM%20A.T%20IA%20para%20minha%20empresa" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+</a>
+
+</body>
+</html>
