@@ -1011,7 +1011,7 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
   function sessao(){
     try{
       if(!('mediaSession' in navigator)) return;
-      navigator.mediaSession.metadata=new MediaMetadata({title:'O Tempo Freou',artist:'Alvathom',album:'Alvathom Music',artwork:[{src:'capa-o-tempo-freou.jpg',sizes:'1080x1080',type:'image/jpeg'}]});
+      navigator.mediaSession.metadata=new MediaMetadata({title:'O Tempo Freou',artist:'Alvathom',album:'Alvathom Music',artwork:[{src:(window.CAPAS_NOVAS&&window.CAPAS_NOVAS['o-tempo-freou'])||'capa-o-tempo-freou.jpg',sizes:'640x640',type:'image/jpeg'}]});
       navigator.mediaSession.setActionHandler('play',function(){tocar()});
       navigator.mediaSession.setActionHandler('pause',function(){audio.pause()});
     }catch(e){}
