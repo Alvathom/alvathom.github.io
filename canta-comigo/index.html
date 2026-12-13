@@ -234,9 +234,9 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
   @keyframes faísca{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.5)}}
   .lyr{justify-content:center;padding-block:18px 10px}
   @media(max-width:600px){
-    .stage-head{gap:10px;padding-top:16px}
-    .stage-head .avatar{height:min(150px,38vw)}
-    .stage-head .cover{width:min(160px,42vw);height:min(160px,42vw)}
+    .stage-head{gap:8px;padding-top:16px}
+    .stage-head .avatar{height:min(128px,32vw)}
+    .stage-head .cover{width:min(140px,36vw);height:min(140px,36vw)}
     .stage{min-height:min(72dvh,620px)}
   }
   @media(orientation:landscape) and (max-height:560px){
@@ -254,6 +254,11 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
     .stage:fullscreen .stage-head .cover{width:clamp(150px,42dvh,280px);height:clamp(150px,42dvh,280px)}
     .stage:fullscreen .lyr .now{font-size:clamp(30px,min(5.6vw,10dvh),62px)}
   }
+  /* Álvaro e Thomas exatamente do mesmo tamanho: mesma caixa, base e nomes alinhados */
+  .stage-head .fig-avatar{flex:0 0 auto}
+  .stage-head .avatar{aspect-ratio:13/20;width:auto;object-fit:contain;object-position:center bottom;background:radial-gradient(120% 90% at 50% 20%,#3b2566,#1c1233 75%)}
+  .fig-t,.fig-t .avatar{animation-delay:0s}
+  .stage-head .fig-t .avatar{object-fit:cover;object-position:center}
   @media(prefers-reduced-motion:reduce){.fig-avatar,.fig-avatar .avatar,.fig-avatar::after,.fig-cover .cover,.stage::before{animation:none}}
   </style>
   <section class="hero"><div class="wrap">
