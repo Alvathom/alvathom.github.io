@@ -77,7 +77,8 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
  .alv-sheet a{display:flex;align-items:center;min-height:50px;color:#fff;text-decoration:none;font-weight:700;font-size:1.02rem;border-bottom:1px solid rgba(255,255,255,.12)}
  .alv-sheet a.on{color:#f3c94f}
 }
-@media(prefers-reduced-motion:reduce){.alv-sheet,.alv-top{transition:none}}
+.navbtn{font-size:19px;color:#fff;flex:none}
+  @media(prefers-reduced-motion:reduce){.alv-sheet,.alv-top{transition:none}}
 </style>
 <header class="alv-nav"><div class="alv-nav-in">
 <a class="alv-logo" href="/"><img src="/alvathom-icone.png" alt="">ALVATHOM</a>
@@ -310,7 +311,9 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
           <div class="next" id="s-next"></div>
         </div>
         <div class="bar">
+          <button class="icon navbtn" id="s-prev-song" aria-label="Música anterior">⏮</button>
           <button class="play" id="s-play" aria-label="Tocar"><svg viewBox="0 0 24 24" id="s-ic"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button class="icon navbtn" id="s-next-song" aria-label="Próxima música">⏭</button>
           <input type="range" class="seek" id="s-seek" min="0" max="1000" value="0" aria-label="Posição da música">
           <span class="time" id="s-time">0:00 / 0:00</span>
           <button class="icon" id="s-full" aria-label="Tela cheia">⛶</button>
@@ -665,7 +668,19 @@ function tick(){
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
-if('mediaSession' in navigator){au.addEventListener('play',()=>{try{navigator.mediaSession.metadata=new MediaMetadata({title:cur?.t||'Canta comigo',artist:'Alvathom',artwork:cur?.capa?[{src:cur.capa}]:[]})}catch(e){}})}
+function stepSong(dir,autoplay=true){
+  const list=singable();if(!list.length||!cur)return;
+  const i=list.findIndex(x=>x.id===cur.id);
+  const n=list[(i+dir+list.length)%list.length];
+  choose(n);
+  document.querySelector(`.pick[data-id="${n.id}"]`)?.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+  if(autoplay)au.play().catch(()=>{});
+}
+$('s-prev-song').onclick=()=>stepSong(-1);
+$('s-next-song').onclick=()=>stepSong(1);
+au.addEventListener('ended',()=>{if(!$('view-sing').hidden&&cur)stepSong(1)});
+if('mediaSession' in navigator){au.addEventListener('play',()=>{try{navigator.mediaSession.metadata=new MediaMetadata({title:cur?.t||'Canta comigo',artist:'Alvathom',artwork:cur?.capa?[{src:cur.capa}]:[]})}catch(e){}});
+try{navigator.mediaSession.setActionHandler('previoustrack',()=>stepSong(-1));navigator.mediaSession.setActionHandler('nexttrack',()=>stepSong(1));navigator.mediaSession.setActionHandler('play',()=>au.play().catch(()=>{}));navigator.mediaSession.setActionHandler('pause',()=>au.pause())}catch(e){}}
 
 // ═════════ SINCRONIZAR ═════════
 let syncLines=[],marks=[],syncSong=null,localUrl=null;
