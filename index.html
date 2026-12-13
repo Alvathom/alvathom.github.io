@@ -1071,5 +1071,13 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
   desenhar(false);
 })();
 </script>
+<script src="capas-novas.js"></script>
+<script>
+(function(){var C=window.CAPAS_NOVAS||{};
+function troca(src){var m=/capa-([a-z0-9-]+)\.jpg/.exec(src||'');return m&&C[m[1]]?C[m[1]]:null;}
+document.querySelectorAll('img').forEach(function(i){var n=troca(i.getAttribute('src'));if(n)i.src=n;});
+[typeof TRACKS!=='undefined'?TRACKS:null,typeof FAIXAS!=='undefined'?FAIXAS:null].forEach(function(a){if(a)a.forEach(function(x){var n=troca(x.capa);if(n)x.capa=n;});});
+})();
+</script>
 </body>
 </html>
