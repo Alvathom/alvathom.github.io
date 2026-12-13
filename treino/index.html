@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net 'sha256-TqFAZlnzMtNV8kuuQe5hyGYiM6HRJy0r2zT/g/kITyY='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://mrqrbzzucjeikodovzva.supabase.co wss://mrqrbzzucjeikodovzva.supabase.co; img-src data: blob: https://mrqrbzzucjeikodovzva.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net https://challenges.cloudflare.com 'sha256-MGFqJYtMWtp2fPle0LryovHiywAYrA2hR3MA1y4TXLQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://mrqrbzzucjeikodovzva.supabase.co wss://mrqrbzzucjeikodovzva.supabase.co; img-src data: blob: https://mrqrbzzucjeikodovzva.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src https://challenges.cloudflare.com; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <title>Treino+ · Área do aluno</title>
 <meta name="description" content="Entre na sua conta Treino+, assine o plano Pro pelo Mercado Pago e acesse o conteúdo exclusivo.">
@@ -48,6 +48,7 @@ ul{padding-left:18px}
  <form id="fLogin">
   <input type="email" id="email" placeholder="seu@email.com" autocomplete="email" required>
   <label class="chk"><input type="checkbox" id="aceite" required> <span>Li e aceito os Termos de Uso e a Política de Privacidade do Treino+ e autorizo o uso do meu e-mail para acessar minha conta.</span></label>
+  <div id="captcha" style="margin:10px 0;min-height:0"></div>
   <button class="pri" id="bLogin">Receber link de acesso</button>
  </form>
  <p class="msg" id="mLogin" role="status"></p>
@@ -110,14 +111,21 @@ ul{padding-left:18px}
 if(window.top!==window.self){try{window.top.location=window.location.href}catch(e){document.documentElement.innerHTML=''}}
 const SB_URL='https://mrqrbzzucjeikodovzva.supabase.co';
 const SB_KEY='sb_publishable_w1Viq9DfzhZEcIsED6yA8w_3qq7Ws9s';
+// Proteção contra robôs (Cloudflare Turnstile). Deixe vazio para desligar.
+const TURNSTILE_SITEKEY='';
+let captchaToken=null,tsId=null;
+if(TURNSTILE_SITEKEY){window.onTsLoad=()=>{tsId=turnstile.render('#captcha',{sitekey:TURNSTILE_SITEKEY,language:'pt-br',callback:t=>{captchaToken=t},'expired-callback':()=>{captchaToken=null},'error-callback':()=>{captchaToken=null}})};
+ const sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTsLoad';sc.async=true;document.head.append(sc)}
 const $=id=>document.getElementById(id);
 const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'pkce'}});
 const fmt=d=>new Date(d).toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
 
 $('fLogin').addEventListener('submit',async e=>{e.preventDefault();
  const email=$('email').value.trim();if(!$('aceite').checked)return;
+ if(TURNSTILE_SITEKEY&&!captchaToken){$('mLogin').textContent='Confirme que você não é um robô (caixa acima do botão).';return}
  $('bLogin').disabled=true;$('mLogin').textContent='Enviando…';
- const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
+ const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,...(captchaToken?{captchaToken}:{})}});
+ if(TURNSTILE_SITEKEY&&window.turnstile){turnstile.reset(tsId);captchaToken=null}
  $('bLogin').disabled=false;
  $('mLogin').textContent=error?('Não deu para enviar: '+(error.message.includes('rate')?'muitos pedidos, espere alguns minutos.':error.message)):'Pronto! Abra seu e-mail e toque no link para entrar (olhe também no spam).';
 });
