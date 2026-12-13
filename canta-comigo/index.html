@@ -490,30 +490,107 @@ Isso mesmo, vem!</div>
   </section>
 
 <section class="wrap" id="karaoke-extra" style="margin:0 auto 40px">
+ <style>
+ #karaoke-extra .fam-grid{display:grid;gap:14px}
+ #karaoke-extra input,#karaoke-extra select{background:#0d0a18;color:inherit;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:16px;min-width:0}
+ #karaoke-extra .fam-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+ #karaoke-extra .fam-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ #karaoke-extra .fam-list li{display:flex;gap:8px;align-items:center;justify-content:space-between;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+ #karaoke-extra .stars button{background:none;border:0;font-size:24px;cursor:pointer;color:#6b6480;padding:2px}
+ #karaoke-extra .stars button.on{color:var(--gold)}
+ </style>
  <div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px">
-  <h3 style="margin:0 0 6px">🎤 Cantar de verdade</h3>
-  <p style="color:var(--muted);margin:0 0 14px">Velocidade para treinar, contagem antes de começar e gravação da sua voz para baixar e mandar no WhatsApp do desafio. A gravação fica só no seu celular, nada é enviado.</p>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-   <span>Velocidade:</span>
-   <button class="btn" data-rate="0.75">0,75×</button><button class="btn" data-rate="0.9">0,9×</button><button class="btn gold" data-rate="1">1×</button>
-   <button class="btn" id="k-count">▶ Contagem 3·2·1 e cantar</button>
-   <button class="btn" id="k-rec">● Gravar minha voz</button>
-   <a class="btn" id="k-down" hidden download="canta-comigo-minha-voz.webm">Baixar gravação</a>
-   <a class="btn" id="k-wa" hidden target="_blank" rel="noopener" href="https://wa.me/5511929012325?text=Oi!%20Gravei%20minha%20voz%20no%20Canta%20Comigo%20e%20vou%20mandar%20o%20arquivo">Mandar no WhatsApp</a>
+  <h3 style="margin:0 0 6px">🎤 Karaokê da família</h3>
+  <p style="color:var(--muted);margin:0 0 14px">Só músicas do Alvathom, custo zero. Monte a fila, ajuste o tom para cada voz, conte 3·2·1 e dê estrelas no placar da diversão. A gravação fica só no seu celular, nada é enviado.</p>
+  <div class="fam-grid">
+   <div class="fam-row">
+    <input id="f-name" placeholder="Nome de quem vai cantar" maxlength="30" style="flex:1 1 160px">
+    <select id="f-song" style="flex:2 1 200px" aria-label="Música da fila"></select>
+    <button class="btn gold" id="f-add">＋ Entrar na fila</button>
+   </div>
+   <ol class="fam-list" id="f-queue"></ol>
+   <p id="f-empty" style="color:var(--muted);margin:0">Fila vazia. Coloque o nome, escolha a música e toque em Entrar na fila.</p>
+   <div class="fam-row">
+    <span>Tom:</span>
+    <button class="btn" id="f-tom-down" aria-label="Baixar tom">−</button>
+    <b id="f-tom">0</b>
+    <button class="btn" id="f-tom-up" aria-label="Subir tom">＋</button>
+    <span style="color:var(--muted);font-size:14px">semitons (o ritmo muda um pouquinho junto)</span>
+   </div>
+   <div class="fam-row">
+    <span>Velocidade:</span>
+    <button class="btn" data-rate="0.75">0,75×</button><button class="btn" data-rate="0.9">0,9×</button><button class="btn gold" data-rate="1">1×</button>
+    <button class="btn" id="k-count">▶ Contagem 3·2·1 e cantar</button>
+    <button class="btn gold" id="f-party">🎉 Modo festa (tela cheia)</button>
+   </div>
+   <div class="fam-row">
+    <button class="btn" id="k-rec">● Gravar minha voz</button>
+    <a class="btn" id="k-down" hidden download="canta-comigo-minha-voz.webm">Baixar gravação</a>
+    <a class="btn" id="k-wa" hidden target="_blank" rel="noopener" href="https://wa.me/5511929012325?text=Oi!%20Gravei%20minha%20voz%20no%20Canta%20Comigo%20e%20vou%20mandar%20o%20arquivo">Mandar no WhatsApp</a>
+   </div>
+   <div>
+    <h4 style="margin:6px 0">⭐ Placar da diversão</h4>
+    <ol class="fam-list" id="f-score"></ol>
+    <p id="f-score-empty" style="color:var(--muted);margin:0">Depois de cantar, a família dá de 1 a 5 estrelas na fila.</p>
+   </div>
   </div>
   <p id="k-msg" style="color:var(--gold);margin:12px 0 0"></p>
  </div>
 </section>
 <script>
 (function(){
- var au=document.querySelector('audio')||new Audio();
- document.querySelectorAll('[data-rate]').forEach(function(b){b.onclick=function(){
-   document.querySelectorAll('audio').forEach(function(a){a.playbackRate=parseFloat(b.dataset.rate)});
-   document.querySelectorAll('[data-rate]').forEach(function(x){x.classList.remove('gold')});b.classList.add('gold');}});
+ function getAu(){return document.getElementById('au')}
  var msg=document.getElementById('k-msg');
- document.getElementById('k-count').onclick=function(){var n=3;msg.textContent=n;
-   var iv=setInterval(function(){n--;if(n>0){msg.textContent=n}else{clearInterval(iv);msg.textContent='Canta! 🎤';
-     var p=document.getElementById('s-play');if(p)p.click();setTimeout(function(){msg.textContent=''},2000)}},800);};
+ var speed=1,semi=0;
+ function applyRate(){var au=getAu();if(!au)return;var r=speed*Math.pow(2,semi/12);try{au.preservesPitch=false;au.mozPreservesPitch=false;au.webkitPreservesPitch=false}catch(e){}au.playbackRate=r;document.getElementById('f-tom').textContent=(semi>0?'+':'')+semi;}
+ document.querySelectorAll('[data-rate]').forEach(function(b){b.onclick=function(){speed=parseFloat(b.dataset.rate);applyRate();
+   document.querySelectorAll('[data-rate]').forEach(function(x){x.classList.remove('gold')});b.classList.add('gold');}});
+ document.getElementById('f-tom-down').onclick=function(){semi=Math.max(-6,semi-1);applyRate()};
+ document.getElementById('f-tom-up').onclick=function(){semi=Math.min(6,semi+1);applyRate()};
+ window.addEventListener('load',function(){var au=getAu();if(au)au.addEventListener('loadedmetadata',applyRate);applyRate()});
+ function countdown(){var n=3;msg.textContent=n;var iv=setInterval(function(){n--;if(n>0){msg.textContent=n}else{clearInterval(iv);msg.textContent='Canta! 🎤';
+   var au=getAu();if(au&&au.paused)au.play().catch(function(){});setTimeout(function(){msg.textContent=''},2000)}},800);}
+ document.getElementById('k-count').onclick=countdown;
+ document.getElementById('f-party').onclick=function(){var st=document.getElementById('stage');st.scrollIntoView({behavior:'smooth'});
+   setTimeout(function(){if(!document.fullscreenElement&&st.requestFullscreen)st.requestFullscreen().then(function(){if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){})}).catch(function(){});countdown()},500);};
+ // Fila + placar (guardados só neste celular)
+ var songs=[],sel=document.getElementById('f-song');
+ function initSongs(){songs=(window.CANTA||[]).filter(function(x){return x.src&&x.lrc});
+  sel.innerHTML=songs.map(function(x){return '<option value="'+x.id+'"></option>'}).join('');
+  Array.prototype.forEach.call(sel.options,function(o,i){o.textContent=songs[i].t});render();}
+ if(window.CANTA)initSongs();else window.addEventListener('load',initSongs);
+ function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+ var queue=load('alv_fila_familia',[]),score=load('alv_placar_familia',{});
+ function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+ function render(){
+   var q=document.getElementById('f-queue');
+   document.getElementById('f-empty').hidden=!!queue.length;
+   q.innerHTML=queue.map(function(it,i){var s=songs.find(function(x){return x.id===it.song});
+     return '<li><span><b>'+(i+1)+'. '+esc(it.name)+'</b><br><small style="color:var(--muted)">'+esc(s?s.t:'')+'</small></span>'+
+     '<span class="stars" data-i="'+i+'">'+[1,2,3,4,5].map(function(n){return '<button data-star="'+n+'" aria-label="'+n+' estrelas">★</button>'}).join('')+'</span>'+
+     '<span><button class="btn gold" data-sing="'+i+'">🎤 Cantar</button> <button class="btn" data-del="'+i+'" aria-label="Tirar da fila">✕</button></span></li>'}).join('');
+   var names=Object.keys(score).sort(function(a,b){return score[b]-score[a]});
+   document.getElementById('f-score-empty').hidden=!!names.length;
+   document.getElementById('f-score').innerHTML=names.map(function(n,i){return '<li><span><b>'+(i+1)+'. '+esc(n)+'</b></span><span>⭐ '+score[n]+'</span></li>'}).join('');
+ }
+ document.getElementById('f-add').onclick=function(){
+   var name=document.getElementById('f-name').value.trim()||'Cantor(a)';
+   queue.push({name:name,song:sel.value});save('alv_fila_familia',queue);render();
+   msg.textContent=name+' entrou na fila! Posição '+queue.length+'.';};
+ document.getElementById('f-queue').addEventListener('click',function(e){
+   var sing=e.target.closest('[data-sing]'),del=e.target.closest('[data-del]'),star=e.target.closest('[data-star]');
+   if(sing){var it=queue[+sing.dataset.sing];var pick=document.querySelector('.pick[data-id="'+it.song+'"]');
+     if(pick)pick.click();semi=0;applyRate();msg.textContent='Agora é '+it.name+'!';countdown();
+     document.getElementById('stage').scrollIntoView({behavior:'smooth'});}
+   if(del){queue.splice(+del.dataset.del,1);save('alv_fila_familia',queue);render();}
+   if(star){var i=+star.parentElement.dataset.i,n=+star.dataset.star,it2=queue[i];
+     Array.prototype.forEach.call(star.parentElement.children,function(b,j){b.classList.toggle('on',j<n)});
+     score[it2.name]=(score[it2.name]||0)+n;save('alv_placar_familia',score);
+     setTimeout(function(){queue.splice(i,1);save('alv_fila_familia',queue);render();
+       msg.textContent=it2.name+' ganhou '+n+' estrela(s)! '+(queue.length?'Próximo: '+queue[0].name:'Fila encerrada. 🎉')},700);}
+ });
+ render();
  var rec=null,chunks=[];
  document.getElementById('k-rec').onclick=async function(){
    if(rec&&rec.state==='recording'){rec.stop();this.textContent='● Gravar minha voz';return}
