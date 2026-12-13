@@ -119,7 +119,7 @@ nav .right{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .deck.on .soundbox{transform:rotate(24deg)}
 .label.cv{overflow:hidden}
 .label.cv .label-in{width:100%;height:100%}
-.label.cv img{width:100%;height:100%;object-fit:cover;margin:0;border-radius:50%}
+.label.cv img{width:100%;height:100%;object-fit:cover;object-position:center;margin:0;border-radius:50%}
 .label.cv small{display:none}
 .player{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
 .now small{display:block;color:var(--muted);font-size:.82rem}
@@ -699,6 +699,7 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
 .mascote-musica:hover{background:rgba(212,175,55,.12)}
 .mascote-musica[aria-pressed="true"]{background:var(--gold);color:#160a2e}
 .mascote-player{display:flex;gap:8px;align-items:stretch;margin:12px 0 0}
+.mascote-capa{flex:0 0 auto;width:52px;height:52px;align-self:center;border-radius:50%;object-fit:cover;object-position:center;border:2px solid rgba(212,175,55,.85);background:#160a2e}
 .mascote-player .mascote-musica{flex:1;margin:0;min-width:0}
 .mascote-skip{flex:0 0 auto;padding:12px 14px;border:1px solid var(--gold);border-radius:12px;background:transparent;color:var(--gold);font:inherit;font-weight:700;cursor:pointer}
 .mascote-skip:hover{background:rgba(212,175,55,.12)}
@@ -725,6 +726,7 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
         <p>8 anos — o apresentador e pequeno compositor. Magro, ágil e travesso, com a mente rápida como as pernas e apaixonado por tecnologia.</p>
         <p class="mascote-fala" hidden>Oi, eu sou o Thomas! Tenho 8 anos, sou rápido e travesso, e apresento o Alvathom Notícias com o meu irmão. 🎙️</p>
         <div class="mascote-player">
+          <img class="mascote-capa" id="mascote-capa" src="capa-rap-que-mandou-se-apaixonar.jpg" alt="Capa de Rap Que Mandou Se Apaixonar" width="52" height="52">
           <button type="button" class="mascote-skip" data-skip="-1" aria-label="Música anterior">⏮</button>
           <button type="button" class="mascote-musica" aria-pressed="false">▶ Tocar "Rap Que Mandou Se Apaixonar"</button>
           <button type="button" class="mascote-skip" data-skip="1" aria-label="Próxima música">⏭</button>
@@ -789,6 +791,7 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
 })();
 </script>
 
+<script src="capas-novas.js"></script>
 <script>
 {
   /* Para adicionar músicas: coloque o MP3 na pasta musicas/ e uma linha aqui. capa é opcional. */
@@ -811,6 +814,7 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
     {t:"Superado com Deboche",src:"musicas/superado-com-deboche.mp3",capa:"capa-superado-com-deboche.jpg",dur:"2:19"}
   ];
   const $=id=>document.getElementById(id);
+  const capaNova=src=>{const m=/capa-([a-z0-9-]+)\.jpg/.exec(src||'');return (m&&window.CAPAS_NOVAS&&window.CAPAS_NOVAS[m[1]])||src};
   const deck=$('deck'),au=$('p-audio'),list=$('p-list'),seek=$('p-seek'),err=$('p-err');
   let cur=0,dragging=false;
   const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -820,7 +824,7 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
     cur=(i+TRACKS.length)%TRACKS.length;const x=TRACKS[cur];
     au.src=x.src;$('p-title').textContent=x.t;$('p-time').textContent='0:00 / '+(x.dur||'0:00');seek.value=0;
     const lab=$('disc-label'),img=$('disc-img');
-    if(x.capa){img.src=x.capa;lab.classList.add('cv')}else{img.src='alvathom-icone.png';lab.classList.remove('cv')}
+    if(x.capa){img.src=capaNova(x.capa);img.alt='Capa de '+x.t;lab.classList.add('cv')}else{img.src='alvathom-icone.png';lab.classList.remove('cv')}
     list.querySelectorAll('li').forEach(li=>li.classList.toggle('sel',+li.dataset.i===cur));
     sessaoHero();
   }
@@ -828,7 +832,7 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
     try{
       if(!('mediaSession' in navigator)) return;
       var x=TRACKS[cur];
-      navigator.mediaSession.metadata=new MediaMetadata({title:x.t,artist:'Alvathom',album:'Alvathom Music',artwork:[{src:x.capa||'alvathom-icone.png',sizes:'512x512',type:'image/jpeg'}]});
+      navigator.mediaSession.metadata=new MediaMetadata({title:x.t,artist:'Alvathom',album:'Alvathom Music',artwork:[{src:capaNova(x.capa)||'alvathom-icone.png',sizes:'512x512',type:'image/jpeg'}]});
       navigator.mediaSession.setActionHandler('play',function(){play()});
       navigator.mediaSession.setActionHandler('pause',function(){au.pause()});
       navigator.mediaSession.setActionHandler('previoustrack',function(){if(au.currentTime>3){au.currentTime=0;play()}else{load(cur-1);play()}});
@@ -900,6 +904,10 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
     {t:"Superado com Deboche",src:"musicas/superado-com-deboche.mp3",capa:"capa-superado-com-deboche.jpg"}
   ];
   var idx=8; /* Rap Que Mandou Se Apaixonar — a música do Thomas */
+  function capaNova(src){var m=/capa-([a-z0-9-]+)\.jpg/.exec(src||'');return (m&&window.CAPAS_NOVAS&&window.CAPAS_NOVAS[m[1]])||src;}
+  var capaEl=document.getElementById('mascote-capa');
+  function mostrarCapa(){if(capaEl){capaEl.src=capaNova(FAIXAS[idx].capa);capaEl.alt='Capa de '+FAIXAS[idx].t;}}
+  mostrarCapa();
   var audio=new Audio();
   audio.preload='none';
   function rotulo(tocando){
@@ -911,7 +919,7 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
     try{
       if(!('mediaSession' in navigator)) return;
       var f=FAIXAS[idx];
-      navigator.mediaSession.metadata=new MediaMetadata({title:f.t,artist:'Alvathom',album:'Alvathom Music',artwork:[{src:f.capa||'alvathom-icone.png',sizes:'512x512',type:'image/jpeg'}]});
+      navigator.mediaSession.metadata=new MediaMetadata({title:f.t,artist:'Alvathom',album:'Alvathom Music',artwork:[{src:capaNova(f.capa)||'alvathom-icone.png',sizes:'512x512',type:'image/jpeg'}]});
       navigator.mediaSession.setActionHandler('play',function(){tocar()});
       navigator.mediaSession.setActionHandler('pause',function(){audio.pause()});
       navigator.mediaSession.setActionHandler('previoustrack',function(){carregar(idx-1,true)});
@@ -925,6 +933,7 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
   function carregar(i,tocarAgora){
     idx=(i+FAIXAS.length)%FAIXAS.length;
     audio.src=FAIXAS[idx].src;
+    mostrarCapa();
     rotulo(false);
     if(tocarAgora) tocar();
   }
@@ -966,6 +975,8 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
       status=document.getElementById('ld-status');
   if(!btn||!audio||!canvas) return;
   var REEL='https://www.instagram.com/reel/Dg0I140uyRh/';
+  var KARAOKE='/canta-comigo/';
+  var carregando=false, timerFalha=null;
   var ctx=canvas.getContext('2d'), W=canvas.width, C=W/2;
   var reduzido=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var falhou=false, actx=null, analyser=null, dados=null, raf=null;
@@ -1018,27 +1029,35 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
     }catch(e){ analyser=null; }
   }
   function marcarFalha(){
-    falhou=true;
+    falhou=true; carregando=false;
+    if(timerFalha){clearTimeout(timerFalha);timerFalha=null;}
     btn.classList.remove('tocando');
     btn.setAttribute('aria-pressed','false');
-    btn.setAttribute('aria-label','Ouvir O Tempo Freou no Instagram');
-    icone.textContent='↗';
-    status.textContent='Toque no círculo para ouvir no Instagram';
+    btn.setAttribute('aria-label','Cantar O Tempo Freou no Canta Comigo');
+    icone.textContent='🎤';
+    status.textContent='Toque no círculo para cantar no Canta Comigo';
     desenhar(false);
   }
   function tocar(){
     document.querySelectorAll('audio').forEach(function(a){ if(a!==audio&&!a.paused) a.pause(); });
+    carregando=true;
+    icone.textContent='…';
+    status.textContent='Carregando O Tempo Freou…';
+    if(timerFalha) clearTimeout(timerFalha);
+    timerFalha=setTimeout(function(){ if(carregando&&audio.paused) marcarFalha(); },4000);
     prepararAnalisador();
     sessao();
     var p=audio.play();
     if(p&&p.catch) p.catch(function(){ marcarFalha(); });
   }
   btn.addEventListener('click',function(){
-    if(falhou){ window.open(REEL,'_blank','noopener'); return; }
+    if(falhou){ window.location.href=KARAOKE; return; }
+    if(carregando) return;
     if(audio.paused){ tocar(); } else { audio.pause(); }
   });
   audio.addEventListener('error',marcarFalha);
   audio.addEventListener('play',function(){
+    carregando=false; if(timerFalha){clearTimeout(timerFalha);timerFalha=null;}
     btn.classList.add('tocando');
     btn.setAttribute('aria-pressed','true');
     btn.setAttribute('aria-label','Pausar O Tempo Freou');
@@ -1050,7 +1069,7 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
   audio.addEventListener('pause',function(){
     btn.classList.remove('tocando');
     btn.setAttribute('aria-pressed','false');
-    if(falhou){ icone.textContent='↗'; btn.setAttribute('aria-label','Ouvir O Tempo Freou no Instagram'); desenhar(false); return; }
+    if(falhou){ icone.textContent='🎤'; btn.setAttribute('aria-label','Cantar O Tempo Freou no Canta Comigo'); desenhar(false); return; }
     btn.setAttribute('aria-label','Tocar O Tempo Freou');
     icone.textContent='▶';
     status.textContent=audio.currentTime>0?('Pausado em '+fmt(audio.currentTime)+' — toque para continuar'):'Toque no círculo dourado para ouvir aqui';
@@ -1069,9 +1088,12 @@ body>nav:not(.alv-bottom),header.top,header.topbar{display:none!important}
     b.addEventListener('click',function(){ if(!audio.paused) audio.pause(); });
   });
   desenhar(false);
+  /* Se o MP3 ainda não subiu, o botão já nasce funcional: leva ao karaokê. */
+  if(window.fetch){
+    fetch(audio.getAttribute('src'),{method:'HEAD'}).then(function(r){ if(!r.ok) marcarFalha(); }).catch(function(){ marcarFalha(); });
+  }
 })();
 </script>
-<script src="capas-novas.js"></script>
 <script>
 (function(){var C=window.CAPAS_NOVAS||{};
 function troca(src){var m=/capa-([a-z0-9-]+)\.jpg/.exec(src||'');return m&&C[m[1]]?C[m[1]]:null;}
