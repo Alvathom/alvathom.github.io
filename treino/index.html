@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net 'sha256-TqFAZlnzMtNV8kuuQe5hyGYiM6HRJy0r2zT/g/kITyY='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://mrqrbzzucjeikodovzva.supabase.co wss://mrqrbzzucjeikodovzva.supabase.co; img-src data: blob: https://mrqrbzzucjeikodovzva.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; manifest-src 'self'">
+<meta name="referrer" content="no-referrer">
 <title>Treino+ · Área do aluno</title>
 <meta name="description" content="Entre na sua conta Treino+, assine o plano Pro pelo Mercado Pago e acesse o conteúdo exclusivo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,12 +67,36 @@ ul{padding-left:18px}
   <h2>Conteúdo exclusivo Pro</h2>
   <div id="lista"><p class="mut">Carregando…</p></div>
  </div>
+ <div class="card" id="atestado">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="flex:1">Atestado médico</h2><span class="badge">Opcional</span></div>
+  <div id="atStatus"></div>
+  <form id="fAt" class="hide">
+   <p class="mut">Envie o atestado de aptidão para atividade física para o professor avaliar. Foto ou PDF, até 8 MB.</p>
+   <input type="file" id="atF" accept="image/*,application/pdf" required>
+   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+    <label class="mut">Data de emissão<input type="date" id="atD" required></label>
+    <label class="mut">Validade<select id="atM" style="font:inherit;font-size:16px;width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:6px 0"><option value="6">6 meses</option><option value="12" selected>12 meses</option><option value="24">24 meses</option></select></label>
+   </div>
+   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+    <label class="mut">Médico (opcional)<input id="atMed"></label><label class="mut">CRM (opcional)<input id="atCrm" placeholder="123456/SP"></label>
+   </div>
+   <label class="chk"><input type="checkbox" id="atOk" required> <span>Autorizo enviar este atestado (dado de saúde) ao professor do Treino+ <b>somente para avaliar minha aptidão para treinar</b>. Ele fica em pasta privada, só o professor pode abrir, cada abertura fica registrada para mim, e posso apagar quando quiser.</span></label>
+   <button class="pri" id="atEnviar">Enviar atestado ao professor</button>
+  </form>
+  <p class="msg" id="mAt" role="status"></p>
+ </div>
+ <div class="card hide" id="vProf">
+  <h2>Área do professor</h2>
+  <p class="mut">Atestados enviados pelos alunos. Cada vez que você abre um, o aluno vê a data. Abra só quando precisar avaliar a aptidão.</p>
+  <div id="profLista"></div>
+ </div>
  <div class="card">
   <b>Como funciona</b>
   <ul class="mut">
    <li>Ao tocar em Assinar, você vai para a página segura do Mercado Pago.</li>
    <li>Quando o pagamento é aprovado, o Pro é liberado sozinho, em poucos minutos.</li>
    <li>Para cancelar, use "Assinaturas" no app ou site do Mercado Pago. O acesso continua até o fim do mês pago.</li>
+   <li>O atestado médico é opcional, fica em pasta privada e só o professor vê. Você pode apagar a qualquer momento.</li>
    <li>Dúvidas, reembolso ou apagar sua conta: carlos.melo.alvathom@gmail.com</li>
   </ul>
   <button id="bSair">Sair da conta</button>
@@ -78,9 +104,10 @@ ul{padding-left:18px}
 </section>
 
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 {
+if(window.top!==window.self){try{window.top.location=window.location.href}catch(e){document.documentElement.innerHTML=''}}
 const SB_URL='https://mrqrbzzucjeikodovzva.supabase.co';
 const SB_KEY='sb_publishable_w1Viq9DfzhZEcIsED6yA8w_3qq7Ws9s';
 const $=id=>document.getElementById(id);
@@ -100,6 +127,7 @@ async function carregar(){
  $('vLogin').classList.toggle('hide',!!session);$('vConta').classList.toggle('hide',!session);
  if(!session)return;
  $('quem').textContent='Conectado como '+session.user.email;
+ carregarAtestado(session.user);carregarProfessor();
  const {data:p}=await sb.from('perfis').select('pro_status,pro_ate').eq('id',session.user.id).maybeSingle();
  const ativo=p&&p.pro_ate&&new Date(p.pro_ate)>new Date();
  $('badge').textContent=ativo?'Pro ativo':'Grátis';$('badge').classList.toggle('pro',!!ativo);
@@ -121,7 +149,59 @@ $('bAssinar').onclick=async()=>{$('bAssinar').disabled=true;$('mConta').textCont
  $('bAssinar').disabled=false;$('mConta').textContent=msg||'Não deu para abrir o pagamento agora.'};
 $('bAtualizar').onclick=async()=>{$('mConta').textContent='Atualizando…';await carregar();$('mConta').textContent='Status atualizado.'};
 $('bSair').onclick=async()=>{await sb.auth.signOut();carregar()};
+const fimDe=(em,m)=>{const d=new Date(em+'T12:00:00');d.setMonth(d.getMonth()+m);return d};
+const selo=(em,m)=>{const dias=Math.ceil((fimDe(em,m)-Date.now())/864e5);return dias<0?['Vencido','#d4462b']:dias<=30?[`Vence em ${dias} dia(s)`,'#d99a1e']:['Válido','#1f9d6b']};
+function linha(rotulo,valor){const p=document.createElement('div');p.className='mut';p.textContent=rotulo+': '+valor;return p}
+async function carregarAtestado(user){const box=$('atStatus');box.textContent='';$('mAt').textContent='';
+ const {data:a}=await sb.from('atestados').select('*').eq('user_id',user.id).maybeSingle();
+ const hoje=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);$('atD').max=hoje;if(!$('atD').value)$('atD').value=hoje;
+ if(!a){$('fAt').classList.remove('hide');return}
+ $('fAt').classList.add('hide');
+ const [t,c]=selo(a.emissao,a.validade_meses);const b=document.createElement('span');b.className='badge';b.style.cssText=`background:${c};color:#fff`;b.textContent=t;box.append(b);
+ box.append(linha('Emitido em',new Date(a.emissao+'T12:00:00').toLocaleDateString('pt-BR')),linha('Válido até',fimDe(a.emissao,a.validade_meses).toLocaleDateString('pt-BR')),linha('Enviado em',new Date(a.enviado_em).toLocaleString('pt-BR')));
+ if(a.medico||a.crm)box.append(linha('Médico',[a.medico,a.crm&&'CRM '+a.crm].filter(Boolean).join(' · ')));
+ const {data:ac}=await sb.from('acessos_atestado').select('em').eq('atestado_user',user.id).order('em',{ascending:false}).limit(5);
+ box.append(linha('Visto pelo professor',ac&&ac.length?ac.map(x=>new Date(x.em).toLocaleString('pt-BR')).join(' · '):'ainda não'));
+ const tr=document.createElement('button');tr.textContent='Trocar atestado';tr.onclick=()=>{$('fAt').classList.remove('hide');$('atF').focus()};
+ const ap=document.createElement('button');ap.textContent='Apagar atestado do servidor';ap.style.cssText='color:#d4462b;border-color:#d4462b';
+ ap.onclick=async()=>{if(ap.dataset.c!=='1'){ap.dataset.c='1';ap.textContent='Toque de novo para confirmar: apagar para sempre';return}
+  ap.disabled=true;await sb.storage.from('atestados').remove([a.arquivo]);const {error}=await sb.from('atestados').delete().eq('user_id',user.id);
+  $('mAt').textContent=error?'Não deu para apagar agora. Tente de novo.':'Atestado apagado do servidor.';carregarAtestado(user)};
+ box.append(tr,ap)}
+$('fAt').addEventListener('submit',async e=>{e.preventDefault();const {data:{user}}=await sb.auth.getUser();if(!user)return;
+ const f=$('atF').files[0],m=$('mAt');
+ if(!f||!(f.type.startsWith('image/')||f.type==='application/pdf')){m.textContent='Escolha uma foto ou um PDF.';return}
+ if(f.size>8*1024*1024){m.textContent='Arquivo maior que 8 MB.';return}
+ if(!$('atOk').checked){m.textContent='Marque a autorização para enviar.';return}
+ $('atEnviar').disabled=true;m.textContent='Enviando com segurança…';
+ const ext=f.type==='application/pdf'?'pdf':(f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'jpg';
+ const path=`${user.id}/atestado-${Date.now()}.${ext}`;
+ const {data:velho}=await sb.from('atestados').select('arquivo').eq('user_id',user.id).maybeSingle();
+ const up=await sb.storage.from('atestados').upload(path,f,{contentType:f.type,upsert:false});
+ if(up.error){$('atEnviar').disabled=false;m.textContent='Não deu para enviar o arquivo: '+up.error.message;return}
+ const {error}=await sb.from('atestados').upsert({user_id:user.id,email:user.email,emissao:$('atD').value,validade_meses:+$('atM').value,medico:$('atMed').value.trim()||null,crm:$('atCrm').value.trim()||null,arquivo:path,consentimento_em:new Date().toISOString(),enviado_em:new Date().toISOString()});
+ $('atEnviar').disabled=false;
+ if(error){await sb.storage.from('atestados').remove([path]);m.textContent='Não deu para salvar: '+error.message;return}
+ if(velho&&velho.arquivo&&velho.arquivo!==path)await sb.storage.from('atestados').remove([velho.arquivo]);
+ $('fAt').reset();m.textContent='Atestado enviado! O professor já pode ver.';carregarAtestado(user)});
+async function carregarProfessor(){const {data:ok}=await sb.rpc('eh_professor');$('vProf').classList.toggle('hide',!ok);if(!ok)return;
+ const box=$('profLista');box.textContent='Carregando…';
+ const {data:l,error}=await sb.from('atestados').select('user_id,email,emissao,validade_meses,medico,crm,arquivo,enviado_em').order('enviado_em',{ascending:false});
+ box.textContent='';if(error||!l||!l.length){box.innerHTML='<p class="mut">Nenhum atestado enviado ainda.</p>';return}
+ l.forEach(a=>{const d=document.createElement('div');d.className='item';const [t,c]=selo(a.emissao,a.validade_meses);
+  const b=document.createElement('b');b.textContent=a.email||'Aluno';const s=document.createElement('span');s.className='badge';s.style.cssText=`background:${c};color:#fff;margin-left:8px`;s.textContent=t;
+  d.append(b,s,linha('Válido até',fimDe(a.emissao,a.validade_meses).toLocaleDateString('pt-BR')+(a.crm?' · CRM '+a.crm:'')));
+  const v=document.createElement('button');v.textContent='Abrir atestado';v.onclick=async()=>{v.disabled=true;
+   const {data:{user}}=await sb.auth.getUser();
+   const reg=await sb.from('acessos_atestado').insert({atestado_user:a.user_id,professor_email:user.email});
+   if(reg.error){v.disabled=false;v.textContent='Não deu para abrir';return}
+   const {data:u,error:e2}=await sb.storage.from('atestados').createSignedUrl(a.arquivo,300);v.disabled=false;
+   if(e2||!u){v.textContent='Não deu para abrir';return}
+   const lk=document.createElement('a');lk.href=u.signedUrl;lk.target='_blank';lk.rel='noopener';lk.className='btn pri';lk.textContent='Ver agora (link vale 5 minutos)';v.replaceWith(lk)};
+  d.append(v);box.append(d)})}
 sb.auth.onAuthStateChange(()=>carregar());
+let ocioso;const resetOcio=()=>{clearTimeout(ocioso);ocioso=setTimeout(async()=>{const {data:{session}}=await sb.auth.getSession();if(session){await sb.auth.signOut();carregar();$('mLogin').textContent='Você saiu por segurança após 30 minutos sem uso.'}},30*60*1000)};
+['click','keydown','touchstart'].forEach(ev=>addEventListener(ev,resetOcio,{passive:true}));resetOcio();
 carregar();
 }
 </script>
