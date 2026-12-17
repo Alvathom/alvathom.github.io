@@ -71,14 +71,14 @@ html{scroll-padding-top:84px;scroll-behavior:smooth}.hide{display:none!important
   <a class="logo" href="#inicio" aria-label="KEG Melo Negócios Imobiliários"><img src="logo.png" alt="KEG Melo Negócios Imobiliários"></a>
   <nav class="nav">
     <a href="#imoveis" data-fin="Venda">Comprar</a><a href="#imoveis" data-fin="Aluguel">Alugar</a><a href="#mcmv">Minha Casa Minha Vida</a><a href="#credito">Pré-análise</a><a href="#avaliar">Avaliar meu imóvel</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
-    <a class="crm-link hide" id="crmLink" href="#crm">Área da corretora</a>
+    <a class="crm-link" id="crmLink" href="https://claude.ai/artifact/Kx3x53jAUXBYeyWN1TNmvh#crm">Área da corretora</a>
   </nav>
   <button class="mBtn" id="mBtn" type="button" aria-label="Abrir menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
 <div class="mdr" id="mdr" aria-hidden="true"><div class="sc" data-mclose></div><nav class="pn" aria-label="Menu">
   <div class="hd"><b>KEG <i>Melo</i></b><button class="x" type="button" data-mclose aria-label="Fechar menu">×</button></div>
   <a href="#inicio">Início</a><a href="#imoveis" data-fin="Venda">Comprar</a><a href="#imoveis" data-fin="Aluguel">Alugar</a><a href="#mcmv">Minha Casa Minha Vida</a><a href="#credito">Pré-análise de crédito</a><a href="#avaliar">Avaliar meu imóvel</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
-  <a href="#crm" id="mCrm" class="hide" style="margin-top:10px;background:var(--gold);color:#14213d;text-align:center;border-radius:999px">Área da corretora</a>
+  <a href="https://claude.ai/artifact/Kx3x53jAUXBYeyWN1TNmvh#crm" id="mCrm" style="margin-top:10px;background:var(--gold);color:#14213d;text-align:center;border-radius:999px">Área da corretora</a>
 </nav></div>
 <nav class="abar" id="abar" aria-label="Navegação rápida">
   <a href="#inicio" data-ab="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
@@ -854,7 +854,7 @@ dialog{border:0;border-radius:22px;padding:0;width:min(680px,94vw);background:va
 footer{background:#081330;color:#aeb7cd;font-size:14px}footer .wrap{display:flex;gap:16px 30px;flex-wrap:wrap;justify-content:space-between;align-items:center}footer b{color:#fff}
 </style>
 <footer class="band" style="padding-block:28px"><div class="wrap">
-  <div><b>KEG Melo Negócios Imobiliários</b> <a class="hide" id="teamLink" href="https://claude.ai/artifact/Kx3x53jAUXBYeyWN1TNmvh" target="_blank" rel="noopener" style="color:inherit;opacity:.7;font-size:12px;margin-left:8px">Área da equipe</a><br>CNPJ 68.631.657/0001-90 · CRECI-J 054965-J<br>Kelly Melo · Corretora de Imóveis · CRECI 261224</div>
+  <div><b>KEG Melo Negócios Imobiliários</b> <a id="teamLink" href="https://claude.ai/artifact/Kx3x53jAUXBYeyWN1TNmvh#crm" target="_blank" rel="noopener" style="color:inherit;opacity:.7;font-size:12px;margin-left:8px">Área da equipe</a><br>CNPJ 68.631.657/0001-90 · CRECI-J 054965-J<br>Kelly Melo · Corretora de Imóveis · CRECI 261224</div>
   <div id="ftCont">(11) 95398-7241 · corretorakellymelo@gmail.com<br>Osasco – Região Santa Maria</div>
 </div></footer>
 
@@ -2098,6 +2098,7 @@ $('#myPerf').addEventListener('click',()=>{const m=ME();if(m)openPerf(m.login,m.
 
 /* rotas */
 function route(){
+  if(location.hash==='#crm'&&!(window.claude&&claude.use)){location.replace('https://claude.ai/artifact/Kx3x53jAUXBYeyWN1TNmvh#crm');return}
   const crm=location.hash==='#crm';$('#site').classList.toggle('hide',crm);$('#crm').classList.toggle('hide',!crm);if(!crm){document.querySelector('.top').classList.remove('hide');$('#tstrip').classList.remove('hide')}
   if(crm){window.scrollTo(0,0);renderCRM()}
 }
@@ -2107,7 +2108,6 @@ addEventListener('hashchange',()=>{route();const h=parseHash();if(h){if(h.slug){
 renderProps();
 (async()=>{
   try{const u=await claude.use('user');if(u){isOwn=!!await u.isOwner();isEd=isOwn||!!await u.canEdit()}}catch(e){}
-  $('#crmLink').classList.toggle('hide',!isEd);$('#mCrm').classList.toggle('hide',!isEd);
   try{db=await claude.use('db')}catch(e){}
   if(isEd){voiceInit();try{dls=await claude.use('downloads')}catch(e){}try{assets=await claude.use('assets')}catch(e){}try{sampleFn=await claude.use('sample')}catch(e){}aiReady(!!sampleFn)}
   if(!db){isEd=false;const st=document.getElementById('kegStatic');
