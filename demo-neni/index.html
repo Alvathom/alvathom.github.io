@@ -411,6 +411,40 @@ img[src=""],img[src^="asset:"]{background:linear-gradient(135deg,#ffe3b3,#fff3d6
   .cart-name{font-size:16px}
   .cart-line-total{font-size:16px}
 }
+
+/* --- desktop organizado 20/12: hamburguer menor, botoes alinhados --- */
+@media(min-width:1021px){
+ .hero{min-height:560px;grid-template-columns:1.08fr .92fr}
+ .hero-copy{padding:40px 8px 36px 46px;max-width:640px}
+ .hero-word{font-size:clamp(70px,10vw,140px);top:18px}
+ h1{font-size:clamp(52px,5.6vw,78px)}
+ .lead{font-size:18px;max-width:520px}
+ .eyebrow{padding:8px 13px;font-size:14px}
+ .hero-actions{flex-wrap:nowrap;gap:12px;margin-top:22px}
+ .hero-actions .btn{min-height:54px;padding:14px 24px;white-space:nowrap;font-size:15.5px}
+ .trust{margin-top:22px;gap:26px}
+ .dish-switch{margin-top:22px;gap:7px;flex-wrap:nowrap}
+ .dish-switch button{flex:0 0 auto;padding:5px 11px 5px 5px;font-size:12.5px;white-space:nowrap}
+ .dish-switch button img{width:28px;height:28px}
+ .stage{min-height:500px}
+ .plate-wrap{width:min(360px,74%);top:50%;left:53%}
+ .plate{border-width:10px}
+ .chip{padding:6px 13px 6px 6px;font-size:14px}
+ .chip img{width:34px;height:34px}
+ .chip.c1{top:9%;left:0}
+ .chip.c2{bottom:13%;left:-2%}
+ .chip.c3{top:15%;right:0}
+ .price-badge{right:3%;bottom:6%}
+ .hero-video,.hero-poster{object-position:36% 20%}
+ .hero-veil{background:linear-gradient(100deg,rgba(255,251,240,.78) 0%,rgba(255,249,238,.42) 42%,rgba(255,246,227,.06) 74%)}
+ .topin{padding:9px 18px}
+ .topbar .tiers.open{justify-content:flex-end}
+}
+@media(min-width:641px) and (max-width:1020px){
+ .plate-wrap{width:min(380px,70%)}
+ .hero-actions{flex-wrap:nowrap}
+ .hero-actions .btn{white-space:nowrap;min-height:52px}
+}
 </style>
 <script>
 /* menu 3 tracinhos ligado cedo: funciona antes das fotos carregarem */
@@ -544,7 +578,7 @@ document.addEventListener('click',function(e){
   <b>@alvathom.music · studioalvathommusic.com.br · WhatsApp (11) 92901-2325</b><br>
   Demonstração NeNi Lanches Bar montada pela Alvathom — cardápio e preços das artes da loja; taxas de entrega e cupom são exemplos a confirmar. Taxas de entrega e cupom são exemplos da demo, a confirmar com a loja antes de ativar pedidos reais.<br>
   <span class="credits" id="photoCredits">Fotos reais Pexels, licença gratuita: Engin Akyurt, Marianne Rixhon e Dima Valkov. Vídeo do topo: pessoa mordendo hambúrguer, Moe Magners / Pexels, licença livre — <a href="https://www.pexels.com/video/woman-eating-a-hamburger-6594704/" target="_blank" rel="noopener">fonte no Pexels</a>. Na versão do cliente entram as fotos reais da loja, com autorização.</span>
-<span class="versao-botoes">Versão sacola limpa · 20/12 · v3</span></footer>
+<span class="versao-botoes">Versão desktop organizado · 20/12 · v4</span></footer>
 
 <button class="mobile-cart" id="mobileCart"><span>Ver sacola</span><span id="mobileTotal">R$ 0,00</span></button>
 <div class="sheet" id="itemSheet" aria-hidden="true" role="dialog" aria-label="Montar item">
@@ -586,6 +620,7 @@ const IMG_HERO_BURGER="data:image/gif;base64,R0lGODlhAQABAAAAACw=#asset:IMG_HERO
 const IMG_HOTDOG_PRATO_REAL="data:image/gif;base64,R0lGODlhAQABAAAAACw=#asset:IMG_HOTDOG_PRATO_REAL";
 const IMG_HOTDOG_REAL="data:image/gif;base64,R0lGODlhAQABAAAAACw=#asset:IMG_HOTDOG_REAL";
 const IMG_NENI_ARTE="data:image/gif;base64,R0lGODlhAQABAAAAACw=#asset:IMG_NENI_ARTE";
+const IMG_PORCAO_CALABRESA_REAL="data:image/gif;base64,R0lGODlhAQABAAAAACw=#asset:IMG_PORCAO_CALABRESA_REAL";
 const IMG_NENI_LOGO="data:image/gif;base64,R0lGODlhAQABAAAAACw=#asset:IMG_NENI_LOGO";
 /* NeNi Lanches Bar — demo premium Alvathom. Modo demo: nenhum pedido é enviado. */
 window.ALVATHOM_FASTFOOD_CONFIG = {
@@ -910,7 +945,7 @@ window.ALVATHOM_FASTFOOD_CONFIG = {
    "cat": "porcoes",
    "price": 30.0,
    "desc": "Calabresa e cebola.",
-   "img": IMG_GOURMET,
+   "img": IMG_PORCAO_CALABRESA_REAL,
    "badge": "Porção"
   },
   {
@@ -1335,6 +1370,6 @@ window.__applyAssets=function(){
 })();
 </script>
 <script async src="assets-hero.js?v=20261220b"></script>
-<script async src="assets-rest.js?v=20261220b"></script>
+<script async src="assets-rest.js?v=20261220c"></script>
 </body>
 </html>
