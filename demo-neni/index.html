@@ -425,6 +425,15 @@ img[src=""],img[src^="asset:"]{background:linear-gradient(135deg,#ffe3b3,#fff3d6
 .dish-switch button:active{transform:scale(.97)}
 .dish-switch button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .hero-dots button{min-width:28px;min-height:28px;touch-action:manipulation}
+/* --- flutuantes v7 20/12: chip e botao e direciona pro produto --- */
+button.chip{font:inherit;font-weight:900;color:inherit;text-align:left;cursor:pointer;pointer-events:auto!important;min-height:52px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;z-index:6}
+button.chip img{pointer-events:none}
+button.chip:hover{border-color:var(--orange)}
+button.chip:active{transform:scale(.97)}
+button.chip:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button.chip .chip-go{color:var(--orange);font-weight:950}
+.price-badge{cursor:pointer}
+.price-badge:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .topbar .tiers a{text-decoration:none}
 /* --- desktop organizado 20/12: hamburguer menor, botoes alinhados --- */
 @media(min-width:1021px){
@@ -488,6 +497,14 @@ document.addEventListener('click',function(e){
  var hero=document.getElementById('hero');
  if(hero)hero.scrollIntoView({behavior:'smooth',block:'start'});
 });
+/* flutuantes nunca mortos (Carlos 20/12): se o script principal ainda
+   nao ligou, o toque cai no cardapio em vez de nao fazer nada */
+document.addEventListener('click',function(e){
+ var b=e.target.closest?e.target.closest('[data-flutuante],#priceBadge'):null;
+ if(!b||b.dataset.ligado==='1')return;
+ var alvo=document.getElementById('cardapio');
+ if(alvo)alvo.scrollIntoView({behavior:'smooth'});
+});
 /* failsafe: secao nunca fica invisivel esperando script */
 setTimeout(function(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){el.classList.add('in')})},3500);
 </script>
@@ -526,10 +543,10 @@ setTimeout(function(){document.querySelectorAll('.reveal:not(.in)').forEach(func
         <div class="plate" id="plate"></div>
         <div class="plate-shine"></div>
       </div>
-      <div class="chip c1"><img src="" data-asset="IMG_COMBO" alt=""><div>Batata crocante<small>acompanha o combo</small></div></div>
-      <div class="chip c2"><img src="" data-asset="IMG_GOURMET" alt=""><div>Cheddar derretido<small>na chapa, na hora</small></div></div>
-      <div class="chip c3"><img src="" data-asset="IMG_HERO_BURGER" alt=""><div>Molho da casa<small>receita própria</small></div></div>
-      <div class="price-badge"><small id="badgeName">COMBO NENI (O DESTAQUE)</small><b id="badgePrice">R$ 49,90</b><button id="badgeAdd">Adicionar +</button></div>
+      <button type="button" class="chip c1" data-flutuante aria-label="Pedir o combo em destaque"><img src="" data-asset="IMG_COMBO" alt=""><span>Batata crocante<small>acompanha o combo · <span class="chip-go">toque para pedir ›</span></small></span></button>
+      <button type="button" class="chip c2" data-flutuante aria-label="Pedir o combo em destaque"><img src="" data-asset="IMG_GOURMET" alt=""><span>Cheddar derretido<small>na chapa, na hora · <span class="chip-go">toque para pedir ›</span></small></span></button>
+      <button type="button" class="chip c3" data-flutuante aria-label="Pedir o combo em destaque"><img src="" data-asset="IMG_HERO_BURGER" alt=""><span>Molho da casa<small>receita própria · <span class="chip-go">toque para pedir ›</span></small></span></button>
+      <div class="price-badge" id="priceBadge" role="button" tabindex="0" aria-label="Pedir o combo em destaque"><small id="badgeName">COMBO NENI (O DESTAQUE)</small><b id="badgePrice">R$ 49,90</b><button id="badgeAdd">Adicionar +</button></div>
       <div class="hero-dots" id="heroDots" aria-label="Pratos em destaque"></div>
     </div>
   </div>
@@ -613,7 +630,7 @@ setTimeout(function(){document.querySelectorAll('.reveal:not(.in)').forEach(func
   <b>@alvathom.music · studioalvathommusic.com.br · WhatsApp (11) 92901-2325</b><br>
   Demonstração NeNi Lanches Bar montada pela Alvathom — cardápio e preços das artes da loja; taxas de entrega e cupom são exemplos a confirmar. Taxas de entrega e cupom são exemplos da demo, a confirmar com a loja antes de ativar pedidos reais.<br>
   <span class="credits" id="photoCredits">Fotos reais Pexels, licença gratuita: Engin Akyurt, Marianne Rixhon e Dima Valkov. Vídeo do topo: pessoa mordendo hambúrguer, Moe Magners / Pexels, licença livre — <a href="https://www.pexels.com/video/woman-eating-a-hamburger-6594704/" target="_blank" rel="noopener">fonte no Pexels</a>. Na versão do cliente entram as fotos reais da loja, com autorização.</span>
-<span class="versao-botoes">Versão botões combos celular corrigidos · 20/12 · v6</span></footer>
+<span class="versao-botoes">Versão botões flutuantes direcionam pro produto · 20/12 · v7</span></footer>
 
 <button class="mobile-cart" id="mobileCart"><span>Ver sacola</span><span id="mobileTotal">R$ 0,00</span></button>
 <div class="sheet" id="itemSheet" aria-hidden="true" role="dialog" aria-label="Montar item">
@@ -1131,6 +1148,7 @@ function showHero(i,manual=false){
  setTimeout(()=>{word.textContent=d.word;word.style.opacity=1;word.style.transform='none'},reduced?0:260);
  $('#heroScript').textContent=d.script;$('#heroTitle').innerHTML=d.title;$('#heroLead').textContent=d.lead;
  $('#badgeName').textContent=p.name.toUpperCase();$('#badgePrice').textContent=money(p.price);$('#heroPriceBtn').textContent=money(p.price);
+ $$('[data-flutuante],#priceBadge').forEach(el=>el.setAttribute('aria-label','Pedir '+p.name+' · '+money(p.price)));
  document.documentElement.style.setProperty('--glow',d.glow);
  document.documentElement.style.setProperty('--glow2',d.glow2);
  if(manual){heroManual=true;clearInterval(heroTimer);heroTimer=null;
@@ -1143,6 +1161,13 @@ function startHero(){if(reduced||heroManual)return;heroTimer=setInterval(()=>sho
 showHero(window.__heroManualPick||0,!!window.__heroManualPick);startHero();
 $('#heroAdd').dataset.ligado='1';$('#heroAdd').onclick=e=>addToCart(heroDishes[heroIndex].id,e.currentTarget);
 $('#badgeAdd').dataset.ligado='1';$('#badgeAdd').onclick=e=>addToCart(heroDishes[heroIndex].id,e.currentTarget);
+/* flutuantes direcionam pro produto (Carlos 20/12): chip e selo abrem
+   o montar item do combo que esta em destaque no hero */
+$$('[data-flutuante]').forEach(chip=>{chip.dataset.ligado='1';chip.onclick=e=>addToCart(heroDishes[heroIndex].id,e.currentTarget)});
+const priceBadge=$('#priceBadge');
+if(priceBadge){priceBadge.dataset.ligado='1';
+ priceBadge.onclick=e=>{if(e.target.closest('#badgeAdd'))return;addToCart(heroDishes[heroIndex].id,priceBadge)};
+ priceBadge.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();addToCart(heroDishes[heroIndex].id,priceBadge)}};}
 /* parallax leve no palco (mouse/toque) */
 const stage=$('#stage'),plateWrap=$('#plateWrap');
 if(!reduced){
