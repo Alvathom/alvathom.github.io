@@ -347,6 +347,13 @@ body[data-tier="basico"] .plate img.on{animation:none}
  .plate{border-width:8px}
  .ring.r1{inset:-7%}.ring.r2{display:none}
 }
+
+/* demo ativa 3 horas teste expiracao sem quebrar (Carlos 20/12) */
+.demo-timer{max-width:1180px;margin:10px auto 0;padding:9px 14px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;text-align:center;background:#fff7e8;border:1.5px solid #f0b35e;border-radius:999px;color:#7a4a00;font-size:13.5px;line-height:1.35;box-sizing:border-box}
+.demo-timer strong{font-size:15px;color:#b35c00;white-space:nowrap}
+.demo-timer.soon{background:#ffe9e0;border-color:#ff8a5c;color:#8a2f00}
+.demo-timer.expired{background:#fdecec;border-color:#e57373;color:#7a1f1f;border-radius:18px}
+@media(max-width:640px){.demo-timer{margin:8px 12px 0;font-size:13px;padding:8px 12px}}
 </style>
 </head>
 <body data-tier="completo">
@@ -354,6 +361,8 @@ body[data-tier="basico"] .plate img.on{animation:none}
   <div class="brand"><div class="mark" id="brandMark">🍔</div><div><span id="brandName">NENI LANCHES BAR</span> <span class="premium-tag" id="brandTag">PREMIUM</span><small id="brandSlogan">Rua Porto Rico, 18 · Chácara São João · Carapicuíba</small></div></div>
   <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="topNav"><span></span><span></span><span></span></button><nav class="tiers" id="topNav" aria-label="Atalhos"><a href="#cardapio" style="text-decoration:none"><button type="button">Cardápio</button></a><a href="#finalizar" style="text-decoration:none"><button type="button" class="on">Pedir agora</button></a><a href="../catalogo-fastfood/" style="text-decoration:none"><button type="button">Demo · pacotes</button></a></nav>
 </div></header>
+<div class="demo-timer" id="demoTimer" role="status" aria-live="polite" data-expires="2026-12-20T17:15:27-03:00"><span>⏱ <b>Demo ativa para teste por 3 horas</b></span><strong id="demoCountdown">3h 00min</strong><span>termina hoje às <b>17:15</b> (horário de Brasília)</span></div>
+
 
 <main class="wrap">
   <!-- HERO: prato protagonista girando, ingredientes flutuando, fundo muda por prato -->
@@ -899,7 +908,7 @@ window.ALVATHOM_FASTFOOD_CONFIG = {
    "glow2": "#fff0e8"
   }
  ],
- "creditosFotos": "Demonstração montada pela Alvathom com o cardápio, preços, combos e artes enviados da NeNi Lanches Bar. Taxas de entrega, adicionais e cupons são exemplos da demo, a confirmar com a loja. Nada enviado à loja nesta prévia."
+ "creditosFotos": "Demonstração montada pela Alvathom com o cardápio, preços, combos e artes enviados da NeNi Lanches Bar. Taxas de entrega, adicionais e cupons são exemplos da demo, a confirmar com a loja. Vídeo do topo: pessoa mordendo hambúrguer, Moe Magners / Pexels, licença livre. Nada enviado à loja nesta prévia."
 };
 
 </script>
@@ -1144,7 +1153,7 @@ function placeOrder(){
 function openZoom(src,alt){$('#lightboxImg').src=src;$('#lightboxImg').alt=alt||'Foto ampliada';$('#lightbox').classList.add('open');$('#lightbox').setAttribute('aria-hidden','false')}
 let lastZoomTap=0;function bindZoom(){$$('img').forEach(img=>{if(img.id==='lightboxImg'||img.dataset.zoomBound)return;img.dataset.zoomBound='1';img.title='Toque duas vezes para ampliar';img.addEventListener('dblclick',e=>{e.preventDefault();openZoom(img.src,img.alt)});img.addEventListener('touchend',e=>{const now=Date.now();if(now-lastZoomTap<400){e.preventDefault();openZoom(img.src,img.alt);lastZoomTap=0}else lastZoomTap=now},{passive:false})})}
 const tierText={basico:'BÁSICO — cardápio, sacola e pedido organizado no WhatsApp',medio:'INTERMEDIÁRIO — vitrine animada premium e Google',completo:'DEMO PRONTA PRA RODAR — cardápio real da NeNi, sacola e pedido organizado'};
-$$('.tiers button').forEach(b=>b.onclick=()=>{document.body.dataset.tier=b.dataset.tier;$$('.tiers button').forEach(x=>x.classList.toggle('on',x===b));$('#tierTag').textContent=tierText[b.dataset.tier];toast('Você está vendo o tamanho '+b.textContent.trim())});
+$$('.tiers button[data-tier]').forEach(b=>b.onclick=()=>{document.body.dataset.tier=b.dataset.tier;$$('.tiers button').forEach(x=>x.classList.toggle('on',x===b));$('#tierTag').textContent=tierText[b.dataset.tier];toast('Você está vendo o tamanho '+b.textContent.trim())});
 $('#search').addEventListener('input',renderMenu);
 $$('.cat').forEach(b=>b.onclick=()=>{category=b.dataset.cat;$$('.cat').forEach(x=>x.classList.toggle('on',x===b));renderMenu()});
 $$('#checkout input,#checkout select,#checkout textarea').forEach(el=>el.addEventListener('input',renderCart));
@@ -1193,6 +1202,31 @@ renderMenu();renderCart();renderBoard();bindZoom();
 (function(){var b=document.getElementById('hamburger'),n=document.getElementById('topNav');
  if(b&&n){b.addEventListener('click',function(){var open=n.classList.toggle('open');b.setAttribute('aria-expanded',open?'true':'false');b.setAttribute('aria-label',open?'Fechar menu':'Abrir menu')});
  n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false')})});}})();
+</script>
+
+<script>
+/* demo ativa 3 horas teste expiracao sem quebrar (Carlos 20/12) */
+(function(){
+ var box=document.getElementById('demoTimer');if(!box)return;
+ var count=document.getElementById('demoCountdown');
+ var end=Date.parse(box.getAttribute('data-expires'));
+ var hora=new Date(end).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
+ function pad(n){return String(n).padStart(2,'0')}
+ function tick(){
+  var left=end-Date.now();
+  if(left<=0){
+   box.classList.add('expired');box.classList.remove('soon');
+   box.innerHTML='⏱ <b>O tempo de teste desta demo terminou às '+hora+'.</b><span>Fale com o Carlos / Alvathom para ativar o site da loja. A demo continua visível para conferência — nenhum pedido real é enviado.</span>';
+   return;
+  }
+  var s=Math.floor(left/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;
+  count.textContent=h+'h '+pad(m)+'min '+pad(ss)+'s';
+  box.classList.toggle('soon',left<=15*60*1000);
+  if(left<=15*60*1000)box.setAttribute('aria-label','Demo de teste terminando em menos de 15 minutos');
+ }
+ window.__setDemoEndForTest=function(ts){end=ts;hora=new Date(end).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});tick()};
+ tick();setInterval(tick,1000);
+})();
 </script>
 </body>
 </html>
