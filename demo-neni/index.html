@@ -170,7 +170,7 @@ h3{margin:0}.muted{color:var(--muted);line-height:1.55}
 .column{background:#fff7e6;border:1px solid var(--line);border-radius:26px;padding:15px;min-height:270px}
 .column h3{display:flex;justify-content:space-between;margin-bottom:13px}
 .order{background:#fff;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow2);animation:pop .4s ease}
-.order p{margin:6px 0;color:#43535e;line-height:1.45}.order .meta{font-size:13px;color:var(--muted)}
+.order p{margin:6px 0;color:#43535e;line-height:1.45}.order .meta{font-size:13px;color:var(--muted)}.order .order-notes{background:#fff7e6;border:1px solid #f0d9a0;border-radius:10px;padding:8px 10px;color:#5c4a12;font-weight:700}
 .order button{width:100%;border:0;border-radius:13px;padding:12px;background:var(--teal);color:#fff;font-weight:950;transition:.25s}
 .order button:hover{filter:brightness(1.12)} .order.done button{background:#dcfce7;color:var(--green)}
 .customers{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
@@ -926,6 +926,7 @@ window.ALVATHOM_FASTFOOD_CONFIG = {
 <script>
 const CONFIG=window.ALVATHOM_FASTFOOD_CONFIG||{}; const LOJA=CONFIG.loja||{}; const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const escHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const products=(CONFIG.produtos&&CONFIG.produtos.length?CONFIG.produtos:[]);
 /* pratos protagonistas do hero — fundo claro muda por prato, como no vídeo de referência */
@@ -1036,11 +1037,12 @@ function removalsFor(p){return (CONFIG.remover&&CONFIG.remover[p.cat])||[]}
 function lineUnit(line,p){return p.price+(line.extras||[]).reduce((s,e)=>s+Number(e.price||0),0)}
 function cartEntries(){return cart.map(line=>{const product=products.find(p=>p.id===line.id);return product?{...line,product,unit:lineUnit(line,product)}:null}).filter(x=>x&&x.qty>0)}
 function totals(){
- const subtotal=cartEntries().reduce((s,x)=>s+x.unit*x.qty,0);
+ const entries=cartEntries();
+ const subtotal=entries.reduce((s,x)=>s+x.unit*x.qty,0);
  const discount=appliedCoupon&&appliedCoupon.tipo==='percentual'?subtotal*(Number(appliedCoupon.percentual||0)/100):0;
- const feeBase=delivery?Number(($('#neighborhood').value||'').split('|')[1]||0):0;
+ const feeBase=entries.length&&delivery?Number(($('#neighborhood').value||'').split('|')[1]||0):0;
  const fee=appliedCoupon&&appliedCoupon.tipo==='frete'?0:feeBase;
- return{subtotal,discount,fee,feeBase,total:Math.max(0,subtotal-discount+fee)};
+ return{subtotal,discount,fee,feeBase,total:entries.length?Math.max(0,subtotal-discount+fee):0};
 }
 function updateProgress(){
  const steps=$$('#progress span');let done=0;
@@ -1051,10 +1053,10 @@ function updateProgress(){
 }
 function renderCart(){
  const entries=cartEntries();
- $('#cartItems').innerHTML=entries.length?entries.map(x=>{const p=x.product;const ex=(x.extras||[]).map(e=>`+ ${e.name} (${money(e.price)})`).join('<br>');const rm=(x.removals||[]).join(' · ');return `<div class="cart-item"><img src="${p.img}" alt=""><div><b>${p.name}</b><div class="muted">${money(x.unit)} cada</div>${ex?`<div class="cart-extras">${ex}</div>`:''}${rm?`<div class="cart-extras">${rm}</div>`:''}${x.note?`<div class="cart-extras">Obs.: ${x.note}</div>`:''}<button class="remove" onclick="removeItem('${x.key}')">remover</button></div><div class="qty"><button aria-label="Diminuir" onclick="changeQty('${x.key}',-1)">−</button><b>${x.qty}</b><button aria-label="Aumentar" onclick="changeQty('${x.key}',1)">+</button></div></div>`}).join(''):'<div class="cart-empty">Sua sacola está vazia.<br>Escolha um lanche no cardápio e monte do seu jeito.</div>';
+ $('#cartItems').innerHTML=entries.length?entries.map(x=>{const p=x.product;const exSum=(x.extras||[]).reduce((s,e)=>s+Number(e.price||0),0);const ex=(x.extras||[]).map(e=>`+ ${e.name} (${money(e.price)} — já incluído no valor acima)`).join('<br>');const rm=(x.removals||[]).join(' · ');return `<div class="cart-item"><img src="${p.img}" alt=""><div><b>${p.name}</b><div class="muted">${exSum?`Base ${money(p.price)} + adicionais ${money(exSum)} = <b>${money(x.unit)}</b> cada`:`${money(x.unit)} cada`}</div>${ex?`<div class="cart-extras">${ex}</div>`:''}${rm?`<div class="cart-extras">${rm}</div>`:''}${x.note?`<div class="cart-extras">Obs.: ${escHtml(x.note)}</div>`:''}<button class="remove" onclick="removeItem('${x.key}')">remover</button></div><div class="qty"><button aria-label="Diminuir" onclick="changeQty('${x.key}',-1)">−</button><b>${x.qty}</b><button aria-label="Aumentar" onclick="changeQty('${x.key}',1)">+</button></div></div>`}).join(''):'<div class="cart-empty">Sua sacola está vazia.<br>Escolha um lanche no cardápio e monte do seu jeito.</div>';
  const t=totals();
  $('#subtotal').textContent=money(t.subtotal);$('#discount').textContent='− '+money(t.discount);
- $('#deliveryFee').textContent=!delivery?'Retirada · R$ 0,00':(appliedCoupon&&appliedCoupon.tipo==='frete'?'Grátis 🎟 cupom '+appliedCoupon.codigo:($('#neighborhood').value?money(t.fee):'Calcular pelo bairro'));
+ $('#deliveryFee').textContent=!entries.length?money(0):(!delivery?'Retirada · R$ 0,00':(appliedCoupon&&appliedCoupon.tipo==='frete'?'Grátis 🎟 cupom '+appliedCoupon.codigo:($('#neighborhood').value?money(t.fee):'Calcular pelo bairro')));
  $('#grandTotal').textContent=money(t.total);$('#mobileTotal').textContent=money(t.total);
  $('#mobileCart').firstElementChild.textContent=entries.length?`Ver sacola · ${entries.reduce((s,x)=>s+x.qty,0)} item(ns)`:'Ver sacola';
  updatePreview();updateProgress();save();
@@ -1113,7 +1115,7 @@ function addressText(){
 function buildOrderText(orderId='NOVO'){
  const entries=cartEntries(),t=totals();
  if(!entries.length)return'Adicione itens e preencha os dados para ver o pedido organizado.';
- const lines=[`🍔 PEDIDO #${orderId} — ${(LOJA.nome||'BURGER DEMO').toUpperCase()}`,'',`Cliente: ${$('#name').value.trim()||'—'}`,`WhatsApp: ${$('#phone').value.trim()||'—'}`,`Recebimento: ${delivery?'Entrega':'Retirada'}`,`Endereço: ${addressText()||'—'}`,'','ITENS:',...entries.flatMap(x=>[`${x.qty}× ${x.product.name} — ${money(x.unit*x.qty)}`,...(x.extras||[]).map(e=>`   + ${e.name} (${money(e.price)})`),...((x.removals&&x.removals.length)?['   '+x.removals.join(' · ')]:[]),...(x.note?['   Obs.: '+x.note]:[])]),'',`Subtotal: ${money(t.subtotal)}`];
+ const lines=[`🍔 PEDIDO #${orderId} — ${(LOJA.nome||'BURGER DEMO').toUpperCase()}`,'',`Cliente: ${$('#name').value.trim()||'—'}`,`WhatsApp: ${$('#phone').value.trim()||'—'}`,`Recebimento: ${delivery?'Entrega':'Retirada'}`,`Endereço: ${addressText()||'—'}`,'','ITENS:',...entries.flatMap(x=>{const exSum=(x.extras||[]).reduce((s,e)=>s+Number(e.price||0),0);return [`${x.qty}× ${x.product.name} — ${money(x.unit*x.qty)}`,...(exSum?[`   (base ${money(x.product.price)} + adicionais ${money(exSum)} = ${money(x.unit)} por unidade)`]:[]),...(x.extras||[]).map(e=>`   + ${e.name} (${money(e.price)} — já incluído no valor do item)`),...((x.removals&&x.removals.length)?['   '+x.removals.join(' · ')]:[]),...(x.note?['   Obs.: '+x.note]:[])]}),'',`Subtotal: ${money(t.subtotal)}`];
  if(appliedCoupon&&appliedCoupon.tipo==='percentual')lines.push(`Cupom ${appliedCoupon.codigo}: − ${money(t.discount)}`);
  if(appliedCoupon&&appliedCoupon.tipo==='frete')lines.push(`Cupom ${appliedCoupon.codigo}: entrega grátis (economia de ${money(t.feeBase)})`);
  lines.push(`Entrega: ${!delivery?'Retirada':(appliedCoupon&&appliedCoupon.tipo==='frete'?'Grátis (cupom)':money(t.fee))}`,`TOTAL: ${money(t.total)}`,`Pagamento: ${$('#payment').value||'—'}`);
@@ -1134,7 +1136,7 @@ function validate(){
 }
 function renderBoard(){
  const stages=['Novo pedido','Na chapa','Saiu p/ entrega','Entregue'];
- $('#board').innerHTML=stages.map((stage,i)=>`<div class="column"><h3>${stage}<span>${orders.filter(o=>o.status===i).length}</span></h3>${orders.filter(o=>o.status===i).map(o=>`<article class="order ${i===3?'done':''}"><b>#${o.id} · ${o.customer}</b><p>${o.items}</p><p>${o.address}</p><p class="meta">${o.time} · ${o.payment} · ${money(o.total)}${o.repeat?' · cliente que voltou':''}</p><button onclick="advanceOrder('${o.id}')">${i===3?'Concluído ✓':'Avançar etapa →'}</button></article>`).join('')||'<p class="muted">Nenhum pedido aqui.</p>'}</div>`).join('');
+ $('#board').innerHTML=stages.map((stage,i)=>`<div class="column"><h3>${stage}<span>${orders.filter(o=>o.status===i).length}</span></h3>${orders.filter(o=>o.status===i).map(o=>`<article class="order ${i===3?'done':''}"><b>#${o.id} · ${escHtml(o.customer)}</b><p>${escHtml(o.items)}</p>${o.notes?`<p class="order-notes">📝 Observações: ${escHtml(o.notes)}</p>`:''}<p>${escHtml(o.address)}</p><p class="meta">${o.time} · ${o.payment} · ${money(o.total)}${o.repeat?' · cliente que voltou':''}</p><button onclick="advanceOrder('${o.id}')">${i===3?'Concluído ✓':'Avançar etapa →'}</button></article>`).join('')||'<p class="muted">Nenhum pedido aqui.</p>'}</div>`).join('');
  $('#customers').innerHTML=customers.map(c=>`<article class="customer"><span class="pill">${c.orders} pedido(s)</span><h3 style="margin-top:10px">${c.name}</h3><p>WhatsApp: ${c.phone}<br>Endereço: ${c.address}<br>Último: ${c.last}<br><b>Total comprado: ${money(c.spent)}</b></p></article>`).join('');
  $('#statOrders').textContent=orders.length;
  $('#statRevenue').textContent=money(orders.reduce((s,o)=>s+o.total,0));
@@ -1149,7 +1151,7 @@ function placeOrder(){
  const id=String(1043+orders.filter(o=>Number(o.id)>=1043).length);
  const entries=cartEntries(),t=totals(),phone=$('#phone').value.replace(/\D/g,'');
  const existing=customers.find(c=>c.phone===phone);
- const order={id,customer:$('#name').value.trim(),phone,address:addressText(),items:entries.map(x=>`${x.qty}× ${x.product.name}${(x.extras&&x.extras.length)?' (+'+x.extras.map(e=>e.name).join(', +')+')':''}${(x.removals&&x.removals.length)?' ['+x.removals.join(', ')+']':''}`).join(', '),total:t.total,payment:$('#payment').value,status:0,time:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),repeat:!!existing};
+ const order={id,customer:$('#name').value.trim(),phone,address:addressText(),items:entries.map(x=>`${x.qty}× ${x.product.name}${(x.extras&&x.extras.length)?' (+'+x.extras.map(e=>e.name).join(', +')+' — adicional já incluído no total)':''}${(x.removals&&x.removals.length)?' ['+x.removals.join(', ')+']':''}${x.note?' [Obs.: '+x.note+']':''}`).join(', '),notes:$('#notes').value.trim(),total:t.total,payment:$('#payment').value,status:0,time:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),repeat:!!existing};
  const isComplete=document.body.dataset.tier==='completo';
  if(isComplete){orders.unshift(order);if(existing){existing.name=order.customer;existing.address=order.address;existing.street=$('#street').value.trim();existing.number=$('#number').value.trim();existing.neighborhood=$('#neighborhood').value;existing.orders++;existing.spent+=t.total;existing.last=order.items}else customers.unshift({name:order.customer,phone,address:order.address,street:$('#street').value.trim(),number:$('#number').value.trim(),neighborhood:$('#neighborhood').value,orders:1,spent:t.total,last:order.items})}
  lastOrderText=buildOrderText(id);
