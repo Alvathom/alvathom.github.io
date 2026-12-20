@@ -483,6 +483,15 @@ button,a.btn,.coupon-chip,.cat,.chipbtn,.tiers button{min-height:44px}
 #forgetData{min-height:44px;background:none;border:0;color:var(--teal);font-weight:900;text-decoration:underline;cursor:pointer;padding:0 4px}
 small,sup,sub{font-size:14px}
 .legal-box{background:#fffdf7;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px auto;max-width:760px;text-align:left;line-height:1.55}
+/* v9 desmonta e monta (Carlos 20/12): fundo claro, video real boomerang */
+.desmonta{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:center;background:linear-gradient(135deg,#fffdf6,#fff3d6);border:1px solid var(--line);border-radius:32px;padding:34px;box-shadow:var(--shadow2)}
+.desmonta h2{margin:8px 0 12px}
+.desmonta-copy .muted{font-size:16px;line-height:1.55;max-width:460px}
+#desmontaAdd{min-height:54px;padding:14px 24px;margin-top:18px;cursor:pointer}
+.desmonta-video{margin:0}
+.desmonta-video video{width:100%;aspect-ratio:560/314;object-fit:cover;border-radius:24px;border:6px solid #fff;box-shadow:0 24px 50px rgba(120,66,0,.25);display:block;background:#fff6e3}
+.desmonta-video figcaption{font-size:14px;color:var(--muted);font-weight:700;margin-top:10px;text-align:center}
+@media (max-width:760px){.desmonta{grid-template-columns:1fr;padding:24px 20px;gap:18px}}
 </style>
 <script>
 /* menu 3 tracinhos ligado cedo: funciona antes das fotos carregarem */
@@ -512,6 +521,13 @@ document.addEventListener('click',function(e){
  var hero=document.getElementById('hero');
  if(hero)hero.scrollIntoView({behavior:'smooth',block:'start'});
 });
+/* desmonta nunca morto: sem script principal, cai no cardapio */
+document.addEventListener('click',function(e){
+ var b=e.target.closest?e.target.closest('#desmontaAdd'):null;
+ if(!b||b.dataset.ligado==='1')return;
+ var alvo=document.getElementById('cardapio');
+ if(alvo)alvo.scrollIntoView({behavior:'smooth'});
+});
 /* flutuantes nunca mortos (Carlos 20/12): se o script principal ainda
    nao ligou, o toque cai no cardapio em vez de nao fazer nada */
 document.addEventListener('click',function(e){
@@ -534,7 +550,7 @@ setTimeout(function(){document.querySelectorAll('.reveal:not(.in)').forEach(func
 
 <main class="wrap">
   <!-- HERO: prato protagonista girando, ingredientes flutuando, fundo muda por prato -->
-  <div class="hero" id="hero"><img class="hero-poster" src="" data-asset="IMG_COMBO_NENI" alt="Combo NeNi: X-Tudo, Batata Completa e refrigerante da NeNi Lanches Bar"><div class="hero-veil" aria-hidden="true"></div>
+  <div class="hero" id="hero"><img class="hero-poster" src="" data-asset="ASSET_POSTER_3" alt="Mulher mordendo um hambúrguer, vídeo real de banco de imagens"><video webkit-playsinline disablepictureinpicture class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="" data-asset-poster="ASSET_POSTER_3" aria-hidden="true"><source data-asset-video="ASSET_VIDEO_1" type="video/webm"><source data-asset-video="ASSET_VIDEO_2" type="video/mp4"></video><div class="hero-veil" aria-hidden="true"></div>
     <div class="hero-word" id="heroWord">NeNi</div>
     <div class="hero-copy">
       <span class="eyebrow"><span class="dot"></span><span id="tierTag">DEMO PRONTA PRA RODAR — cardápio real da NeNi, sacola e pedido organizado</span></span>
@@ -567,6 +583,21 @@ setTimeout(function(){document.querySelectorAll('.reveal:not(.in)').forEach(func
   </div>
 
   <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <section class="reveal desmonta" id="desmonta" aria-label="Hambúrguer desmontando e montando">
+    <div class="desmonta-copy">
+      <span class="kicker">DESMONTA E MONTA</span>
+      <h2>Camada por camada,<br>do seu jeito</h2>
+      <p class="muted">Veja o lanche sendo montado — e desmontando de novo. No pedido é igual: você adiciona o que quer, tira o que não quer e a loja recebe tudo organizado.</p>
+      <button type="button" class="btn orange" id="desmontaAdd">Montar meu lanche agora</button>
+    </div>
+    <figure class="desmonta-video">
+      <video id="desmontaVideo" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="" data-asset-poster="ASSET_DESMONTA_POSTER" aria-label="Vídeo real de mãos montando um hambúrguer camada por camada, desmontando e montando de novo em loop">
+        <source data-asset-video="ASSET_DESMONTA_VIDEO_WEBM" type="video/webm"><source data-asset-video="ASSET_DESMONTA_VIDEO" type="video/mp4">
+      </video>
+      <figcaption>Montagem real, camada por camada — toque no botão e monte o seu.</figcaption>
+    </figure>
+  </section>
 
   <section class="reveal">
     <div class="section-head"><div><span class="kicker">COMO FUNCIONA</span><h2>Do clique à entrega,<br>sem bagunça no WhatsApp</h2></div>
@@ -646,11 +677,11 @@ setTimeout(function(){document.querySelectorAll('.reveal:not(.in)').forEach(func
 <footer>
   <b>@alvathom.music · studioalvathommusic.com.br · WhatsApp (11) 92901-2325</b><br>
   Demonstração NeNi Lanches Bar montada pela Alvathom — cardápio e preços das artes da loja; taxas de entrega e cupom são exemplos a confirmar. Taxas de entrega e cupom são exemplos da demo, a confirmar com a loja antes de ativar pedidos reais.<br>
-  <span class="credits" id="photoCredits">Fotos reais Pexels, licença gratuita: Engin Akyurt, Marianne Rixhon e Dima Valkov. Foto do topo: combo da própria NeNi. Na versão do cliente entram as fotos reais da loja, com autorização.</span>
+  <span class="credits" id="photoCredits">Fotos reais Pexels, licença gratuita: Engin Akyurt, Marianne Rixhon e Dima Valkov. Vídeos reais de banco de imagens, licença livre Pexels: mulher comendo — Moe Magners / Pexels (6594704); hambúrguer desmontando e montando — Pexels (5906574). Imagens ilustrativas da demonstração; não são produtos nem clientes da NeNi Lanches Bar. Na versão do cliente entram as fotos reais da loja, com autorização.</span>
 <nav class="footer-legal" aria-label="Privacidade e termos"><a href="#privacidade">Privacidade</a>·<a href="#termos">Termos</a></nav>
   <div class="legal-box" id="privacidade"><b>Privacidade.</b> Esta é uma demonstração: nenhum pedido real é enviado e nenhum dado sai do seu aparelho. Nome, WhatsApp e endereço só são guardados neste aparelho se você marcar “Lembrar meus dados neste aparelho” — e você pode apagar quando quiser em “Esquecer meus dados”. Nada vai para servidor.</div>
   <div class="legal-box" id="termos"><b>Termos.</b> Demonstração da Alvathom para a loja conferir o site funcionando. Cardápio e preços são os das artes da loja; taxas de entrega, adicionais e cupons são exemplos a confirmar com a loja antes de ativar pedidos de verdade. Ao ativar, o pedido organizado abre no WhatsApp da loja.</div>
-  <span class="versao-botoes">Versão modelo padrão lanchonetes · 20/12 · v8</span></footer>
+  <span class="versao-botoes">Versão mulher comendo + desmonta e monta · 20/12 · v9</span></footer>
 
 <button class="mobile-cart" id="mobileCart"><span>Ver sacola</span><span id="mobileTotal">R$ 0,00</span></button>
 <div class="sheet" id="itemSheet" aria-hidden="true" role="dialog" aria-label="Montar item">
@@ -1088,7 +1119,7 @@ window.ALVATHOM_FASTFOOD_CONFIG = {
    "glow2": "#fff0e8"
   }
  ],
- "creditosFotos": "Demonstração montada pela Alvathom com o cardápio, preços, combos e artes enviados da NeNi Lanches Bar. Taxas de entrega, adicionais e cupons são exemplos da demo, a confirmar com a loja. Foto do topo: combo da própria NeNi. Nada enviado à loja nesta prévia."
+ "creditosFotos": "Demonstração montada pela Alvathom com o cardápio, preços, combos e artes enviados da NeNi Lanches Bar. Taxas de entrega, adicionais e cupons são exemplos da demo, a confirmar com a loja. Vídeos reais de banco de imagens, licença livre Pexels: mulher comendo — Moe Magners / Pexels (6594704); hambúrguer desmontando e montando — Pexels (5906574). Imagens ilustrativas da demonstração; não são produtos nem clientes da NeNi Lanches Bar. Nada enviado à loja nesta prévia."
 };
 
 </script>
@@ -1192,6 +1223,7 @@ function showHero(i,manual=false){
 function startHero(){if(reduced||heroManual)return;heroTimer=setInterval(()=>showHero((heroIndex+1)%heroDishes.length),5200)}
 showHero(window.__heroManualPick||0,!!window.__heroManualPick);startHero();
 $('#heroAdd').dataset.ligado='1';$('#heroAdd').onclick=e=>addToCart(heroDishes[heroIndex].id,e.currentTarget);
+const dAdd=$('#desmontaAdd');if(dAdd){dAdd.dataset.ligado='1';dAdd.onclick=e=>addToCart(heroDishes[heroIndex].id,e.currentTarget);}
 $('#badgeAdd').dataset.ligado='1';$('#badgeAdd').onclick=e=>addToCart(heroDishes[heroIndex].id,e.currentTarget);
 /* flutuantes direcionam pro produto (Carlos 20/12): chip e selo abrem
    o montar item do combo que esta em destaque no hero */
@@ -1429,21 +1461,22 @@ window.__applyAssets=function(){
    var u=A[img.getAttribute('src').split('#asset:')[1]];if(u)img.src=u;});
  var bm=document.getElementById('brandMark');
  if(bm){var bi=bm.querySelector('img');if(bi&&bi.getAttribute('src')&&bi.getAttribute('src').indexOf('#asset:')>=0){var bu=A[bi.getAttribute('src').split('#asset:')[1]];if(bu)bi.src=bu;}}
- var v=document.getElementById('heroVideo');
- if(v){
+ document.querySelectorAll('video').forEach(function(v){
    var poster=v.getAttribute('data-asset-poster');
    if(poster&&A[poster]){v.poster=A[poster];v.removeAttribute('data-asset-poster');}
    var changed=false;
    v.querySelectorAll('source[data-asset-video]').forEach(function(s){
      var u=A[s.getAttribute('data-asset-video')];if(u){s.src=u;s.removeAttribute('data-asset-video');changed=true;}});
-   if(changed){try{v.load();}catch(e){}var pr=v.play&&v.play();if(pr&&pr.catch)pr.catch(function(){});}
- }
+   if(changed){v.muted=true;try{v.load();}catch(e){}
+     var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+     if(!reduced){var pr=v.play&&v.play();if(pr&&pr.catch)pr.catch(function(){});}}
+ });
  if(typeof renderMenu==='function')renderMenu();
  if(typeof renderCart==='function')renderCart();
 };
 </script>
 <script>
-(function(){var v=document.getElementById('heroVideo');if(!v)return;
+(function(){var v=document.getElementById('heroVideo');var dv=document.getElementById('desmontaVideo');if(dv){dv.muted=true;dv.defaultMuted=true;dv.loop=true;dv.playsInline=true;dv.setAttribute('muted','');dv.setAttribute('playsinline','');dv.setAttribute('webkit-playsinline','');var rd=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;function playD(){if(rd)return;dv.muted=true;var p=dv.play();if(p&&p.catch)p.catch(function(){});}dv.addEventListener('ended',function(){try{dv.currentTime=0;}catch(e){}playD();});['loadeddata','canplay'].forEach(function(ev){dv.addEventListener(ev,playD);});if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)playD();});},{threshold:.05}).observe(dv);}playD();}if(!v)return;
  v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;
  v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');
  var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1493,7 +1526,8 @@ window.__applyAssets=function(){
  tick();setInterval(tick,1000);
 })();
 </script>
-<script async src="assets-hero.js?v=20261220f"></script>
-<script async src="assets-rest.js?v=20261220f"></script>
+<script async src="assets-hero.js?v=20261220g"></script>
+<script async src="assets-rest.js?v=20261220g"></script>
+<script async src="assets-desmonta.js?v=20261220g"></script>
 </body>
 </html>
