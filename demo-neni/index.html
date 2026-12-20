@@ -419,6 +419,12 @@ img[src=""],img[src^="asset:"]{background:linear-gradient(135deg,#ffe3b3,#fff3d6
 .hero-copy{z-index:6}
 .hero-actions,.dish-switch{position:relative;z-index:7}
 .hero-actions .btn,.dish-switch button,#badgeAdd,#hamburger{cursor:pointer}
+/* --- combos celular v6 20/12: toque real no seletor de pratos --- */
+.dish-switch button{min-height:52px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.dish-switch button img{pointer-events:none}
+.dish-switch button:active{transform:scale(.97)}
+.dish-switch button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.hero-dots button{min-width:28px;min-height:28px;touch-action:manipulation}
 .topbar .tiers a{text-decoration:none}
 /* --- desktop organizado 20/12: hamburguer menor, botoes alinhados --- */
 @media(min-width:1021px){
@@ -471,6 +477,17 @@ document.addEventListener('click',function(e){
  var alvo=document.getElementById('cardapio');
  if(alvo)alvo.scrollIntoView({behavior:'smooth'});
 });
+/* seletor de combos nunca morto (Carlos 20/12): se o script principal
+   ainda nao ligou, o toque ja marca o botao, guarda a escolha e mostra o hero */
+document.addEventListener('click',function(e){
+ var b=e.target.closest?e.target.closest('#dishSwitch button'):null;
+ if(!b||b.dataset.ligado==='1')return;
+ var botoes=document.querySelectorAll('#dishSwitch button');
+ botoes.forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b?'true':'false');});
+ window.__heroManualPick=parseInt(b.getAttribute('data-hero-index')||'0',10)||0;
+ var hero=document.getElementById('hero');
+ if(hero)hero.scrollIntoView({behavior:'smooth',block:'start'});
+});
 /* failsafe: secao nunca fica invisivel esperando script */
 setTimeout(function(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){el.classList.add('in')})},3500);
 </script>
@@ -500,7 +517,7 @@ setTimeout(function(){document.querySelectorAll('.reveal:not(.in)').forEach(func
         <span><b data-count="0" data-prefix="R$ ">0</b>taxa de marketplace</span>
         <span><b>Combos</b>a partir de R$ 29,90</span>
       </div>
-      <div class="dish-switch" id="dishSwitch" aria-label="Trocar prato em destaque"></div>
+      <div class="dish-switch" id="dishSwitch" aria-label="Trocar prato em destaque"><button type="button" class="on" data-hero-index="0" aria-pressed="true"><img src="" data-asset="IMG_COMBO_NENI" alt="">Combo NeNi (o destaque)</button><button type="button" data-hero-index="1" aria-pressed="false"><img src="" data-asset="IMG_COMBO_QUERIDINHO" alt="">Combo Queridinho</button><button type="button" data-hero-index="2" aria-pressed="false"><img src="" data-asset="IMG_COMBO_CLASSICO" alt="">Combo Clássico</button></div>
     </div>
     <div class="stage" id="stage">
       <div class="plate-wrap" id="plateWrap">
@@ -596,7 +613,7 @@ setTimeout(function(){document.querySelectorAll('.reveal:not(.in)').forEach(func
   <b>@alvathom.music · studioalvathommusic.com.br · WhatsApp (11) 92901-2325</b><br>
   Demonstração NeNi Lanches Bar montada pela Alvathom — cardápio e preços das artes da loja; taxas de entrega e cupom são exemplos a confirmar. Taxas de entrega e cupom são exemplos da demo, a confirmar com a loja antes de ativar pedidos reais.<br>
   <span class="credits" id="photoCredits">Fotos reais Pexels, licença gratuita: Engin Akyurt, Marianne Rixhon e Dima Valkov. Vídeo do topo: pessoa mordendo hambúrguer, Moe Magners / Pexels, licença livre — <a href="https://www.pexels.com/video/woman-eating-a-hamburger-6594704/" target="_blank" rel="noopener">fonte no Pexels</a>. Na versão do cliente entram as fotos reais da loja, com autorização.</span>
-<span class="versao-botoes">Versão botões desktop corrigidos · 20/12 · v5</span></footer>
+<span class="versao-botoes">Versão botões combos celular corrigidos · 20/12 · v6</span></footer>
 
 <button class="mobile-cart" id="mobileCart"><span>Ver sacola</span><span id="mobileTotal">R$ 0,00</span></button>
 <div class="sheet" id="itemSheet" aria-hidden="true" role="dialog" aria-label="Montar item">
@@ -1067,7 +1084,7 @@ orders=orders.filter(o=>o&&typeof o==='object').map(o=>({...o,id:String(o.id||'1
 let customers=lerSalvo('customers',seedCustomers);
 if(!Array.isArray(customers))customers=cloneSeguro(seedCustomers);
 customers=customers.filter(c=>c&&typeof c==='object'&&c.phone).map(c=>({...c,name:String(c.name||'Cliente'),phone:String(c.phone),address:String(c.address||''),orders:Number(c.orders)||0,spent:Number(c.spent)||0,last:String(c.last||'')}));
-let category='todos',delivery=true,appliedCoupon=null,lastOrderText='',heroIndex=0,heroTimer=null,sheetState=null;
+let category='todos',delivery=true,appliedCoupon=null,lastOrderText='',heroIndex=0,heroTimer=null,heroManual=false,sheetState=null;
 const save=()=>{try{localStorage.setItem(storageKey('cart'),JSON.stringify(cart));localStorage.setItem(storageKey('orders'),JSON.stringify(orders));localStorage.setItem(storageKey('customers'),JSON.stringify(customers))}catch(e){}};
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3400)}
 
@@ -1097,15 +1114,18 @@ const plate=$('#plate');
 heroDishes.forEach((d,i)=>{
  const p=products.find(x=>x.id===d.id);
  const img=document.createElement('img');img.src=p.img;img.alt=p.name;img.className='zoomable'+(i===0?' on':'');plate.appendChild(img);
- const sw=document.createElement('button');sw.innerHTML=`<img src="${p.img}" alt="">${p.name}`;sw.onclick=()=>showHero(i,true);
- if(i===0)sw.classList.add('on');$('#dishSwitch').appendChild(sw);
+ let sw=$('#dishSwitch').children[i];
+ if(!sw){sw=document.createElement('button');sw.innerHTML=`<img src="${p.img}" alt="">${p.name}`;$('#dishSwitch').appendChild(sw);}
+ sw.type='button';sw.dataset.heroIndex=i;sw.dataset.ligado='1';
+ const swImg=sw.querySelector('img');if(swImg&&p.img)swImg.src=p.img;
+ sw.onclick=()=>showHero(i,true);
  const dot=document.createElement('button');dot.setAttribute('aria-label','Prato '+(i+1));dot.onclick=()=>showHero(i,true);
  if(i===0)dot.classList.add('on');$('#heroDots').appendChild(dot);
 });
 function showHero(i,manual=false){
  heroIndex=i;const d=heroDishes[i],p=products.find(x=>x.id===d.id);
  $$('#plate img').forEach((img,j)=>img.classList.toggle('on',j===i));
- [...$('#dishSwitch').children].forEach((b,j)=>b.classList.toggle('on',j===i));
+ [...$('#dishSwitch').children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i?'true':'false')});
  [...$('#heroDots').children].forEach((b,j)=>b.classList.toggle('on',j===i));
  const word=$('#heroWord');word.style.opacity=0;word.style.transform='translateY(14px)';
  setTimeout(()=>{word.textContent=d.word;word.style.opacity=1;word.style.transform='none'},reduced?0:260);
@@ -1113,10 +1133,14 @@ function showHero(i,manual=false){
  $('#badgeName').textContent=p.name.toUpperCase();$('#badgePrice').textContent=money(p.price);$('#heroPriceBtn').textContent=money(p.price);
  document.documentElement.style.setProperty('--glow',d.glow);
  document.documentElement.style.setProperty('--glow2',d.glow2);
- if(manual){clearInterval(heroTimer);startHero()}
+ if(manual){heroManual=true;clearInterval(heroTimer);heroTimer=null;
+  /* no celular o titulo/prato ficam acima dos botoes: sem rolar, a troca
+     acontece fora da tela e parece que o botao nao funciona (Carlos 20/12) */
+  const t=$('#heroTitle').getBoundingClientRect();
+  if(t.bottom<0||t.top>innerHeight)$('#hero').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});}
 }
-function startHero(){if(reduced)return;heroTimer=setInterval(()=>showHero((heroIndex+1)%heroDishes.length),5200)}
-showHero(0);startHero();
+function startHero(){if(reduced||heroManual)return;heroTimer=setInterval(()=>showHero((heroIndex+1)%heroDishes.length),5200)}
+showHero(window.__heroManualPick||0,!!window.__heroManualPick);startHero();
 $('#heroAdd').dataset.ligado='1';$('#heroAdd').onclick=e=>addToCart(heroDishes[heroIndex].id,e.currentTarget);
 $('#badgeAdd').dataset.ligado='1';$('#badgeAdd').onclick=e=>addToCart(heroDishes[heroIndex].id,e.currentTarget);
 /* parallax leve no palco (mouse/toque) */
@@ -1284,7 +1308,7 @@ function placeOrder(){
  document.querySelector(isComplete?'#painel':'#orderPreview').scrollIntoView({behavior:'smooth'});
 }
 function openZoom(src,alt){$('#lightboxImg').src=src;$('#lightboxImg').alt=alt||'Foto ampliada';$('#lightbox').classList.add('open');$('#lightbox').setAttribute('aria-hidden','false')}
-let lastZoomTap=0;function bindZoom(){$$('img').forEach(img=>{if(img.id==='lightboxImg'||img.dataset.zoomBound)return;img.dataset.zoomBound='1';img.title='Toque duas vezes para ampliar';img.addEventListener('dblclick',e=>{e.preventDefault();openZoom(img.src,img.alt)});img.addEventListener('touchend',e=>{const now=Date.now();if(now-lastZoomTap<400){e.preventDefault();openZoom(img.src,img.alt);lastZoomTap=0}else lastZoomTap=now},{passive:false})})}
+let lastZoomTap=0;function bindZoom(){$$('img').forEach(img=>{if(img.id==='lightboxImg'||img.dataset.zoomBound||img.closest('button,a'))return;img.dataset.zoomBound='1';img.title='Toque duas vezes para ampliar';img.addEventListener('dblclick',e=>{e.preventDefault();openZoom(img.src,img.alt)});img.addEventListener('touchend',e=>{const now=Date.now();if(now-lastZoomTap<400){e.preventDefault();openZoom(img.src,img.alt);lastZoomTap=0}else lastZoomTap=now},{passive:false})})}
 const tierText={basico:'BÁSICO — cardápio, sacola e pedido organizado no WhatsApp',medio:'INTERMEDIÁRIO — vitrine animada premium e Google',completo:'DEMO PRONTA PRA RODAR — cardápio real da NeNi, sacola e pedido organizado'};
 $$('.tiers button[data-tier]').forEach(b=>b.onclick=()=>{document.body.dataset.tier=b.dataset.tier;$$('.tiers button').forEach(x=>x.classList.toggle('on',x===b));$('#tierTag').textContent=tierText[b.dataset.tier];toast('Você está vendo o tamanho '+b.textContent.trim())});
 $('#search').addEventListener('input',renderMenu);
