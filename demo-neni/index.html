@@ -217,6 +217,37 @@ body[data-tier="basico"] .plate img.on{animation:none}
  .chip.c1{left:0}.chip.c3{display:none}.price-badge{right:2%;bottom:6%;padding:13px 16px}
  .price-badge b{font-size:25px}.toolbar{top:150px}
 }
+/* montar item: adicionais */
+.sheet{position:fixed;inset:0;background:rgba(10,20,20,.55);z-index:135;display:none;align-items:flex-end;justify-content:center;padding:0}
+.sheet.open{display:flex}
+.sheet-card{background:#fff;width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:30px 30px 0 0;padding:0 0 18px;animation:sheetUp .35s cubic-bezier(.22,1,.36,1)}
+@keyframes sheetUp{from{transform:translateY(60px);opacity:.4}}
+@media(min-width:641px){.sheet{align-items:center;padding:20px}.sheet-card{border-radius:30px}}
+.sheet-photo{height:190px;position:relative;overflow:hidden}
+.sheet-photo img{width:100%;height:100%;object-fit:cover}
+.sheet-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;font-weight:950;box-shadow:var(--shadow2)}
+.sheet-body{padding:20px 22px 4px}
+.sheet-body h3{font-size:27px;letter-spacing:-.02em}
+.sheet-sec{margin-top:18px}
+.sheet-sec b{display:block;margin-bottom:10px;font-size:16px}
+.sheet-sec b small{color:var(--muted);font-weight:800}
+.extra{display:flex;align-items:center;gap:12px;padding:13px 14px;border:2px solid var(--line);border-radius:17px;margin-bottom:9px;cursor:pointer;transition:.2s;background:#fffdf7}
+.extra input{width:22px;height:22px;accent-color:var(--orange)}
+.extra .nm{flex:1;font-weight:800}
+.extra .pr{font-weight:950;color:var(--teal)}
+.extra.on{border-color:var(--orange);background:#fff3e2}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chipbtn{border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 15px;font-weight:900;transition:.2s}
+.chipbtn.on{background:var(--ink);color:#ffd97a;border-color:var(--ink)}
+.sheet-note{width:100%;border:2px solid #eadfc8;background:#fffdf7;border-radius:16px;padding:13px 15px;outline:none}
+.sheet-foot{position:sticky;bottom:0;background:#fff;padding:14px 22px 4px;display:flex;gap:12px;align-items:center;border-top:1px solid var(--line)}
+.sheet-qty{display:flex;align-items:center;gap:10px}
+.sheet-qty button{width:42px;height:42px;border-radius:50%;border:2px solid var(--teal);background:#fff;color:var(--teal);font-size:20px;font-weight:950}
+.sheet-add{flex:1;border:0;border-radius:999px;padding:17px;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;font-weight:950;font-size:16px;box-shadow:0 14px 30px rgba(242,98,15,.35)}
+.coupon-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.coupon-chip{border:2px dashed var(--gold);background:#fffaf0;border-radius:999px;padding:9px 14px;font-weight:950;color:#92400e}
+.coupon-chip.on{background:#ecfdf5;border-color:var(--green);color:#166534}
+.cart-extras{color:#43535e;font-size:14px;line-height:1.5;margin-top:3px}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
  .reveal{opacity:1;transform:none}
@@ -277,7 +308,7 @@ body[data-tier="basico"] .plate img.on{animation:none}
   </section>
 
   <section id="cardapio" class="reveal">
-    <div class="section-head"><div><span class="kicker">CARDÁPIO</span><h2>Escolha o seu</h2><p class="muted">Toque duas vezes numa foto para ampliar. Adicione e finalize abaixo.</p></div><b id="openStatus">🛵 Peça pelo delivery · (11) 99023-0013</b></div>
+    <div class="section-head"><div><span class="kicker">CARDÁPIO</span><h2>Escolha o seu</h2><p class="muted">Toque em Adicionar e monte do seu jeito: ingredientes extras, tirar o que não quer e observação. Toque duas vezes numa foto para ampliar.</p></div><b id="openStatus">🛵 Peça pelo delivery · (11) 99023-0013</b></div>
     <div class="toolbar">
       <input class="search" id="search" type="search" placeholder="Buscar lanche, batata, combo...">
       <button class="cat on" data-cat="todos">Todos</button><button class="cat" data-cat="combos">Combos</button><button class="cat" data-cat="lanches">Lanches Prensados</button><button class="cat" data-cat="hotdog">Cachorro-Quente</button><button class="cat" data-cat="pastel">Pastel</button><button class="cat" data-cat="porcoes">Porções</button><button class="cat" data-cat="caldo">Caldo</button>
@@ -304,7 +335,8 @@ body[data-tier="basico"] .plate img.on{animation:none}
           <div class="field"><label for="payment">Pagamento *</label><select id="payment"><option value="">Escolha</option><option>Pix</option><option>Cartão na entrega</option><option>Dinheiro</option></select></div>
           <div class="field" id="changeWrap" hidden><label for="change">Troco para quanto?</label><input id="change" inputmode="decimal" placeholder="Ex.: 50"></div>
           <div class="field full"><label for="notes">Observações do pedido</label><textarea id="notes" rows="3" placeholder="Sem cebola, molho separado, ponto da carne..."></textarea></div>
-          <div class="field full"><label for="coupon">Cupom de demonstração</label><div class="coupon"><input id="coupon" placeholder="Tente BEMVINDO10"><button type="button" id="applyCoupon">Aplicar</button></div><span class="hint" id="couponHint">BEMVINDO10 = 10% no subtotal, só nesta demo.</span></div>
+          <div class="field full"><label for="coupon">Cupom de desconto</label><div class="coupon"><input id="coupon" placeholder="Digite seu cupom"><button type="button" id="applyCoupon">Aplicar</button></div><span class="hint" id="couponHint">BEMVINDO10 = 10% no subtotal, só nesta demo.</span>
+            <div class="coupon-chips" id="couponChips"></div></div>
         </form>
       </div>
 
@@ -342,6 +374,21 @@ body[data-tier="basico"] .plate img.on{animation:none}
 </footer>
 
 <button class="mobile-cart" id="mobileCart"><span>Ver sacola</span><span id="mobileTotal">R$ 0,00</span></button>
+<div class="sheet" id="itemSheet" aria-hidden="true" role="dialog" aria-label="Montar item">
+  <div class="sheet-card">
+    <div class="sheet-photo"><img id="sheetImg" alt=""><button class="sheet-close" id="sheetClose" aria-label="Fechar">×</button></div>
+    <div class="sheet-body">
+      <h3 id="sheetName"></h3><p class="muted" id="sheetDesc" style="margin:6px 0 0"></p>
+      <div class="sheet-sec" id="sheetExtrasWrap"><b>Adicionar ingredientes <small>· valores de exemplo da demo</small></b><div id="sheetExtras"></div></div>
+      <div class="sheet-sec" id="sheetRemoveWrap"><b>Tirar algum ingrediente? <small>· sem custo</small></b><div class="chips" id="sheetRemove"></div></div>
+      <div class="sheet-sec"><b>Observação deste item</b><input class="sheet-note" id="sheetNote" placeholder="Ex.: bem prensado, molho separado..."></div>
+    </div>
+    <div class="sheet-foot">
+      <div class="sheet-qty"><button id="sheetMinus" aria-label="Diminuir">−</button><b id="sheetQty">1</b><button id="sheetPlus" aria-label="Aumentar">+</button></div>
+      <button class="sheet-add" id="sheetAdd">Adicionar à sacola</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 <div class="lightbox" id="lightbox" aria-hidden="true"><button id="closeLightbox" aria-label="Fechar imagem">×</button><img id="lightboxImg" alt="Foto ampliada do lanche"></div>
 
@@ -370,6 +417,69 @@ window.ALVATHOM_FASTFOOD_CONFIG = {
  "cupom": {
   "codigo": "BEMVINDO10",
   "percentual": 10
+ },
+ "cupons": [
+  {"codigo": "BEMVINDO10", "tipo": "percentual", "percentual": 10, "descricao": "10% de desconto no subtotal"},
+  {"codigo": "FRETE0", "tipo": "frete", "descricao": "Entrega grátis"}
+ ],
+ "adicionais": {
+  "combos": [
+   {"id": "hamburguer-extra", "name": "Hambúrguer extra", "price": 6},
+   {"id": "bacon", "name": "Bacon", "price": 5},
+   {"id": "ovo", "name": "Ovo", "price": 3},
+   {"id": "queijo", "name": "Queijo", "price": 3},
+   {"id": "catupiry", "name": "Catupiry", "price": 4},
+   {"id": "cheddar", "name": "Cheddar", "price": 4},
+   {"id": "batata-extra", "name": "Batata extra", "price": 8},
+   {"id": "refri-extra", "name": "Refrigerante extra", "price": 6}
+  ],
+  "lanches": [
+   {"id": "hamburguer-extra", "name": "Hambúrguer extra", "price": 6},
+   {"id": "bacon", "name": "Bacon", "price": 5},
+   {"id": "calabresa", "name": "Calabresa", "price": 5},
+   {"id": "ovo", "name": "Ovo", "price": 3},
+   {"id": "queijo", "name": "Queijo", "price": 3},
+   {"id": "presunto", "name": "Presunto", "price": 3},
+   {"id": "catupiry", "name": "Catupiry", "price": 4},
+   {"id": "cheddar", "name": "Cheddar", "price": 4},
+   {"id": "maionese-extra", "name": "Maionese caseira extra", "price": 2},
+   {"id": "molho-extra", "name": "Molho especial extra", "price": 2}
+  ],
+  "hotdog": [
+   {"id": "salsicha-extra", "name": "Salsicha extra", "price": 4},
+   {"id": "bacon", "name": "Bacon", "price": 5},
+   {"id": "catupiry", "name": "Catupiry", "price": 4},
+   {"id": "cheddar", "name": "Cheddar", "price": 4},
+   {"id": "queijo-ralado", "name": "Queijo ralado", "price": 3},
+   {"id": "pure-extra", "name": "Purê extra", "price": 3},
+   {"id": "palha-extra", "name": "Batata palha extra", "price": 2}
+  ],
+  "pastel": [
+   {"id": "queijo-extra", "name": "Queijo extra", "price": 4},
+   {"id": "catupiry", "name": "Catupiry", "price": 4},
+   {"id": "calabresa", "name": "Calabresa", "price": 5},
+   {"id": "bacon", "name": "Bacon", "price": 5}
+  ],
+  "porcoes": [
+   {"id": "bacon", "name": "Bacon", "price": 6},
+   {"id": "cheddar", "name": "Cheddar", "price": 5},
+   {"id": "catupiry", "name": "Catupiry", "price": 5},
+   {"id": "queijo-ralado", "name": "Queijo ralado", "price": 4},
+   {"id": "maionese-extra", "name": "Maionese caseira", "price": 2}
+  ],
+  "caldo": [
+   {"id": "queijo-ralado", "name": "Queijo ralado", "price": 3},
+   {"id": "bacon", "name": "Bacon", "price": 5},
+   {"id": "calabresa", "name": "Calabresa", "price": 5}
+  ]
+ },
+ "remover": {
+  "combos": ["Sem cebola", "Sem tomate", "Sem alface", "Sem maionese", "Molho separado"],
+  "lanches": ["Sem cebola", "Sem tomate", "Sem alface", "Sem maionese", "Sem molho especial", "Molho separado"],
+  "hotdog": ["Sem purê", "Sem batata palha", "Sem maionese", "Sem catchup", "Sem mostarda"],
+  "pastel": ["Sem cebola"],
+  "porcoes": ["Sem maionese", "Molho separado"],
+  "caldo": ["Sem cheiro-verde"]
  },
  "bairros": [
   {
@@ -667,7 +777,7 @@ window.ALVATHOM_FASTFOOD_CONFIG = {
    "glow2": "#fff0e8"
   }
  ],
- "creditosFotos": "Demonstração montada pela Alvathom com o cardápio, preços, combos e artes enviados da NeNi Lanches Bar. Taxas de entrega e cupom são exemplos da demo, a confirmar com a loja. Nada enviado à loja nesta prévia."
+ "creditosFotos": "Demonstração montada pela Alvathom com o cardápio, preços, combos e artes enviados da NeNi Lanches Bar. Taxas de entrega, adicionais e cupons são exemplos da demo, a confirmar com a loja. Nada enviado à loja nesta prévia."
 };
 
 </script>
@@ -690,10 +800,11 @@ const seedCustomers=[
  {name:'Carlos Melo',phone:'11999990004',address:'Retirada na loja',orders:2,spent:69.8,last:'Combo Clássico'}
 ];
 const storageKey=k=>'alvathom_fastfood_v2_'+(LOJA.slug||'demo')+'_'+k;
-let cart=JSON.parse(localStorage.getItem(storageKey('cart'))||'{}');
+let cart=JSON.parse(localStorage.getItem(storageKey('cart'))||'[]');
+if(!Array.isArray(cart))cart=Object.entries(cart).map(([id,qty])=>({key:id+'-base',id,qty,extras:[],removals:[],note:''}));
 let orders=JSON.parse(localStorage.getItem(storageKey('orders'))||'null')||structuredClone(seedOrders);
 let customers=JSON.parse(localStorage.getItem(storageKey('customers'))||'null')||structuredClone(seedCustomers);
-let category='todos',delivery=true,couponApplied=false,lastOrderText='',heroIndex=0,heroTimer=null;
+let category='todos',delivery=true,appliedCoupon=null,lastOrderText='',heroIndex=0,heroTimer=null,sheetState=null;
 const save=()=>{localStorage.setItem(storageKey('cart'),JSON.stringify(cart));localStorage.setItem(storageKey('orders'),JSON.stringify(orders));localStorage.setItem(storageKey('customers'),JSON.stringify(customers))};
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3400)}
 
@@ -710,8 +821,11 @@ function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show'
  if(CONFIG.creditosFotos)$('#photoCredits').textContent=CONFIG.creditosFotos;
  const bairros=CONFIG.bairros||[];
  if(bairros.length)$('#neighborhood').innerHTML='<option value="">Escolha o bairro</option>'+bairros.map(b=>`<option value="${b.nome}|${b.taxa}">${b.nome} · entrega ${money(Number(b.taxa))}</option>`).join('');
- const cupom=CONFIG.cupom||{};
- if(cupom.codigo){$('#coupon').placeholder='Tente '+cupom.codigo;$('#couponHint').textContent=`${cupom.codigo} = ${cupom.percentual||0}% no subtotal${CONFIG.modo==='cliente'?'':' , só nesta demo'}.`}
+ const cupons=CONFIG.cupons&&CONFIG.cupons.length?CONFIG.cupons:(CONFIG.cupom&&CONFIG.cupom.codigo?[{codigo:CONFIG.cupom.codigo,tipo:'percentual',percentual:CONFIG.cupom.percentual,descricao:(CONFIG.cupom.percentual||0)+'% de desconto no subtotal'}]:[]);
+ window.__cupons=cupons;
+ if(cupons.length){$('#couponHint').textContent='Cupons desta demo (toque para aplicar):';
+  $('#couponChips').innerHTML=cupons.map(c=>`<button type="button" class="coupon-chip" data-coupon="${c.codigo}">🎟 ${c.codigo} · ${c.descricao||''}</button>`).join('');
+  $$('#couponChips .coupon-chip').forEach(b=>b.onclick=()=>{$('#coupon').value=b.dataset.coupon;applyCoupon()});}
  if(CONFIG.modo==='cliente'&&LOJA.whatsapp)$('#sendHint').textContent='Ao enviar, o pedido organizado abre no WhatsApp da loja. Confira e aperte enviar.';
 })();
 
@@ -771,15 +885,19 @@ $$('.reveal').forEach(el=>io.observe(el));
 function renderMenu(){
  const q=$('#search').value.trim().toLowerCase();
  const list=products.filter(p=>(category==='todos'||p.cat===category)&&(!q||(p.name+' '+p.desc).toLowerCase().includes(q)));
- $('#menu').innerHTML=list.length?list.map(p=>`<article class="product"><div class="photo"><img class="zoomable" src="${p.img}" alt="${p.name}"><span class="badge">${p.badge}</span></div><div class="pbody"><h3>${p.name}</h3><p>${p.desc}</p><div class="prow"><span class="price">${money(p.price)}</span><button class="add" onclick="addToCart('${p.id}',this)">Adicionar +</button></div></div></article>`).join(''):'<div class="panel">Nenhum item encontrado. Tente outra busca.</div>';
+ $('#menu').innerHTML=list.length?list.map(p=>`<article class="product"><div class="photo"><img class="zoomable" src="${p.img}" alt="${p.name}"><span class="badge">${p.badge}</span></div><div class="pbody"><h3>${p.name}</h3><p>${p.desc}</p><div class="hint">＋ Monte do seu jeito: adicionais e tirar ingrediente</div><div class="prow"><span class="price">${money(p.price)}</span><button class="add" onclick="addToCart('${p.id}',this)">Adicionar +</button></div></div></article>`).join(''):'<div class="panel">Nenhum item encontrado. Tente outra busca.</div>';
  bindZoom();
 }
-function cartEntries(){return Object.entries(cart).map(([id,qty])=>({product:products.find(p=>p.id===id),qty})).filter(x=>x.product&&x.qty>0)}
+function extrasFor(p){return (CONFIG.adicionais&&CONFIG.adicionais[p.cat])||[]}
+function removalsFor(p){return (CONFIG.remover&&CONFIG.remover[p.cat])||[]}
+function lineUnit(line,p){return p.price+(line.extras||[]).reduce((s,e)=>s+Number(e.price||0),0)}
+function cartEntries(){return cart.map(line=>{const product=products.find(p=>p.id===line.id);return product?{...line,product,unit:lineUnit(line,product)}:null}).filter(x=>x&&x.qty>0)}
 function totals(){
- const subtotal=cartEntries().reduce((s,x)=>s+x.product.price*x.qty,0);
- const discount=couponApplied?subtotal*((CONFIG.cupom&&CONFIG.cupom.percentual||0)/100):0;
- const fee=delivery?Number(($('#neighborhood').value||'').split('|')[1]||0):0;
- return{subtotal,discount,fee,total:Math.max(0,subtotal-discount+fee)};
+ const subtotal=cartEntries().reduce((s,x)=>s+x.unit*x.qty,0);
+ const discount=appliedCoupon&&appliedCoupon.tipo==='percentual'?subtotal*(Number(appliedCoupon.percentual||0)/100):0;
+ const feeBase=delivery?Number(($('#neighborhood').value||'').split('|')[1]||0):0;
+ const fee=appliedCoupon&&appliedCoupon.tipo==='frete'?0:feeBase;
+ return{subtotal,discount,fee,feeBase,total:Math.max(0,subtotal-discount+fee)};
 }
 function updateProgress(){
  const steps=$$('#progress span');let done=0;
@@ -790,10 +908,10 @@ function updateProgress(){
 }
 function renderCart(){
  const entries=cartEntries();
- $('#cartItems').innerHTML=entries.length?entries.map(({product:p,qty})=>`<div class="cart-item"><img src="${p.img}" alt=""><div><b>${p.name}</b><div class="muted">${money(p.price)} cada</div><button class="remove" onclick="removeItem('${p.id}')">remover</button></div><div class="qty"><button aria-label="Diminuir" onclick="changeQty('${p.id}',-1)">−</button><b>${qty}</b><button aria-label="Aumentar" onclick="changeQty('${p.id}',1)">+</button></div></div>`).join(''):'<div class="cart-empty">Sua sacola está vazia.<br>Escolha um lanche no cardápio.</div>';
+ $('#cartItems').innerHTML=entries.length?entries.map(x=>{const p=x.product;const ex=(x.extras||[]).map(e=>`+ ${e.name} (${money(e.price)})`).join('<br>');const rm=(x.removals||[]).join(' · ');return `<div class="cart-item"><img src="${p.img}" alt=""><div><b>${p.name}</b><div class="muted">${money(x.unit)} cada</div>${ex?`<div class="cart-extras">${ex}</div>`:''}${rm?`<div class="cart-extras">${rm}</div>`:''}${x.note?`<div class="cart-extras">Obs.: ${x.note}</div>`:''}<button class="remove" onclick="removeItem('${x.key}')">remover</button></div><div class="qty"><button aria-label="Diminuir" onclick="changeQty('${x.key}',-1)">−</button><b>${x.qty}</b><button aria-label="Aumentar" onclick="changeQty('${x.key}',1)">+</button></div></div>`}).join(''):'<div class="cart-empty">Sua sacola está vazia.<br>Escolha um lanche no cardápio e monte do seu jeito.</div>';
  const t=totals();
  $('#subtotal').textContent=money(t.subtotal);$('#discount').textContent='− '+money(t.discount);
- $('#deliveryFee').textContent=!delivery?'Retirada · R$ 0,00':($('#neighborhood').value?money(t.fee):'Calcular pelo bairro');
+ $('#deliveryFee').textContent=!delivery?'Retirada · R$ 0,00':(appliedCoupon&&appliedCoupon.tipo==='frete'?'Grátis 🎟 cupom '+appliedCoupon.codigo:($('#neighborhood').value?money(t.fee):'Calcular pelo bairro'));
  $('#grandTotal').textContent=money(t.total);$('#mobileTotal').textContent=money(t.total);
  $('#mobileCart').firstElementChild.textContent=entries.length?`Ver sacola · ${entries.reduce((s,x)=>s+x.qty,0)} item(ns)`:'Ver sacola';
  updatePreview();updateProgress();save();
@@ -808,9 +926,42 @@ function flyToCart(imgSrc,fromEl){
  requestAnimationFrame(()=>{dot.style.left=(b.left+b.width/2-14)+'px';dot.style.top=(b.top+16)+'px';dot.style.width='28px';dot.style.height='28px';dot.style.opacity='.25';dot.style.transform='rotate(24deg)'});
  setTimeout(()=>dot.remove(),900);
 }
-window.addToCart=(id,fromEl)=>{cart[id]=(cart[id]||0)+1;renderCart();const p=products.find(x=>x.id===id);flyToCart(p.img,fromEl);toast(p.name+' entrou na sacola')};
-window.changeQty=(id,d)=>{cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderCart()};
-window.removeItem=id=>{delete cart[id];renderCart()};
+window.addToCart=(id,fromEl)=>openSheet(id,fromEl);
+window.changeQty=(key,d)=>{const line=cart.find(l=>l.key===key);if(!line)return;line.qty+=d;if(line.qty<=0)cart=cart.filter(l=>l.key!==key);renderCart()};
+window.removeItem=key=>{cart=cart.filter(l=>l.key!==key);renderCart()};
+function openSheet(id,fromEl){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ sheetState={id,qty:1,extras:new Set(),removals:new Set(),fromEl};
+ $('#sheetImg').src=p.img;$('#sheetName').textContent=p.name;$('#sheetDesc').textContent=p.desc;
+ const extras=extrasFor(p),rems=removalsFor(p);
+ $('#sheetExtrasWrap').style.display=extras.length?'block':'none';
+ $('#sheetExtras').innerHTML=extras.map(e=>`<label class="extra"><input type="checkbox" value="${e.id}"><span class="nm">${e.name}</span><span class="pr">+ ${money(e.price)}</span></label>`).join('');
+ $$('#sheetExtras input').forEach(cb=>cb.onchange=()=>{cb.checked?sheetState.extras.add(cb.value):sheetState.extras.delete(cb.value);cb.closest('.extra').classList.toggle('on',cb.checked);updateSheetBtn()});
+ $('#sheetRemoveWrap').style.display=rems.length?'block':'none';
+ $('#sheetRemove').innerHTML=rems.map(r=>`<button type="button" class="chipbtn">${r}</button>`).join('');
+ $$('#sheetRemove .chipbtn').forEach(b=>b.onclick=()=>{const on=b.classList.toggle('on');on?sheetState.removals.add(b.textContent):sheetState.removals.delete(b.textContent)});
+ $('#sheetNote').value='';
+ updateSheetBtn();
+ $('#itemSheet').classList.add('open');$('#itemSheet').setAttribute('aria-hidden','false');
+}
+function sheetUnit(){const p=products.find(x=>x.id===sheetState.id);return p.price+extrasFor(p).filter(e=>sheetState.extras.has(e.id)).reduce((s,e)=>s+Number(e.price),0)}
+function updateSheetBtn(){$('#sheetQty').textContent=sheetState.qty;$('#sheetAdd').textContent='Adicionar à sacola · '+money(sheetUnit()*sheetState.qty)}
+function closeSheet(){$('#itemSheet').classList.remove('open');$('#itemSheet').setAttribute('aria-hidden','true')}
+$('#sheetClose').onclick=closeSheet;
+$('#itemSheet').addEventListener('click',e=>{if(e.target.id==='itemSheet')closeSheet()});
+$('#sheetMinus').onclick=()=>{sheetState.qty=Math.max(1,sheetState.qty-1);updateSheetBtn()};
+$('#sheetPlus').onclick=()=>{sheetState.qty=Math.min(30,sheetState.qty+1);updateSheetBtn()};
+$('#sheetAdd').onclick=()=>{
+ const p=products.find(x=>x.id===sheetState.id);
+ const extras=extrasFor(p).filter(e=>sheetState.extras.has(e.id)).map(e=>({id:e.id,name:e.name,price:Number(e.price)}));
+ const removals=[...sheetState.removals],note=$('#sheetNote').value.trim();
+ const sig=JSON.stringify([p.id,extras.map(e=>e.id).sort(),removals.slice().sort(),note]);
+ const existing=cart.find(l=>l.sig===sig);
+ if(existing)existing.qty+=sheetState.qty;
+ else cart.push({key:'l'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),sig,id:p.id,qty:sheetState.qty,extras,removals,note});
+ closeSheet();renderCart();flyToCart(p.img,sheetState.fromEl);
+ toast(p.name+(extras.length?' com '+extras.length+' adicional(is)':'')+' entrou na sacola');
+};
 function addressText(){
  if(!delivery)return'Retirada na loja';
  const n=($('#neighborhood').value||'').split('|')[0];
@@ -819,9 +970,10 @@ function addressText(){
 function buildOrderText(orderId='NOVO'){
  const entries=cartEntries(),t=totals();
  if(!entries.length)return'Adicione itens e preencha os dados para ver o pedido organizado.';
- const lines=[`🍔 PEDIDO #${orderId} — ${(LOJA.nome||'BURGER DEMO').toUpperCase()}`,'',`Cliente: ${$('#name').value.trim()||'—'}`,`WhatsApp: ${$('#phone').value.trim()||'—'}`,`Recebimento: ${delivery?'Entrega':'Retirada'}`,`Endereço: ${addressText()||'—'}`,'','ITENS:',...entries.map(({product:p,qty})=>`${qty}× ${p.name} — ${money(p.price*qty)}`),'',`Subtotal: ${money(t.subtotal)}`];
- if(t.discount)lines.push(`Cupom ${(CONFIG.cupom&&CONFIG.cupom.codigo)||''}: − ${money(t.discount)}`);
- lines.push(`Entrega: ${delivery?money(t.fee):'Retirada'}`,`TOTAL: ${money(t.total)}`,`Pagamento: ${$('#payment').value||'—'}`);
+ const lines=[`🍔 PEDIDO #${orderId} — ${(LOJA.nome||'BURGER DEMO').toUpperCase()}`,'',`Cliente: ${$('#name').value.trim()||'—'}`,`WhatsApp: ${$('#phone').value.trim()||'—'}`,`Recebimento: ${delivery?'Entrega':'Retirada'}`,`Endereço: ${addressText()||'—'}`,'','ITENS:',...entries.flatMap(x=>[`${x.qty}× ${x.product.name} — ${money(x.unit*x.qty)}`,...(x.extras||[]).map(e=>`   + ${e.name} (${money(e.price)})`),...((x.removals&&x.removals.length)?['   '+x.removals.join(' · ')]:[]),...(x.note?['   Obs.: '+x.note]:[])]),'',`Subtotal: ${money(t.subtotal)}`];
+ if(appliedCoupon&&appliedCoupon.tipo==='percentual')lines.push(`Cupom ${appliedCoupon.codigo}: − ${money(t.discount)}`);
+ if(appliedCoupon&&appliedCoupon.tipo==='frete')lines.push(`Cupom ${appliedCoupon.codigo}: entrega grátis (economia de ${money(t.feeBase)})`);
+ lines.push(`Entrega: ${!delivery?'Retirada':(appliedCoupon&&appliedCoupon.tipo==='frete'?'Grátis (cupom)':money(t.fee))}`,`TOTAL: ${money(t.total)}`,`Pagamento: ${$('#payment').value||'—'}`);
  if($('#payment').value==='Dinheiro'&&$('#change').value.trim())lines.push(`Troco para: R$ ${$('#change').value.trim()}`);
  if($('#notes').value.trim())lines.push(`Observações: ${$('#notes').value.trim()}`);
  lines.push('','Pedido feito pelo site de pedidos Alvathom.');
@@ -854,11 +1006,11 @@ function placeOrder(){
  const id=String(1043+orders.filter(o=>Number(o.id)>=1043).length);
  const entries=cartEntries(),t=totals(),phone=$('#phone').value.replace(/\D/g,'');
  const existing=customers.find(c=>c.phone===phone);
- const order={id,customer:$('#name').value.trim(),phone,address:addressText(),items:entries.map(({product:p,qty})=>`${qty}× ${p.name}`).join(', '),total:t.total,payment:$('#payment').value,status:0,time:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),repeat:!!existing};
+ const order={id,customer:$('#name').value.trim(),phone,address:addressText(),items:entries.map(x=>`${x.qty}× ${x.product.name}${(x.extras&&x.extras.length)?' (+'+x.extras.map(e=>e.name).join(', +')+')':''}${(x.removals&&x.removals.length)?' ['+x.removals.join(', ')+']':''}`).join(', '),total:t.total,payment:$('#payment').value,status:0,time:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),repeat:!!existing};
  const isComplete=document.body.dataset.tier==='completo';
  if(isComplete){orders.unshift(order);if(existing){existing.name=order.customer;existing.address=order.address;existing.street=$('#street').value.trim();existing.number=$('#number').value.trim();existing.neighborhood=$('#neighborhood').value;existing.orders++;existing.spent+=t.total;existing.last=order.items}else customers.unshift({name:order.customer,phone,address:order.address,street:$('#street').value.trim(),number:$('#number').value.trim(),neighborhood:$('#neighborhood').value,orders:1,spent:t.total,last:order.items})}
  lastOrderText=buildOrderText(id);
- cart={};couponApplied=false;$('#coupon').value='';renderCart();renderBoard();
+ cart=[];appliedCoupon=null;$('#coupon').value='';$$('#couponChips .coupon-chip').forEach(b=>b.classList.remove('on'));renderCart();renderBoard();
  $('#orderPreview').textContent=lastOrderText;
  $$('#progress span').forEach(s=>s.classList.add('on'));
  const wa=String(LOJA.whatsapp||'').replace(/\D/g,'');
@@ -880,14 +1032,21 @@ $('#phone').addEventListener('blur',()=>{
  if(c){$('#name').value=c.name;if(c.street)$('#street').value=c.street;if(c.number)$('#number').value=c.number;if(c.neighborhood)$('#neighborhood').value=c.neighborhood;$('#returningHint').textContent='Cliente reconhecido: endereço salvo — '+c.address;toast('Bem-vindo de volta, '+c.name.split(' ')[0]+'!');renderCart()}
 });
 $('#cep').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=v.length>5?v.slice(0,5)+'-'+v.slice(5):v});
-$('#applyCoupon').onclick=()=>{couponApplied=!!(CONFIG.cupom&&CONFIG.cupom.codigo)&&$('#coupon').value.trim().toUpperCase()===String(CONFIG.cupom.codigo).toUpperCase();$('#couponHint').textContent=couponApplied?`Cupom aplicado: ${CONFIG.cupom.percentual}% de desconto no subtotal.`:'Cupom não reconhecido.';renderCart()};
+function applyCoupon(){
+ const code=$('#coupon').value.trim().toUpperCase();
+ appliedCoupon=(window.__cupons||[]).find(c=>String(c.codigo).toUpperCase()===code)||null;
+ $$('#couponChips .coupon-chip').forEach(b=>b.classList.toggle('on',!!appliedCoupon&&b.dataset.coupon===appliedCoupon.codigo));
+ $('#couponHint').textContent=appliedCoupon?`🎟 Cupom ${appliedCoupon.codigo} aplicado: ${appliedCoupon.descricao||''}.`:'Cupom não reconhecido. Confira o código.';
+ renderCart();
+}
+$('#applyCoupon').onclick=applyCoupon;
 $('#placeOrder').onclick=placeOrder;
 $('#copyOrder').onclick=async()=>{try{await navigator.clipboard.writeText(lastOrderText);toast('Resumo copiado')}catch{toast('Não consegui copiar neste navegador')}};
 $('#mobileCart').onclick=()=>document.querySelector('#finalizar').scrollIntoView({behavior:'smooth'});
-$('#resetDemo').onclick=()=>{orders=structuredClone(seedOrders);customers=structuredClone(seedCustomers);cart={};renderCart();renderBoard();toast('Dados demo restaurados')};
+$('#resetDemo').onclick=()=>{orders=structuredClone(seedOrders);customers=structuredClone(seedCustomers);cart=[];renderCart();renderBoard();toast('Dados demo restaurados')};
 $('#closeLightbox').onclick=()=>{$('#lightbox').classList.remove('open');$('#lightbox').setAttribute('aria-hidden','true')};
 $('#lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')$('#closeLightbox').click()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#closeLightbox').click()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#closeLightbox').click();closeSheet()}});
 renderMenu();renderCart();renderBoard();bindZoom();
 </script>
 </body>
