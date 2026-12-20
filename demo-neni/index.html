@@ -340,6 +340,13 @@ body[data-tier="basico"] .plate img.on{animation:none}
  .hero-veil{height:440px;background:linear-gradient(180deg,rgba(255,251,240,0) 0%,rgba(255,249,238,.04) 58%,rgba(255,251,240,.92) 94%)}
 }
 @media(prefers-reduced-motion:reduce){.hero-video,.hero-poster{display:block!important}}
+
+/* hamburguer menor video mordida aparece mais (Carlos 20/12) */
+@media(max-width:640px){
+ .plate-wrap{width:min(124px,34%);top:47%;left:79%}
+ .plate{border-width:8px}
+ .ring.r1{inset:-7%}.ring.r2{display:none}
+}
 </style>
 </head>
 <body data-tier="completo">
