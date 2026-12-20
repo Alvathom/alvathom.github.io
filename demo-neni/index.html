@@ -380,6 +380,37 @@ img[src=""],img[src^="asset:"]{background:linear-gradient(135deg,#ffe3b3,#fff3d6
   footer{padding-bottom:30px}
 }
 .versao-botoes{display:block;margin-top:10px;font-size:12px;opacity:.75;font-weight:700}
+
+/* --- sacola limpa celular 20/12 --- */
+#cartPanel{padding:22px 18px}
+#cartItems{display:grid;gap:12px}
+.cart-item{display:block;background:#fffdf7;border:1.5px solid #f3e7cf;border-radius:20px;padding:14px;animation:pop .35s ease}
+.cart-head{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center}
+.cart-head img{width:54px;height:54px;object-fit:cover;border-radius:14px}
+.cart-name{font-weight:950;font-size:16.5px;line-height:1.25;letter-spacing:-.01em}
+.cart-unit{color:var(--muted);font-size:13.5px;margin-top:3px;line-height:1.4}
+.cart-line-total{font-weight:950;font-size:17px;color:var(--teal);white-space:nowrap;text-align:right}
+.cart-extras{margin:10px 0 0;padding:10px 12px;background:#fff7e8;border-radius:14px;color:#5c4a12;font-size:14px;line-height:1.55}
+.cart-extras .ex{display:flex;justify-content:space-between;gap:12px}
+.cart-extras .ex b{white-space:nowrap;font-weight:850}
+.cart-extras .ex-note{font-size:12px;color:#9a7b2d;margin-top:6px}
+.cart-meta{margin-top:9px;color:#43535e;font-size:13.5px;line-height:1.5}
+.cart-foot{display:flex;align-items:center;gap:14px;margin-top:12px;padding-top:12px;border-top:1px dashed #eadfc8}
+.cart-foot .qty{gap:10px}
+.cart-foot .qty button{width:44px;height:44px;font-size:20px}
+.cart-foot .qty b{min-width:22px;text-align:center;font-size:17px}
+.cart-foot .remove{margin-left:auto;min-height:44px;padding:10px 6px;font-size:15px}
+.totals{margin-top:18px;gap:10px;font-size:16px}
+.totals .grand{font-size:26px;padding-top:14px}
+#placeOrder{min-height:60px;font-size:18px;border-radius:999px}
+#copyOrder{min-height:52px;font-size:16px}
+@media(max-width:640px){
+  #cartPanel{padding:20px 14px}
+  .cart-head{grid-template-columns:50px 1fr auto;gap:10px}
+  .cart-head img{width:50px;height:50px}
+  .cart-name{font-size:16px}
+  .cart-line-total{font-size:16px}
+}
 </style>
 <script>
 /* menu 3 tracinhos ligado cedo: funciona antes das fotos carregarem */
@@ -513,7 +544,7 @@ document.addEventListener('click',function(e){
   <b>@alvathom.music · studioalvathommusic.com.br · WhatsApp (11) 92901-2325</b><br>
   Demonstração NeNi Lanches Bar montada pela Alvathom — cardápio e preços das artes da loja; taxas de entrega e cupom são exemplos a confirmar. Taxas de entrega e cupom são exemplos da demo, a confirmar com a loja antes de ativar pedidos reais.<br>
   <span class="credits" id="photoCredits">Fotos reais Pexels, licença gratuita: Engin Akyurt, Marianne Rixhon e Dima Valkov. Vídeo do topo: pessoa mordendo hambúrguer, Moe Magners / Pexels, licença livre — <a href="https://www.pexels.com/video/woman-eating-a-hamburger-6594704/" target="_blank" rel="noopener">fonte no Pexels</a>. Na versão do cliente entram as fotos reais da loja, com autorização.</span>
-<span class="versao-botoes">Versão botões corrigidos · 20/12 · v2</span></footer>
+<span class="versao-botoes">Versão sacola limpa · 20/12 · v3</span></footer>
 
 <button class="mobile-cart" id="mobileCart"><span>Ver sacola</span><span id="mobileTotal">R$ 0,00</span></button>
 <div class="sheet" id="itemSheet" aria-hidden="true" role="dialog" aria-label="Montar item">
@@ -1080,7 +1111,7 @@ function updateProgress(){
 }
 function renderCart(){
  const entries=cartEntries();
- $('#cartItems').innerHTML=entries.length?entries.map(x=>{const p=x.product;const exSum=(x.extras||[]).reduce((s,e)=>s+Number(e.price||0),0);const ex=(x.extras||[]).map(e=>`+ ${e.name} (${money(e.price)} — já incluído no valor acima)`).join('<br>');const rm=(x.removals||[]).join(' · ');return `<div class="cart-item"><img src="${p.img}" alt=""><div><b>${p.name}</b><div class="muted">${exSum?`Base ${money(p.price)} + adicionais ${money(exSum)} = <b>${money(x.unit)}</b> cada`:`${money(x.unit)} cada`}</div>${ex?`<div class="cart-extras">${ex}</div>`:''}${rm?`<div class="cart-extras">${rm}</div>`:''}${x.note?`<div class="cart-extras">Obs.: ${escHtml(x.note)}</div>`:''}<button class="remove" onclick="removeItem('${x.key}')">remover</button></div><div class="qty"><button aria-label="Diminuir" onclick="changeQty('${x.key}',-1)">−</button><b>${x.qty}</b><button aria-label="Aumentar" onclick="changeQty('${x.key}',1)">+</button></div></div>`}).join(''):'<div class="cart-empty">Sua sacola está vazia.<br>Escolha um lanche no cardápio e monte do seu jeito.</div>';
+ $('#cartItems').innerHTML=entries.length?entries.map(x=>{const p=x.product;const exSum=(x.extras||[]).reduce((s,e)=>s+Number(e.price||0),0);const ex=(x.extras||[]).map(e=>`<div class="ex"><span>+ ${e.name}</span><b>${money(e.price)}</b></div>`).join('');const rm=(x.removals||[]).join(' · ');const lineTotal=x.unit*x.qty;return `<div class="cart-item"><div class="cart-head"><img src="${p.img}" alt=""><div><div class="cart-name">${p.name}</div><div class="cart-unit">${exSum?money(p.price)+' + adicionais '+money(exSum):money(x.unit)+' cada'}</div></div><div class="cart-line-total">${money(lineTotal)}</div></div>${ex?`<div class="cart-extras">${ex}<div class="ex-note">Adicionais já somados no valor do item.</div></div>`:''}${rm?`<div class="cart-meta">${rm}</div>`:''}${x.note?`<div class="cart-meta">Obs.: ${escHtml(x.note)}</div>`:''}<div class="cart-foot"><div class="qty"><button aria-label="Diminuir" onclick="changeQty('${x.key}',-1)">−</button><b>${x.qty}</b><button aria-label="Aumentar" onclick="changeQty('${x.key}',1)">+</button></div><button class="remove" onclick="removeItem('${x.key}')">remover</button></div></div>`}).join(''):'<div class="cart-empty">Sua sacola está vazia.<br>Escolha um lanche no cardápio e monte do seu jeito.</div>';
  const t=totals();
  $('#subtotal').textContent=money(t.subtotal);$('#discount').textContent='− '+money(t.discount);
  $('#deliveryFee').textContent=!entries.length?money(0):(!delivery?'Retirada · R$ 0,00':(appliedCoupon&&appliedCoupon.tipo==='frete'?'Grátis 🎟 cupom '+appliedCoupon.codigo:($('#neighborhood').value?money(t.fee):'Calcular pelo bairro')));
