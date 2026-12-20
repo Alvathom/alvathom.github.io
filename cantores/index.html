@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para cantores · Alvathom Music — músicas prontas para gravar</title>
+<link rel="icon" href="../alvathom-favicon.png">
+<link rel="canonical" href="https://studioalvathommusic.com.br/cantores/">
+<meta name="description" content="Alvathom é compositor: 16 músicas lançadas esperando cantores, cantoras, duplas e bandas para gravar. Ouça, escolha e fale pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Geist:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="mast">
+  <div class="container">
+    <a class="brand" href="/"><img src="assets/marca-a.png" alt="" width="50" height="44">Alvathom Music</a>
+    <nav aria-label="Principal"><a href="/">Início</a><a href="#capas">Capas</a><a href="#musicas">Músicas</a><a href="#cantores">Para cantores</a><a href="#redes">Redes</a></nav>
+    <button class="btn" id="ouvir" type="button" aria-pressed="false">Ouvir<span class="xl">&nbsp;em voz alta</span></button>
+  </div>
+</header>
+
+<main id="topo">
+<section class="hero" aria-labelledby="h1">
+  <div class="container">
+    <div>
+      <h1 id="h1">Músicas prontas para a sua voz</h1>
+      <p class="lead">Alvathom é compositor: 16 músicas lançadas, esperando quem as grave</p>
+      <div class="acts">
+        <a class="btn btn--primary" href="https://open.spotify.com/artist/5InRSVPSsPsno2O8P7ACUr">Ouvir no Spotify</a>
+        <a class="btn" href="#cantores">Gravar uma música</a>
+      </div>
+    </div>
+    <figure class="page" id="disco" tabindex="0" aria-label="Trecho de Eu sou o seu chão. Toque duas vezes para tela cheia.">
+      <img class="capa-card" src="../capa-eu-sou-o-seu-chao.jpg" alt="Capa de Eu sou o seu chão" width="900" height="900">
+      <p class="note">Do caderno de letras</p>
+      <blockquote>Eu serei o chão onde você vai pisar</blockquote>
+      <svg class="pulse" viewBox="0 0 240 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 H92 L102 4 L112 22 L122 2 L130 12 H240"/></svg>
+      <figcaption><b>Eu sou o seu chão</b><span>Balada cristã sobre fé, esperança e recomeço</span></figcaption>
+      <a class="btn" href="https://open.spotify.com/album/6lcW5JE6TqPWIUQ0qH5WZe">Ouvir a faixa</a>
+    </figure>
+  </div>
+</section>
+
+<section class="sec capas" id="capas" aria-labelledby="h-cap">
+  <div class="container">
+    <div class="rail-head">
+      <h2 id="h-cap">Capas</h2>
+      <div class="rail-nav"><button class="btn" type="button" id="prev" aria-label="Capa anterior">‹</button><button class="btn" type="button" id="next" aria-label="Próxima capa">›</button></div>
+    </div>
+    <p class="intro">Toque duas vezes numa capa para ver em tela cheia</p>
+    <ul class="rail" id="rail" tabindex="0" aria-label="Capas das músicas">
+      <li><img src="assets/capa-logo-eu.jpg" alt="Capa de Logo Eu: dois homens numa calçada ao entardecer" width="1200" height="1200" loading="lazy"><b>Logo Eu</b></li>
+      <li><img src="assets/capa-o-fim-do-ferro.jpg" alt="Capa de O Fim do Ferro: homem ajoelhado quebrando correntes ao pôr do sol" width="1200" height="1200" loading="lazy"><b>O Fim do Ferro</b></li>
+      <li><img src="assets/capa-sonho-do-heroi.jpg" alt="Capa de O Sonho do Herói: guerreiro de capa no alto da montanha" width="1200" height="1200" loading="lazy"><b>O Sonho do Herói</b></li>
+      <li><img src="../capa-superado-com-deboche.jpg" alt="Capa de Superado com Deboche: homem sorrindo diante da cidade ao pôr do sol" width="300" height="300" loading="lazy"><b>Superado com Deboche</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="musicas" aria-labelledby="h-mus">
+  <div class="container">
+    <h2 id="h-mus">16 músicas nas lojas</h2>
+    <p class="intro">Do arrocha ao samba rock, do sertanejo raiz à balada cristã. Todas no <a class="link" href="https://open.spotify.com/playlist/7hTobzzDOv4RlJXJfhZQwO">Spotify</a> e no YouTube Music.</p>
+    <ol class="index" id="lista"></ol>
+  </div>
+</section>
+
+<section class="sec sec--band" id="cantores" aria-labelledby="h-can">
+  <div class="container duo">
+    <div>
+      <h2 id="h-can">Para cantores e cantoras</h2>
+      <p class="intro">Alvathom é só compositor. As músicas esperam quem dê voz a elas.</p>
+      <ol class="steps">
+        <li><b>Escolha a música</b>Ouça a lista e veja qual combina com você.</li>
+        <li><b>Mande uma mensagem</b>O formulário abre o WhatsApp com tudo escrito.</li>
+        <li><b>Combine a gravação</b>Letra, tom e direitos acertados por escrito.</li>
+      </ol>
+    </div>
+    <form id="form" novalidate>
+      <label>Seu nome<input id="nome" name="nome" autocomplete="name" required></label>
+      <label>Seu WhatsApp<input id="fone" name="fone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+      <label>Qual música?<select id="musica" name="musica"></select></label>
+      <label>Recado (opcional)<textarea id="recado" name="recado"></textarea></label>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input id="lgpd" type="checkbox" required style="min-height:auto;width:22px;height:22px;margin-top:3px">Autorizo usar meus dados só para responder este contato (LGPD). <a href="/privacidade/">Privacidade</a></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn btn--primary" type="submit">Abrir no WhatsApp</button>
+      <div class="ok" id="ok" hidden role="status">Mensagem pronta. <a class="btn btn--primary" id="wa" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a> <span class="note">Número: (11) 92901-2325</span></div>
+    </form>
+  </div>
+</section>
+
+<section class="sec" id="redes" aria-labelledby="h-red">
+  <div class="container">
+    <h2 id="h-red">Onde acompanhar</h2>
+    <ul class="links">
+      <li><a href="https://www.instagram.com/alvathom.music/"><b>Instagram</b><small>@alvathom.music</small></a></li>
+      <li><a href="https://www.tiktok.com/@alvathom.compositor"><b>TikTok</b><small>@alvathom.compositor</small></a></li>
+      <li><a href="https://open.spotify.com/artist/5InRSVPSsPsno2O8P7ACUr"><b>Spotify</b><small>artista Alvathom</small></a></li>
+      <li><a href="https://alvathom.github.io"><b>Site oficial</b><small>alvathom.github.io</small></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <svg class="pulse" viewBox="0 0 240 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 H92 L102 4 L112 22 L122 2 L130 12 H240"/></svg>
+    <p class="big">Música que toca almas</p>
+    <p class="note">carlos.melo.alvathom@gmail.com</p>
+    <p class="note"><a href="/privacidade/">Privacidade</a> · Página feita com Hallmark (MIT) e polida com unslop, de Damir Sokolovsky (@heydamir), licença CC BY 4.0.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const SONGS = ["Eu sou o seu chão", "Chama no Olhar (Arrocha)", "Revoada Começou", "Perdido Entre Meus Mundos", "Arrocha Pizero", "Romance Antigo", "Vem Que Não Cansa (Raiz)", "Rap Que Mandou Se Apaixonar", "Alvathom — The Anthem", "Além do Eclipse", "Eclipse Lunar", "Risada e Saudade", "Quem Mandou Se Apaixonar", "Preta do Balanço", "Nega Eli do Balanço", "Superado com Deboche"];
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  document.getElementById("lista").innerHTML = SONGS.map((s, i) => `<li><span>${String(i + 1).padStart(2, "0")}</span>${esc(s)}</li>`).join("");
+  document.getElementById("musica").innerHTML = SONGS.map((s) => `<option>${esc(s)}</option>`).join("") + "<option>Outra / quero conversar</option>";
+
+  const f = document.getElementById("form"), err = document.getElementById("err"), ok = document.getElementById("ok"), wa = document.getElementById("wa");
+  f.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const g = (id) => document.getElementById(id);
+    const falta = [];
+    ["nome", "fone"].forEach((id) => { const bad = !g(id).value.trim(); g(id).setAttribute("aria-invalid", bad); if (bad) falta.push(id === "nome" ? "nome" : "WhatsApp"); });
+    if (!g("lgpd").checked) falta.push("autorização");
+    if (falta.length) { err.textContent = "Falta preencher: " + falta.join(", ") + "."; ok.hidden = true; return; }
+    err.textContent = "";
+    const txt = `Olá, Alvathom! Sou ${g("nome").value.trim()} (WhatsApp ${g("fone").value.trim()}). Quero gravar: ${g("musica").value}.` + (g("recado").value.trim() ? ` Recado: ${g("recado").value.trim()}` : "") + "\nOrigem: site Studio Alvathom · página Para cantores · formulário.";
+    const url = "https://wa.me/5511929012325?text=" + encodeURIComponent(txt);
+    wa.href = url; ok.hidden = false; wa.focus();
+  });
+
+  const disco = document.getElementById("disco"); let last = 0;
+  const tela = () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else if (disco.requestFullscreen) disco.requestFullscreen().catch(() => {}); };
+  disco.addEventListener("dblclick", tela);
+  disco.addEventListener("pointerup", (e) => { if (e.pointerType !== "touch") return; const t = Date.now(); if (t - last < 320) tela(); last = t; });
+
+
+  const rail = document.getElementById("rail");
+  const passo = (d) => { const li = rail.querySelector("li"); rail.scrollBy({ left: d * (li.offsetWidth + 16), behavior: "smooth" }); };
+  document.getElementById("prev").addEventListener("click", () => passo(-1));
+  document.getElementById("next").addEventListener("click", () => passo(1));
+  rail.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); passo(1); } if (e.key === "ArrowLeft") { e.preventDefault(); passo(-1); } });
+  rail.querySelectorAll("img").forEach((img) => {
+    let t0 = 0;
+    const cheia = () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else if (img.requestFullscreen) img.requestFullscreen().catch(() => {}); };
+    img.addEventListener("dblclick", cheia);
+    img.addEventListener("pointerup", (e) => { if (e.pointerType !== "touch") return; const t = Date.now(); if (t - t0 < 320) cheia(); t0 = t; });
+  });
+  const ob = document.getElementById("ouvir");
+  ob.addEventListener("click", () => {
+    const S = window.speechSynthesis; if (!S) { ob.textContent = "Voz indisponível"; return; }
+    if (S.speaking) { S.cancel(); ob.setAttribute("aria-pressed", "false"); ob.innerHTML = "Ouvir<span class=\"xl\">&nbsp;em voz alta</span>"; return; }
+    const t = [...document.querySelectorAll("h1, .lead, h2, .sec p, .steps li")].map((e) => e.textContent).join(". ");
+    const u = new SpeechSynthesisUtterance(t); u.lang = "pt-BR";
+    u.onend = () => { ob.setAttribute("aria-pressed", "false"); ob.innerHTML = "Ouvir<span class=\"xl\">&nbsp;em voz alta</span>"; };
+    S.cancel(); S.speak(u); ob.setAttribute("aria-pressed", "true"); ob.textContent = "Parar leitura";
+  });
+}
+</script>
+</body>
+</html>
