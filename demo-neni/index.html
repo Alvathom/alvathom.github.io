@@ -412,6 +412,14 @@ img[src=""],img[src^="asset:"]{background:linear-gradient(135deg,#ffe3b3,#fff3d6
   .cart-line-total{font-size:16px}
 }
 
+/* --- botoes desktop v5 20/12: nada tampa clique --- */
+.hero-video,.hero-poster,.hero-veil,.hero-word,.chip,.plate-glow,.ring,.steam,.plate-shine{pointer-events:none!important}
+.stage{pointer-events:none}
+.stage .price-badge,.stage .hero-dots,.stage .plate img.on{pointer-events:auto}
+.hero-copy{z-index:6}
+.hero-actions,.dish-switch{position:relative;z-index:7}
+.hero-actions .btn,.dish-switch button,#badgeAdd,#hamburger{cursor:pointer}
+.topbar .tiers a{text-decoration:none}
 /* --- desktop organizado 20/12: hamburguer menor, botoes alinhados --- */
 @media(min-width:1021px){
  .hero{min-height:560px;grid-template-columns:1.08fr .92fr}
@@ -455,6 +463,16 @@ document.addEventListener('click',function(e){
  var a=e.target.closest?e.target.closest('#topNav a'):null;
  if(a&&n){n.classList.remove('open');var h=document.getElementById('hamburger');if(h)h.setAttribute('aria-expanded','false');}
 });
+/* botoes do topo nunca mortos: se o script principal ainda nao ligou ou
+   falhou, o clique cai no cardapio em vez de nao fazer nada (Carlos 20/12) */
+document.addEventListener('click',function(e){
+ var b=e.target.closest?e.target.closest('#heroAdd,#badgeAdd'):null;
+ if(!b||b.dataset.ligado==='1')return;
+ var alvo=document.getElementById('cardapio');
+ if(alvo)alvo.scrollIntoView({behavior:'smooth'});
+});
+/* failsafe: secao nunca fica invisivel esperando script */
+setTimeout(function(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){el.classList.add('in')})},3500);
 </script>
 </head>
 <body data-tier="completo">
@@ -578,7 +596,7 @@ document.addEventListener('click',function(e){
   <b>@alvathom.music · studioalvathommusic.com.br · WhatsApp (11) 92901-2325</b><br>
   Demonstração NeNi Lanches Bar montada pela Alvathom — cardápio e preços das artes da loja; taxas de entrega e cupom são exemplos a confirmar. Taxas de entrega e cupom são exemplos da demo, a confirmar com a loja antes de ativar pedidos reais.<br>
   <span class="credits" id="photoCredits">Fotos reais Pexels, licença gratuita: Engin Akyurt, Marianne Rixhon e Dima Valkov. Vídeo do topo: pessoa mordendo hambúrguer, Moe Magners / Pexels, licença livre — <a href="https://www.pexels.com/video/woman-eating-a-hamburger-6594704/" target="_blank" rel="noopener">fonte no Pexels</a>. Na versão do cliente entram as fotos reais da loja, com autorização.</span>
-<span class="versao-botoes">Versão desktop organizado · 20/12 · v4</span></footer>
+<span class="versao-botoes">Versão botões desktop corrigidos · 20/12 · v5</span></footer>
 
 <button class="mobile-cart" id="mobileCart"><span>Ver sacola</span><span id="mobileTotal">R$ 0,00</span></button>
 <div class="sheet" id="itemSheet" aria-hidden="true" role="dialog" aria-label="Montar item">
@@ -1018,7 +1036,7 @@ window.ALVATHOM_FASTFOOD_CONFIG = {
 </script>
 <script>
 const CONFIG=window.ALVATHOM_FASTFOOD_CONFIG||{}; const LOJA=CONFIG.loja||{}; const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const money=v=>(Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const escHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const products=(CONFIG.produtos&&CONFIG.produtos.length?CONFIG.produtos:[]);
@@ -1036,12 +1054,21 @@ const seedCustomers=[
  {name:'Carlos Melo',phone:'11999990004',address:'Retirada na loja',orders:2,spent:69.8,last:'Combo Clássico'}
 ];
 const storageKey=k=>'alvathom_fastfood_v2_'+(LOJA.slug||'demo')+'_'+k;
-let cart=JSON.parse(localStorage.getItem(storageKey('cart'))||'[]');
-if(!Array.isArray(cart))cart=Object.entries(cart).map(([id,qty])=>({key:id+'-base',id,qty,extras:[],removals:[],note:''}));
-let orders=JSON.parse(localStorage.getItem(storageKey('orders'))||'null')||structuredClone(seedOrders);
-let customers=JSON.parse(localStorage.getItem(storageKey('customers'))||'null')||structuredClone(seedCustomers);
+/* dados salvos antigos/corrompidos NUNCA podem matar os botoes (Carlos 20/12) */
+const cloneSeguro=v=>{try{return structuredClone(v)}catch(e){return JSON.parse(JSON.stringify(v))}};
+const lerSalvo=(k,padrao)=>{try{const v=JSON.parse(localStorage.getItem(storageKey(k))||'null');return v==null?cloneSeguro(padrao):v}catch(e){return cloneSeguro(padrao)}};
+let cart=lerSalvo('cart',[]);
+if(cart&&!Array.isArray(cart)&&typeof cart==='object')cart=Object.entries(cart).map(([id,qty])=>({key:id+'-base',id,qty:Number(qty)||1,extras:[],removals:[],note:''}));
+if(!Array.isArray(cart))cart=[];
+cart=cart.filter(l=>l&&typeof l==='object'&&l.id).map((l,i)=>({key:String(l.key||('l'+i)),sig:l.sig,id:l.id,qty:Math.max(1,Number(l.qty)||1),extras:Array.isArray(l.extras)?l.extras.filter(e=>e&&e.name):[],removals:Array.isArray(l.removals)?l.removals:[],note:String(l.note||'')}));
+let orders=lerSalvo('orders',seedOrders);
+if(!Array.isArray(orders)||!orders.length)orders=cloneSeguro(seedOrders);
+orders=orders.filter(o=>o&&typeof o==='object').map(o=>({...o,id:String(o.id||'1043'),customer:String(o.customer||'Cliente'),items:String(o.items||''),address:String(o.address||''),time:String(o.time||''),payment:String(o.payment||'Pix'),total:Number(o.total)||0,status:Math.min(3,Math.max(0,Number(o.status)||0))}));
+let customers=lerSalvo('customers',seedCustomers);
+if(!Array.isArray(customers))customers=cloneSeguro(seedCustomers);
+customers=customers.filter(c=>c&&typeof c==='object'&&c.phone).map(c=>({...c,name:String(c.name||'Cliente'),phone:String(c.phone),address:String(c.address||''),orders:Number(c.orders)||0,spent:Number(c.spent)||0,last:String(c.last||'')}));
 let category='todos',delivery=true,appliedCoupon=null,lastOrderText='',heroIndex=0,heroTimer=null,sheetState=null;
-const save=()=>{localStorage.setItem(storageKey('cart'),JSON.stringify(cart));localStorage.setItem(storageKey('orders'),JSON.stringify(orders));localStorage.setItem(storageKey('customers'),JSON.stringify(customers))};
+const save=()=>{try{localStorage.setItem(storageKey('cart'),JSON.stringify(cart));localStorage.setItem(storageKey('orders'),JSON.stringify(orders));localStorage.setItem(storageKey('customers'),JSON.stringify(customers))}catch(e){}};
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3400)}
 
 
@@ -1090,8 +1117,8 @@ function showHero(i,manual=false){
 }
 function startHero(){if(reduced)return;heroTimer=setInterval(()=>showHero((heroIndex+1)%heroDishes.length),5200)}
 showHero(0);startHero();
-$('#heroAdd').onclick=e=>addToCart(heroDishes[heroIndex].id,e.currentTarget);
-$('#badgeAdd').onclick=e=>addToCart(heroDishes[heroIndex].id,e.currentTarget);
+$('#heroAdd').dataset.ligado='1';$('#heroAdd').onclick=e=>addToCart(heroDishes[heroIndex].id,e.currentTarget);
+$('#badgeAdd').dataset.ligado='1';$('#badgeAdd').onclick=e=>addToCart(heroDishes[heroIndex].id,e.currentTarget);
 /* parallax leve no palco (mouse/toque) */
 const stage=$('#stage'),plateWrap=$('#plateWrap');
 if(!reduced){
@@ -1282,7 +1309,7 @@ $('#applyCoupon').onclick=applyCoupon;
 $('#placeOrder').onclick=placeOrder;
 $('#copyOrder').onclick=async()=>{try{await navigator.clipboard.writeText(lastOrderText);toast('Resumo copiado')}catch{toast('Não consegui copiar neste navegador')}};
 $('#mobileCart').onclick=()=>document.querySelector('#finalizar').scrollIntoView({behavior:'smooth'});
-$('#resetDemo').onclick=()=>{orders=structuredClone(seedOrders);customers=structuredClone(seedCustomers);cart=[];renderCart();renderBoard();toast('Dados demo restaurados')};
+$('#resetDemo').onclick=()=>{orders=cloneSeguro(seedOrders);customers=cloneSeguro(seedCustomers);cart=[];renderCart();renderBoard();toast('Dados demo restaurados')};
 $('#closeLightbox').onclick=()=>{$('#lightbox').classList.remove('open');$('#lightbox').setAttribute('aria-hidden','true')};
 $('#lightbox').addEventListener('click',e=>{if(e.target.id!=='closeLightbox')$('#closeLightbox').click()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#closeLightbox').click();closeSheet()}});
@@ -1369,7 +1396,7 @@ window.__applyAssets=function(){
  tick();setInterval(tick,1000);
 })();
 </script>
-<script async src="assets-hero.js?v=20261220b"></script>
-<script async src="assets-rest.js?v=20261220c"></script>
+<script async src="assets-hero.js?v=20261220d"></script>
+<script async src="assets-rest.js?v=20261220e"></script>
 </body>
 </html>
