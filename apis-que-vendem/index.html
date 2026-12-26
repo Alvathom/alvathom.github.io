@@ -1,19 +1,37 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>APIs que Vendem — Guia Prático Alvathom</title>
 <meta name="description" content="Guia prático em 12 capítulos para usar dados públicos e APIs em pequenas empresas, música e vídeo. R$ 47 na Eduzz, garantia de 7 dias, sem promessa de renda.">
-<!-- versao: apis-que-vendem-v1-26-12-2026 -->
+<!-- versao: apis-que-vendem-v2-dia-a-dia-26-12-2026 -->
 <style>body{font-family:system-ui,Arial,sans-serif;background:#fff;color:#14213d;margin:0;line-height:1.55}
 .wrap{max-width:760px;margin:auto;padding:24px 18px 64px}h1{font-size:2rem;line-height:1.15;color:#0b3d91}
 .sub{font-size:1.15rem;color:#334}.cta{display:block;text-align:center;background:#f59e0b;color:#111;font-weight:800;
 padding:16px;border-radius:12px;text-decoration:none;font-size:1.1rem;margin:20px 0;border-bottom:4px solid #b45309}
 .card{border:1px solid #e5e7eb;border-top:3px solid #d4af37;border-radius:12px;padding:16px;margin:14px 0;background:#fff}
-small{color:#555}footer{border-top:2px solid #d4af37;margin-top:32px;padding-top:12px;font-size:.9rem}</style></head>
+small{color:#555}footer{border-top:2px solid #d4af37;margin-top:32px;padding-top:12px;font-size:.9rem}
+.dia{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}
+.dia .api{border:1px solid #dbe4ef;border-top:3px solid #d4af37;border-radius:14px;padding:16px;background:#fff;box-shadow:0 6px 18px rgba(20,33,61,.07);animation:up .7s ease both}
+.dia .api:nth-child(2){animation-delay:.08s}.dia .api:nth-child(3){animation-delay:.16s}.dia .api:nth-child(4){animation-delay:.24s}.dia .api:nth-child(5){animation-delay:.32s}.dia .api:nth-child(6){animation-delay:.4s}
+.dia h3{margin:0 0 6px;color:#0b3d91}.antes{color:#8a4b00}.depois{color:#14532d}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style></head>
 <body><div class="wrap">
 <p><strong>Alvathom</strong> · guia prático · entrega digital imediata</p>
 <h1>Pare de digitar a mesma coisa todo dia: use dados públicos prontos na sua pequena empresa, música e vídeo — sem começar gastando</h1>
 <p class="sub"><strong>APIs que Vendem</strong> é um guia em linguagem simples, 12 capítulos, para escolher APIs com termos conferidos, testar isolado com dado fictício e montar produtos úteis: endereço por CEP, cidade, feriado p/ prazo, câmbio, metadado de música e mídia com licença guardada.</p>
 <a class="cta" href="https://chk.eduzz.com/1W32NXQD92">Quero o guia por R$ 47</a>
 <small>Pix, boleto ou cartão na Eduzz · garantia de 7 dias · sem promessa de venda ou renda</small>
+
+<section aria-label="Prévia dia a dia"><h2>Prévia: o que cada API muda no seu dia a dia</h2>
+<p>Não é teoria. É a tarefa chata de hoje virando preenchimento automático amanhã — sempre com você aprovando antes de sair para o cliente.</p>
+<div class="dia">
+<div class="api"><h3>ViaCEP — endereço</h3><p class="antes"><strong>Hoje:</strong> cliente manda o CEP e você digita rua, bairro e cidade na mão, com erro.</p><p class="depois"><strong>Com API:</strong> digitou o CEP, o endereço vem pronto para conferir e aprovar.</p></div>
+<div class="api"><h3>BrasilAPI — dados do Brasil</h3><p class="antes"><strong>Hoje:</strong> feriado, banco e dado público você caça em site diferente.</p><p class="depois"><strong>Com API:</strong> prazo já considera feriado e o dado vem de uma fonte só, guardada.</p></div>
+<div class="api"><h3>IBGE — cidade certa</h3><p class="antes"><strong>Hoje:</strong> nome de cidade escrito de três jeitos bagunça cadastro e rota.</p><p class="depois"><strong>Com API:</strong> cidade e estado padronizados, sem duplicar cliente.</p></div>
+<div class="api"><h3>Banco Central — câmbio</h3><p class="antes"><strong>Hoje:</strong> preço em dólar você converte no chute ou em site de cotação.</p><p class="depois"><strong>Com API:</strong> cotação oficial do dia entra na conta, com data registrada.</p></div>
+<div class="api"><h3>MusicBrainz — música</h3><p class="antes"><strong>Hoje:</strong> título, artista e lançamento você confere um por um.</p><p class="depois"><strong>Com API:</strong> metadado vem organizado para catalogar sem retrabalho.</p></div>
+<div class="api"><h3>Openverse CC0 — vídeo</h3><p class="antes"><strong>Hoje:</strong> som e imagem livres você procura sem saber se pode usar.</p><p class="depois"><strong>Com API:</strong> mídia CC0 com licença guardada, pronta para o vídeo.</p></div>
+</div>
+<p><small>Prévia do método do guia. Cada API tem termos e limites próprios — o livro ensina a conferir antes de vender.</small></p></section>
 
 <div class="card"><h2>Você se reconhece?</h2><ul>
 <li>Digita endereço, cidade e prazo na mão, todo dia.</li>
